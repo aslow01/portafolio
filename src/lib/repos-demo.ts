@@ -14,8 +14,9 @@ export function variableDeRuta(slug: string, publico = false): string {
 const apagado = (v: string | undefined) => v === undefined || ['', '0', 'false'].includes(v.trim().toLowerCase());
 
 /**
- * Qué repositorios hay que comparar. Se mira el de trabajo (`D:/demo-<slug>`) y el público
- * (`D:/demo-<slug>-publico`), o lo que digan las variables `RUTA_DEMO_*`.
+ * Qué repositorios hay que comparar. Se mira el de trabajo (`../demos/<slug>`) y el público
+ * (`../publico/demo-<slug>`), rutas relativas a la raíz de la web (así quedan dentro de la carpeta del proyecto
+ * desde el orden del 29/11/2026), o lo que digan las variables `RUTA_DEMO_*`.
  *
  * - Una variable definida que apunta a una carpeta inexistente falla siempre: un error de tipeo no
  *   puede apagar el control.
@@ -27,8 +28,8 @@ export function repositoriosDeDemo(
 ): Repositorios {
 	const { env, existe } = entorno;
 	const candidatos = [
-		{ variable: variableDeRuta(slug), porDefecto: `D:/demo-${slug}` },
-		{ variable: variableDeRuta(slug, true), porDefecto: `D:/demo-${slug}-publico` },
+		{ variable: variableDeRuta(slug), porDefecto: `../demos/${slug}` },
+		{ variable: variableDeRuta(slug, true), porDefecto: `../publico/demo-${slug}` },
 	];
 
 	const errores: string[] = [];

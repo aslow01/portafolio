@@ -166,7 +166,7 @@ La carpeta del repositorio de la demo se indica con una variable de entorno por 
 | Repositorio de trabajo | `RUTA_DEMO_<SLUG>` |
 | Repositorio público | `RUTA_DEMO_<SLUG>_PUBLICO` |
 
-`<SLUG>` es el nombre del archivo de la demo en mayúsculas y con guiones bajos: `lector-facturas` pasa a `RUTA_DEMO_LECTOR_FACTURAS`. Sin las variables, el test busca en rutas fijas del equipo del autor (ver `src/lib/repos-demo.ts`); en otro equipo conviene clonar las demos y definir las variables.
+`<SLUG>` es el nombre del archivo de la demo en mayúsculas y con guiones bajos: `lector-facturas` pasa a `RUTA_DEMO_LECTOR_FACTURAS`. Sin las variables, el test busca junto a la web, en `../demos/<slug>` y `../publico/demo-<slug>` (ver `src/lib/repos-demo.ts`); en otro equipo conviene clonar las demos ahí o definir las variables.
 
 - Una variable `RUTA_DEMO_*` que apunta a una carpeta que no existe (o está vacía) **falla siempre**: un error de tipeo no apaga el control.
 - Si no hay ningún repositorio, el test **se saltea con un aviso** (visible en la salida y en el recuento de salteados), salvo que `CI` o `EXIGIR_EXTRACTO=1` estén definidos: ahí **falla**.

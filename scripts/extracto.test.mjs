@@ -1,7 +1,7 @@
 // El extracto de prueba que muestra la web tiene que ser literal: se compara contra el archivo real
 // de los repositorios de la demo (el de trabajo y el público). Node puro: npm test
 //
-// Dónde se busca (reglas en src/lib/repos-demo.ts): D:\demo-<slug> y D:\demo-<slug>-publico, o las
+// Dónde se busca (reglas en src/lib/repos-demo.ts): ../demos/<slug> y ../publico/demo-<slug> (relativas a web/), o las
 // variables RUTA_DEMO_<SLUG> y RUTA_DEMO_<SLUG>_PUBLICO. Si no hay ningún repositorio, la comprobación
 // se saltea con un aviso, salvo que CI o EXIGIR_EXTRACTO=1 estén definidos (npm run prepublicar):
 // ahí falla. Una variable RUTA_DEMO_* que apunta a una carpeta inexistente falla siempre.
@@ -98,19 +98,19 @@ test('repositorios: sin nada que encontrar, falla si CI o EXIGIR_EXTRACTO=1', ()
 	}
 });
 
-test('repositorios: usa D:/demo-<slug> y también el público si existen', () => {
-	const solo = repositoriosDeDemo('lector-facturas', entorno({}, ['D:/demo-lector-facturas']));
-	assert.deepEqual(solo, { estado: 'comprobar', rutas: ['D:/demo-lector-facturas'] });
-	const ambos = repositoriosDeDemo('lector-facturas', entorno({}, ['D:/demo-lector-facturas', 'D:/demo-lector-facturas-publico']));
-	assert.deepEqual(ambos.rutas, ['D:/demo-lector-facturas', 'D:/demo-lector-facturas-publico']);
-	const publico = repositoriosDeDemo('lector-facturas', entorno({}, ['D:/demo-lector-facturas-publico']));
-	assert.deepEqual(publico.rutas, ['D:/demo-lector-facturas-publico']);
+test('repositorios: usa ../demos/<slug> y también el público si existen', () => {
+	const solo = repositoriosDeDemo('lector-facturas', entorno({}, ['../demos/lector-facturas']));
+	assert.deepEqual(solo, { estado: 'comprobar', rutas: ['../demos/lector-facturas'] });
+	const ambos = repositoriosDeDemo('lector-facturas', entorno({}, ['../demos/lector-facturas', '../publico/demo-lector-facturas']));
+	assert.deepEqual(ambos.rutas, ['../demos/lector-facturas', '../publico/demo-lector-facturas']);
+	const publico = repositoriosDeDemo('lector-facturas', entorno({}, ['../publico/demo-lector-facturas']));
+	assert.deepEqual(publico.rutas, ['../publico/demo-lector-facturas']);
 });
 
 test('repositorios: las variables RUTA_DEMO_* reemplazan a las rutas por defecto', () => {
 	const r = repositoriosDeDemo(
 		'lector-facturas',
-		entorno({ RUTA_DEMO_LECTOR_FACTURAS: '/x/trabajo', RUTA_DEMO_LECTOR_FACTURAS_PUBLICO: '/x/publico' }, ['/x/trabajo', '/x/publico', 'D:/demo-lector-facturas']),
+		entorno({ RUTA_DEMO_LECTOR_FACTURAS: '/x/trabajo', RUTA_DEMO_LECTOR_FACTURAS_PUBLICO: '/x/publico' }, ['/x/trabajo', '/x/publico', '../demos/lector-facturas']),
 	);
 	assert.deepEqual(r, { estado: 'comprobar', rutas: ['/x/trabajo', '/x/publico'] });
 });
@@ -118,14 +118,14 @@ test('repositorios: las variables RUTA_DEMO_* reemplazan a las rutas por defecto
 test('repositorios: una variable RUTA_DEMO_* que apunta a algo inexistente falla siempre, aunque haya otro repositorio', () => {
 	const r = repositoriosDeDemo(
 		'lector-facturas',
-		entorno({ RUTA_DEMO_LECTOR_FACTURAS: '/no/existe' }, ['D:/demo-lector-facturas']),
+		entorno({ RUTA_DEMO_LECTOR_FACTURAS: '/no/existe' }, ['../demos/lector-facturas']),
 	);
 	assert.equal(r.estado, 'fallar');
 	assert.match(r.mensaje, /RUTA_DEMO_LECTOR_FACTURAS/);
 	assert.match(r.mensaje, /\/no\/existe/);
 	// También la del repositorio público, y una variable definida pero vacía.
 	assert.equal(repositoriosDeDemo('lector-facturas', entorno({ RUTA_DEMO_LECTOR_FACTURAS_PUBLICO: '/no' })).estado, 'fallar');
-	assert.equal(repositoriosDeDemo('lector-facturas', entorno({ RUTA_DEMO_LECTOR_FACTURAS: '' }, ['D:/demo-lector-facturas'])).estado, 'fallar');
+	assert.equal(repositoriosDeDemo('lector-facturas', entorno({ RUTA_DEMO_LECTOR_FACTURAS: '' }, ['../demos/lector-facturas'])).estado, 'fallar');
 });
 
 // --- Control contra los repositorios reales ---
