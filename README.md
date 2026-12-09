@@ -137,6 +137,7 @@ src/assets/capturas/    capturas de las demos (Astro las optimiza)
 public/fonts/           fuentes autoalojadas, cada una con su licencia OFL
 public/cv/              los CV descargables, uno por camino (PDF), y el técnico en inglés
 public/_headers         política de contenido (CSP) y demás cabeceras de seguridad
+public/_redirects       rutas de medición de origen /o/<canal>/ (reescrituras 200; ver docs/55 del repo base)
 public/og/              imágenes para compartir (1200 x 630), una por página, con la huella en el nombre (las genera scripts/og/)
 scripts/                pruebas (Node) y verificaciones
 scripts/og/             generador de las imágenes para compartir: plantilla, estilos, lista de láminas y `generar.mjs`

@@ -228,11 +228,8 @@ const FICHAS = {
 		titulo: 'Afterfall',
 		texto: 'Juego de supervivencia contra infectados, pensado para Unreal Engine.',
 		aparte: 'Hoy está en etapa de diseño. Todavía no hay capturas.',
-		autoria: {
-			yo: 'Lo hago yo solo: la historia, los sonidos y las animaciones.',
-			ia: 'Uso IA como ayuda en el diseño del juego.',
-			verificacion: 'Todavía no hay nada jugable que probar.',
-		},
+		// Una sola fórmula de autoría (decisión del 9/12/2026): sin filas ia ni verificacion.
+		autoria: { yo: 'Concebido, diseñado y dirigido por mí; lo desarrollo con IA.' },
 		topeAparte: 110,
 	},
 	'metodo-claude.md': {
@@ -287,11 +284,11 @@ for (const [archivo, esperado] of Object.entries(FICHAS)) {
 		assert.ok(v.aparte.length <= esperado.topeAparte, `aparte ${v.aparte.length} > ${esperado.topeAparte}`);
 		assert.ok(v.titulo.length <= 24, 'título > 24');
 		assert.ok(Math.max(...v.titulo.split(/\s+/).map((p) => p.length)) <= 11, 'palabra de más de 11 letras');
-		const { yo, ia, verificacion } = e.data.autoria;
+		const { yo, ia = '', verificacion = '' } = e.data.autoria;
 		assert.ok(yo.length <= 85 && ia.length <= 100 && verificacion.length <= 120, 'una fila pasa su tope');
 		assert.ok(yo.length + ia.length + verificacion.length <= 290, 'las tres filas pasan 290');
 		if (v.pagina !== v.titulo) assert.ok(v.pagina.length <= 14, 'la página pasa 14');
-		assert.equal(v.filas.length, 3);
+		assert.equal(v.filas.length, Object.keys(esperado.autoria).length);
 		assert.deepEqual(v.enlaces, [], 'sin enlace hasta que exista el repositorio');
 		// Criterio del autor para estos textos: ninguna cifra y ningún nombre de modelo (Claude, de la herramienta, sí figura en los textos fijados).
 		assert.doesNotMatch(JSON.stringify([e.data.titulo, e.data.pagina, e.data.resumen, e.data.autoria]), /\b(opus|sonnet|haiku|gpt|gemini|llama|\d+)\b/i);

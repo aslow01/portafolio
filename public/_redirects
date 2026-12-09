@@ -1,0 +1,36 @@
+# Medición de origen (docs/55 del repo base). Cloudflare Web Analytics no registra los parámetros de la dirección (?utm_...) y un
+# enlace dentro de un PDF o un mensaje no manda «Referer», así que el canal se distingue por la RUTA: /o/<canal>/ (de «origen»).
+# Cada ruta se reescribe (200, no se redirige): la persona ve la página real, el beacon cuenta la visita en /o/<canal>/ y el
+# `canonical` de la página sigue siendo el real (lo arma Astro en el build), así que no hace falta `noindex` ni `Disallow`.
+# Los enlaces /o/... solo viven en CV y perfiles: no están en el sitemap ni en ninguna página del sitio.
+# Reglas: la primera que coincide gana (por eso las exactas van antes que los comodines); solo direcciones del mismo sitio;
+# una `*` por regla. La ruta sin barra final necesita su propia regla (si no, da 404). Se prueba en scripts/redirects.test.mjs.
+# Canales: cv-tecnico, cv-logistica, cv-en (los dos CV en inglés), linkedin, postulaciones, portales, correo.
+
+/o/cv-tecnico /o/cv-tecnico/ 301
+/o/cv-tecnico/ /tecnico/ 200
+/o/cv-tecnico/* /:splat 200
+
+/o/cv-logistica /o/cv-logistica/ 301
+/o/cv-logistica/ /logistica/ 200
+/o/cv-logistica/* /:splat 200
+
+/o/cv-en /o/cv-en/ 301
+/o/cv-en/ /en/ 200
+/o/cv-en/* /:splat 200
+
+/o/linkedin /o/linkedin/ 301
+/o/linkedin/ / 200
+/o/linkedin/* /:splat 200
+
+/o/postulaciones /o/postulaciones/ 301
+/o/postulaciones/ /tecnico/ 200
+/o/postulaciones/* /:splat 200
+
+/o/portales /o/portales/ 301
+/o/portales/ / 200
+/o/portales/* /:splat 200
+
+/o/correo /o/correo/ 301
+/o/correo/ / 200
+/o/correo/* /:splat 200

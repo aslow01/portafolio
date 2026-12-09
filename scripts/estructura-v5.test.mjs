@@ -185,7 +185,7 @@ test('«La carta de atrás»: cada carta grande de proyecto (Proyectos y /tecnic
 		assert.ok(clasesDe(grande).includes('con-tras'), `${donde}: la carta suma la clase con-tras`);
 	};
 	const portada = dist.paginas.get('/').html;
-	conTras('/ Afterfall', paginaDe(portada, { titulo: 'Afterfall' }));
+	conTras('/ Afterfall', paginaDe(portada, { titulo: 'Afterfall' }), 1); // una sola fórmula de autoría (decisión del 9/12/2026)
 	conTras('/ Novela', paginaDe(portada, { titulo: 'Novela' }), 1); // la novela no lleva fila de autoría con IA ni de verificación (decisión del 28/11)
 	for (const id of ['metodo', 'laboratorio']) conTras(`/tecnico/#${id}`, paginaDe(dist.paginas.get('/tecnico/').html, { id }));
 	const html = dist.paginas.get('/tecnico/').html;
