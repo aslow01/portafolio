@@ -4,7 +4,7 @@ Código del sitio https://matiasormeno.com.ar. El sitio está en español.
 
 ## In English
 
-Personal portfolio site of Matías Ariel Ormeño (https://matiasormeno.com.ar). It has two paths, logistics and mining, and technical and AI, with anonymised case studies, three live demos with fictitious data, and personal creative projects.
+Personal portfolio site of Matías Ariel Ormeño (https://matiasormeno.com.ar). It has two paths, logistics and mining, and technical and AI, with anonymised case studies, four live demos with fictitious data, and personal creative projects.
 
 Stack: Astro (static site, generated into `dist/`), TypeScript, deployed on Cloudflare Pages. To run it: `npm install`, then `npm run dev` for development or `npm run build` for the static build.
 

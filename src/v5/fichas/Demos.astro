@@ -156,6 +156,9 @@ const hechoCon = (d: Demo): string => (d.data.stack.length > 0 ? `${t('Hecho con
 					<a class="boton ext" href={n8n.url} rel="noopener">
 						{t('Probar la demo', 'Try the demo')}<span class="solo-lector">: {n8n.corto.toLowerCase()}</span>
 					</a>
+					<a class="enlace ext" href={n8n.repo} rel="noopener">
+						{t('Ver el código', 'View the code')}<span class="solo-lector">: {n8n.corto.toLowerCase()}</span>
+					</a>
 				</div>
 			</Pagina>
 		)
