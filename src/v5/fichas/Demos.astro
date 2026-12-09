@@ -7,6 +7,7 @@
 // bloque queda en el flujo debajo de las acciones.
 import { Image } from 'astro:assets';
 import { botonAutoriaDe, filasAutoria, tituloAutoriaDe } from '../../lib/contenido';
+import { demoN8n } from '../../lib/demo-n8n';
 import { demoVisible } from '../../lib/estados';
 import { capitalizar, listaConY, textoEstadoDemo } from '../../lib/presentacion';
 import { cuentaDemos } from '../datos';
@@ -25,7 +26,9 @@ const tituloAutoria = tituloAutoriaDe(idioma);
 const demos = (await demosDe(idioma, ({ data }) => demoVisible(data))).sort((a, b) => a.data.orden - b.data.orden);
 const vivas = demos.filter((d) => d.data.estado === 'en-vivo');
 const enDesarrollo = demos.filter((d) => d.data.estado === 'en-desarrollo');
-const cuenta = cuentaDemos(demos.map((d) => d.data.estado));
+// Cuarta pieza (n8n): apagada hasta que su demo esté en vivo (lib/demo-n8n.ts). Encendida, cuenta como una demo en vivo.
+const n8n = demoN8n(idioma);
+const cuenta = cuentaDemos([...demos.map((d) => d.data.estado), ...(n8n ? ['en-vivo'] : [])]);
 
 // Qué lámina de cada demo va en la tapa y en su página, y cómo se llama en la solapa de la captura.
 // SIN FUENTE EN content: el nombre corto de la solapa (el título del contenido no entra en 34 px de alto) y cuál de
@@ -138,6 +141,24 @@ const hechoCon = (d: Demo): string => (d.data.stack.length > 0 ? `${t('Hecho con
 				</Pagina>
 			);
 		})
+	}
+
+	{
+		n8n && (
+			<Pagina titulo={n8n.corto}>
+				<div class="demo-cabeza">
+					<h3 class="pg-sub">{n8n.titulo}</h3>
+					<span class="estado"><span class="lampara prendida" aria-hidden="true"></span>{t('En vivo', 'Live')}</span>
+				</div>
+				<p class="texto">{n8n.bajada}</p>
+				{idioma === 'en' && <p class="hecho">The demo’s interface is in Spanish.</p>}
+				<div class="acciones pg-pie">
+					<a class="boton ext" href={n8n.url} rel="noopener">
+						{t('Probar la demo', 'Try the demo')}<span class="solo-lector">: {n8n.corto.toLowerCase()}</span>
+					</a>
+				</div>
+			</Pagina>
+		)
 	}
 
 	{

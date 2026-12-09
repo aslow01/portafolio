@@ -23,3 +23,9 @@
 # Imágenes para compartir (public/og/): el nombre lleva la huella de su contenido (scripts/og/generar.mjs), así que se guardan para siempre.
 /og/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Rutas de medición de origen (/o/<canal>/, ver public/_redirects): son reescrituras 200 que muestran la página real, y su
+# `canonical` apunta a la real; aun así se les pide a los buscadores que no las indexen (nunca se enlazan desde el sitio).
+# Estas cabeceras se SUMAN a las de /* (Cloudflare Pages junta las reglas que coinciden).
+/o/*
+  X-Robots-Tag: noindex

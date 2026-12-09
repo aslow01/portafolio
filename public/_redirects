@@ -1,7 +1,8 @@
 # Medición de origen (docs/55 del repo base). Cloudflare Web Analytics no registra los parámetros de la dirección (?utm_...) y un
 # enlace dentro de un PDF o un mensaje no manda «Referer», así que el canal se distingue por la RUTA: /o/<canal>/ (de «origen»).
 # Cada ruta se reescribe (200, no se redirige): la persona ve la página real, el beacon cuenta la visita en /o/<canal>/ y el
-# `canonical` de la página sigue siendo el real (lo arma Astro en el build), así que no hace falta `noindex` ni `Disallow`.
+# `canonical` de la página sigue siendo el real (lo arma Astro en el build); además, public/_headers manda `X-Robots-Tag: noindex`
+# para /o/* (no hace falta `Disallow`: si robots.txt la bloqueara, el buscador no leería ni el noindex ni el canonical).
 # Los enlaces /o/... solo viven en CV y perfiles: no están en el sitemap ni en ninguna página del sitio.
 # Reglas: la primera que coincide gana (por eso las exactas van antes que los comodines); solo direcciones del mismo sitio;
 # una `*` por regla. La ruta sin barra final necesita su propia regla (si no, da 404). Se prueba en scripts/redirects.test.mjs.

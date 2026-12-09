@@ -66,9 +66,31 @@
 	text-wrap: balance;
 }
 .bajada-portada { display: none; }
-/* Celular alto (390 × 844, 412 × 915) y tableta vertical: hay lugar para la bajada, que dice cómo trabaja (autoría, en positivo) */
+/* Disponibilidad (9/12/2026): una línea con lámpara «prendida» (forma + texto, nunca solo color) y los dos CV en PDF. Ocupa lo que
+   dejaba libre la bajada; en celular bajo, apaisado y muy angosto no hay lugar y la dice la ficha Contacto. */
+.base-portada { display: contents; }
+.disp-portada { display: none; order: 1; color: var(--texto); }
+.disp-portada .estado { align-items: flex-start; font-size: 14px; font-weight: 600; letter-spacing: 0; line-height: 1.3; }
+.disp-portada .lampara { margin-top: 0.28em; color: var(--malaquita); }
+.disp-cv { display: flex; flex-wrap: wrap; gap: 0 18px; padding-left: 20px; }
+.disp-cv .enlace { min-height: 44px; font-size: 14px; }
+/* Celular y tableta en vertical: la disponibilidad va en el sitio de la bajada, en un solo párrafo (la línea con su lámpara y los CV
+   a continuación, en el mismo renglón si entran). Los enlaces miden 44 px de alto de toque (el relleno vertical y el margen negativo
+   agrandan el área sin mover el texto). La bajada, que dice cómo trabajo, vuelve cuando la pantalla es muy alta (900 px o más). */
+@media (max-width: 1023px) and (orientation: portrait) and (min-height: 701px) {
+	.portada { --extra: 148px; --banda-min: 84px; --F: max(38px, min(30vw, calc((100svh - 48px - var(--extra) - var(--reserva, 0px) - 5 * var(--banda-min)) / 2.92))); }
+	.disp-portada { display: block; padding: 6px var(--margen) 0; font-size: 13px; line-height: 1.4; }
+	.cabecera { padding-top: 4px; }
+	.disp-portada .estado { display: inline; font-size: inherit; line-height: inherit; }
+	.disp-portada .lampara { display: inline-block; margin: 0 8px 0 0; vertical-align: -0.12em; }
+	.disp-cv { display: inline; padding: 0; margin-left: 4px; }
+	.disp-cv .enlace { display: inline; min-height: 0; padding: 13px 0; margin: -13px 14px -13px 0; font-size: inherit; white-space: nowrap; }
+}
 @media (max-width: 1023px) and (orientation: portrait) and (min-height: 800px) {
-	.portada { --extra: 170px; }
+	.portada { --banda-min: 90px; }
+}
+@media (max-width: 1023px) and (orientation: portrait) and (min-height: 900px) {
+	.portada { --extra: 232px; }
 	.bajada-portada { display: block; padding: 10px var(--margen) 0; font-size: 15px; line-height: 1.35; color: var(--tinta-2); text-wrap: pretty; }
 }
 
@@ -271,12 +293,13 @@
 	.cabecera .boton { min-height: 44px; font-size: 15px; padding: 0 16px; white-space: nowrap; }
 	.nombre { grid-column: 1; grid-row: 2; align-self: center; font-size: min(12.6vw, 20.5svh); padding-right: 40px; }
 	.titular { font-size: clamp(19px, 1.6vw, 25px); }
+	/* La bajada y la disponibilidad van juntas en la celda de abajo a la izquierda (en celular el contenedor «desaparece») */
+	.base-portada { display: flex; flex-direction: column; gap: 18px; grid-column: 1; grid-row: 3; padding: 0 40px 44px var(--margen); max-width: calc(34ch + var(--margen)); }
+	.disp-portada { display: block; order: 0; }
+	.disp-cv { padding-left: 20px; }
 	.bajada-portada {
 		display: block;
-		grid-column: 1;
-		grid-row: 3;
-		padding: 0 40px 44px var(--margen);
-		max-width: calc(34ch + var(--margen));
+		padding: 0;
 		font-size: 17px;
 		line-height: 1.45;
 		color: var(--tinta-2);
@@ -309,7 +332,7 @@
    con sus dos líneas de dato, era más alta que lo que dejaba el nombre. */
 /* Tableta en vertical: el nombre y las palabras bajan un escalón y los renglones extra del dato (`.mas`) se omiten */
 @media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
-	.portada { --F: min(21vw, calc(10.5svh - 21px - var(--reserva, 0px) / 2.92)); }
+	.portada { --F: min(21vw, calc(10.5svh - 29px - var(--reserva, 0px) / 2.92)); } /* 29 px (eran 21): la línea de disponibilidad suma 25 px */
 	.palabra { font-size: clamp(44px, 5.4svh, 72px); }
 	.dato .mas { display: none; }
 }
@@ -336,6 +359,8 @@
 @media (max-height: 740px) and ((min-width: 1024px) or ((min-width: 800px) and (orientation: landscape) and (min-height: 521px))) {
 	.palabra { font-size: min(7vw, 8svh); }
 	.cara { padding-top: 6px; }
+	/* La disponibilidad (con los CV) pesa más que la bajada: con tan poca altura la bajada cede el lugar */
+	.bajada-portada { display: none; }
 }
 /* Celular apaisado y zoom alto: nombre a la izquierda, pila a la derecha. Entra en una pantalla a 844 × 390, 740 × 360 y
    667 × 375; en apaisados más bajos (800 × 360, 568 × 320) se desplaza un poco, dentro del tope de 1,5 pantallas. */

@@ -34,6 +34,6 @@ Management was spread across several companies and joint ventures, each handled 
 
 ## Status
 
-Local development with fictitious data, from 22 September to late October 2026 (latest recorded progress). No production, no cloud and not yet used by the company. It follows the case "Replacing a legacy management system", which was put on hold.
+Under local development, with fictitious data. No production, no cloud and not yet used by the company. It follows the case "Replacing a legacy management system", which was put on hold.
 
 It is described as a reference: because it is a company system, no screenshots, links or data are shown.

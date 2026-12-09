@@ -12,7 +12,7 @@ import TituloFicha from '../TituloFicha.astro';
 const idioma = idiomaDe(Astro.currentLocale);
 const t = traductor(idioma);
 const cv = cvDe(idioma);
-const { estudiosActuales, ubicacion, idiomas } = textosSitio(idioma);
+const { estudiosActuales, ubicacion, idiomas, disponibilidad } = textosSitio(idioma);
 
 // Bajada de la página de contacto de la v4 (pages/contacto.astro).
 const bajada = t(
@@ -50,6 +50,7 @@ const tituloPagina2 = cvs.length > 0 ? t('CV y este sitio', 'CV and this site') 
 	<Pagina titulo={t('Escribir', 'Get in touch')} tapa>
 		<TituloFicha id="contacto" palabra={t('Contacto', 'Contact')} />
 		<p class="texto">{bajada}</p>
+		<p class="estado disponible"><span class="lampara prendida" aria-hidden="true"></span><span>{disponibilidad}</span></p>
 		{idiomas && <p class="texto idiomas">{idiomas}</p>}
 		<ul class="canales der">
 			{
@@ -125,6 +126,9 @@ const tituloPagina2 = cvs.length > 0 ? t('CV y este sitio', 'CV and this site') 
 
 	/* --- Página 2: CV y este sitio --- */
 	.f-contacto .legal { font-size: 14px; color: var(--texto-2); max-width: 46ch; }
+	/* Disponibilidad: la misma línea de la portada, con su lámpara (del color del texto: la ficha es grafito y un verde no se vería). */
+	.f-contacto .disponible { align-items: flex-start; font-size: 16px; font-weight: 600; letter-spacing: 0; line-height: 1.3; }
+	.f-contacto .disponible .lampara { margin-top: 0.22em; }
 	/* La línea de idiomas (solo en inglés) va en la primera página, bajo la bajada: quien decide a quién escribir la lee antes de escribir. */
 	.f-contacto .tapa .idiomas { margin-top: 6px; font-size: 15px; line-height: 1.35; color: var(--texto-2); }
 	@media (max-width: 400px) { .f-contacto .legal { font-size: 13px; line-height: 1.4; } }
@@ -159,17 +163,19 @@ const tituloPagina2 = cvs.length > 0 ? t('CV y este sitio', 'CV and this site') 
 		.f-contacto .canal:first-child .valor { font-size: min(88px, calc((100cqi - 80px) / 7.8)); }
 		.f-contacto .canal a::before { height: 30px; width: 24%; }
 	}
+	/* Celular en vertical hasta 900 px de alto: con la línea de disponibilidad (y en inglés, también la de idiomas) la primera página
+	   no entra con filas holgadas; las filas ceden su mínimo (donde sobra lugar crecen igual: son flexibles). */
+	@media (max-height: 900px) and (max-width: 767px) {
+		.f-contacto .tapa .pg { gap: 10px; }
+		.f-contacto .canales { margin-top: 10px; }
+		.f-contacto .canal a { min-height: 58px; padding-bottom: 22px; }
+		.f-contacto .canal:last-child a { padding-bottom: 28px; }
+	}
 	/* Pantallas bajas en vertical */
 	@media (max-height: 760px) and (max-width: 767px) {
 		.f-contacto .tapa .texto { font-size: 16px; line-height: 1.38; }
-		.f-contacto .canales { margin-top: 16px; }
-		.f-contacto .canal a { min-height: 68px; padding-bottom: 27px; }
-		.f-contacto .canal:last-child a { padding-bottom: 32px; }
-		/* En inglés la línea de idiomas suma dos renglones a la primera página: se compactan la línea y las filas para que entre sin desplazarse. */
+		.f-contacto .tapa .disponible { margin-top: 0; font-size: 14.5px; line-height: 1.3; }
 		.f-contacto .tapa .idiomas { margin-top: 2px; font-size: 13.5px; line-height: 1.3; }
-		.f-contacto:has(.idiomas) .canales { margin-top: 10px; }
-		.f-contacto:has(.idiomas) .canal a { min-height: 58px; padding-bottom: 22px; }
-		.f-contacto:has(.idiomas) .canal:last-child a { padding-bottom: 28px; }
 	}
 	/* Celular apaisado y zoom alto */
 	@media (orientation: landscape) and (max-height: 520px) {

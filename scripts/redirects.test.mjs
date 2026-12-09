@@ -76,3 +76,23 @@ test('el build lleva _redirects y el sitemap no lista ninguna ruta /o/', conDist
 	assert.ok(existsSync(join(DIST, '_redirects')), 'dist/_redirects no está');
 	for (const f of readdirSync(DIST).filter((n) => /^sitemap.*\.xml$/.test(n))) assert.doesNotMatch(readFileSync(join(DIST, f), 'utf8'), /\/o\//, f);
 });
+
+test('public/_headers manda X-Robots-Tag: noindex para /o/* y no lo pone en el resto del sitio', () => {
+	const cabeceras = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8');
+	// Los bloques de _headers: una ruta (sin sangría) y las cabeceras con sangría debajo.
+	const bloques = [...cabeceras.matchAll(/^(\/\S*)[ \t]*\r?\n((?:[ \t]+\S.*\r?\n?)+)/gm)].map((m) => ({ ruta: m[1], cuerpo: m[2] }));
+	const robots = bloques.filter((b) => /^\s*X-Robots-Tag:/im.test(b.cuerpo));
+	assert.deepEqual(
+		robots.map((b) => b.ruta),
+		['/o/*'],
+		'X-Robots-Tag solo debe estar en la regla /o/*',
+	);
+	assert.match(robots[0].cuerpo, /^\s*X-Robots-Tag:\s*noindex\s*$/m);
+	// Las reglas que ya había siguen: la política de contenido en /* y la caché de los archivos con huella.
+	assert.ok(bloques.some((b) => b.ruta === '/*' && /Content-Security-Policy:/.test(b.cuerpo)), 'falta la regla /* con la política de contenido');
+	for (const ruta of ['/_astro/*', '/fonts/*', '/og/*']) assert.ok(bloques.some((b) => b.ruta === ruta), `falta la regla ${ruta}`);
+});
+
+test('el build lleva la regla noindex de /o/* en dist/_headers', conDist, () => {
+	assert.match(readFileSync(join(DIST, '_headers'), 'utf8'), /^\/o\/\*\s*\r?\n\s+X-Robots-Tag: noindex$/m);
+});

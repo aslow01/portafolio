@@ -34,6 +34,6 @@ La gestión estaba repartida entre varias sociedades y uniones transitorias de e
 
 ## Estado
 
-Desarrollo local con datos ficticios, del 22 de septiembre a fines de octubre de 2026 (último avance registrado). Todavía sin producción, sin nube y sin uso en la empresa. Sucede al caso «Reemplazo de un sistema de gestión antiguo», que quedó en pausa.
+En desarrollo local, con datos ficticios. Todavía sin producción, sin nube y sin uso en la empresa. Sucede al caso «Reemplazo de un sistema de gestión antiguo», que quedó en pausa.
 
 Se describe como referencia: por tratarse de un sistema de la empresa, no se muestran capturas, enlaces ni datos.

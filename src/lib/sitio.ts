@@ -16,6 +16,9 @@ export const titular = 'Desarrollo de software y automatización con IA';
 export const bajadaPortada =
 	'Diseño automatizaciones para el área administrativa, dirijo su desarrollo con IA y las verifico con pruebas automáticas.';
 
+/** Disponibilidad, escrita una sola vez (portada y Contacto). Sin fechas ni mención del empleo actual (decisión del 9/12/2026). */
+export const disponibilidad = 'Disponible para trabajo remoto, también fuera de Argentina.';
+
 /** Las tres minas donde Matías hizo las inducciones. */
 export const minas = ['Vicuña', 'Veladero', 'Pachón'] as const;
 
@@ -74,6 +77,7 @@ const enIngles = {
 	titular: 'Software development and AI automation',
 	bajadaPortada: 'I design automations for the administration team, develop them with AI under my direction, and verify them with automated tests.',
 	descripcionSitio: `Portfolio of ${nombre.completo}: software development and AI automation, plus mining logistics.`,
+	disponibilidad: 'Available for remote work, including outside Argentina.',
 	comprobantesPorMes: 'more than 2,000 documents per month',
 	comoTrabajo:
 		'I understand the problem, define the rules and check that it works, with automated tests. ' +
@@ -89,6 +93,7 @@ const enEspanol = {
 	titular,
 	bajadaPortada,
 	descripcionSitio,
+	disponibilidad,
 	comprobantesPorMes,
 	comoTrabajo,
 	enfasisComoTrabajo: enfasisComoTrabajo as readonly string[],

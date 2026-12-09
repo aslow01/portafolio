@@ -6,6 +6,8 @@
 import { Image } from 'astro:assets';
 import '../styles/v5/portada.css';
 import flotaMovil from '../assets/capturas/flota-alertas-movil-clara.png';
+import { demoN8n } from '../lib/demo-n8n';
+import { cvDe } from '../lib/datos-pendientes';
 import { demoVisible } from '../lib/estados';
 import { proyectosV5 } from '../lib/proyectos';
 import { listaConY } from '../lib/presentacion';
@@ -17,13 +19,20 @@ import { idiomaDe, traductor } from '../i18n/idioma';
 
 const idioma = idiomaDe(Astro.currentLocale);
 const t = traductor(idioma);
-const { titular, bajadaPortada, ubicacion } = textosSitio(idioma);
+const { titular, bajadaPortada, ubicacion, disponibilidad } = textosSitio(idioma);
+const cv = cvDe(idioma);
+// Los CV con PDF publicado (el enlace va directo al archivo, como en Contacto).
+const cvs = [
+	{ texto: t('CV técnico', 'Software CV'), pdf: cv.tecnico },
+	{ texto: t('CV logística', 'Logistics CV'), pdf: cv.logistica },
+].flatMap((c) => (c.pdf ? [{ texto: c.texto, archivo: c.pdf.archivo }] : []));
 const demos = await demosDe(idioma, ({ data }) => demoVisible(data));
 // Los mismos proyectos que la ficha Proyectos (si no, la pestaña diría «un juego» y la ficha mostraría también la novela).
 // De la novela no se lee ninguna entrada, solo sus textos fijos: ver lib/proyectos.ts.
 const proyectos = proyectosV5(await proyectosDe(idioma), undefined, idioma);
 
-const { vivas, desarrollo } = cuentaDemos(demos.map((d) => d.data.estado));
+// La cuarta pieza (n8n) cuenta como demo en vivo solo cuando está encendida (lib/demo-n8n.ts).
+const { vivas, desarrollo } = cuentaDemos([...demos.map((d) => d.data.estado), ...(demoN8n(idioma) ? ['en-vivo'] : [])]);
 const partesDemos = [vivas > 0 && `${vivas} ${t('en vivo', 'live')}`, desarrollo > 0 && `${desarrollo} ${t('en desarrollo', 'in development')}`].filter((x): x is string => !!x);
 const { lista: listaProyectos, comparten } = textoProyectos(proyectos.map((p) => p.tipo), idioma);
 // WhatsApp solo si el teléfono público está activado (datos-pendientes.ts).
@@ -53,7 +62,19 @@ const con = ficha('contacto', idioma);
 		<span class="n n3">{nombre.apellido}</span><span class="solo-lector">:</span>
 		<span class="titular">{titular}</span>
 	</h1>
-	<p class="bajada-portada">{bajadaPortada}</p>
+	<div class="base-portada">
+		<p class="bajada-portada">{bajadaPortada}</p>
+		<p class="disp-portada">
+			<span class="estado"><span class="lampara prendida" aria-hidden="true"></span><span>{disponibilidad}</span></span>{' '}
+			{cvs.length > 0 && (
+				<span class="disp-cv">
+					{cvs.map((c) => (
+						<a class="enlace baja" href={c.archivo} download>{c.texto}<span class="solo-lector"> (PDF)</span></a>
+					))}
+				</span>
+			)}
+		</p>
+	</div>
 
 	<nav class="pila" id="secciones" aria-label={t('Secciones', 'Sections')} tabindex="-1">
 		<ol>
