@@ -19,7 +19,7 @@ import { idiomaDe, traductor } from '../i18n/idioma';
 
 const idioma = idiomaDe(Astro.currentLocale);
 const t = traductor(idioma);
-const { titular, bajadaPortada, ubicacion, disponibilidad } = textosSitio(idioma);
+const { titular, bajadaPortada, pruebaPortada, ubicacion, disponibilidad } = textosSitio(idioma);
 const cv = cvDe(idioma);
 // Los CV con PDF publicado (el enlace va directo al archivo, como en Contacto).
 const cvs = [
@@ -63,6 +63,7 @@ const con = ficha('contacto', idioma);
 		<span class="titular">{titular}</span>
 	</h1>
 	<div class="base-portada">
+		<p class="prueba-portada">{pruebaPortada}</p>
 		<p class="bajada-portada">{bajadaPortada}</p>
 		<p class="disp-portada">
 			<span class="estado"><span class="lampara prendida" aria-hidden="true"></span><span>{disponibilidad}</span></span>{' '}

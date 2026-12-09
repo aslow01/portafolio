@@ -54,7 +54,7 @@ const obra = obraPrincipal(todos.filter((c) => esDeCamino(c.data, 'tecnico')));
 const demos = await demosDe(idioma, ({ data }) => demoVisible(data));
 // Las piezas propias del camino técnico (método, laboratorio, traductor): las páginas 9 a 11, una carta grande cada una.
 const piezas = piezasTecnico(await proyectosDe(idioma), undefined, idioma);
-const inventario = inventarioPublicado(todos, demos, undefined, idioma);
+const inventario = inventarioPublicado(todos, demos, undefined, idioma, null);
 
 // Trabajo independiente (src/lib/trabajo-independiente.ts): las referencias anónimas y los sitios con permiso del cliente; sin
 // ninguno, la página no se genera. La vista previa con datos ficticios (variable VISTA_PREVIA=independiente) existe solo en `npm run dev`: en el

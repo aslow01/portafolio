@@ -66,6 +66,9 @@
 	text-wrap: balance;
 }
 .bajada-portada { display: none; }
+/* Prueba de la primera pantalla (9/12/2026): una línea con las cifras del caso de facturas, debajo del titular. Va en celular alto,
+   escritorio y tableta; en celular bajo y apaisado no hay altura y queda en el caso. */
+.prueba-portada { display: none; order: 1; color: var(--texto); font-size: 13px; font-weight: 600; line-height: 1.35; text-wrap: pretty; }
 /* Disponibilidad (9/12/2026): una línea con lámpara «prendida» (forma + texto, nunca solo color) y los dos CV en PDF. Ocupa lo que
    dejaba libre la bajada; en celular bajo, apaisado y muy angosto no hay lugar y la dice la ficha Contacto. */
 .base-portada { display: contents; }
@@ -78,7 +81,17 @@
    a continuación, en el mismo renglón si entran). Los enlaces miden 44 px de alto de toque (el relleno vertical y el margen negativo
    agrandan el área sin mover el texto). La bajada, que dice cómo trabajo, vuelve cuando la pantalla es muy alta (900 px o más). */
 @media (max-width: 1023px) and (orientation: portrait) and (min-height: 701px) {
-	.portada { --extra: 148px; --banda-min: 84px; --F: max(38px, min(30vw, calc((100svh - 48px - var(--extra) - var(--reserva, 0px) - 5 * var(--banda-min)) / 2.92))); }
+	.portada { --extra: calc(212px + var(--mas, 0px)); --banda-min: 84px; --F: max(38px, min(30vw, calc((100svh - 48px - var(--extra) - var(--reserva, 0px) - 5 * var(--banda-min)) / 2.92))); }
+	/* `--mas`: alto que se suma al descuento del nombre cuando el texto de las bandas es más largo (inglés) */
+	.portada { --mas: 0px; }
+	@media (min-width: 375px) { html[lang='en'] .portada { --mas: 80px; } }
+	/* 360 px de ancho y menos de 800 de alto (360 × 740): no entran la prueba, la disponibilidad y el nombre; la prueba tiene prioridad y la
+	   disponibilidad queda en la ficha Contacto. El nombre baja un escalón. */
+	@media (max-width: 374px) and (max-height: 799px) {
+		html .portada { --F: max(32px, min(30vw, calc((100svh - 48px - var(--extra) - var(--reserva, 0px) - 5 * var(--banda-min)) / 2.92))); }
+		html .disp-portada { display: none; }
+	}
+	.prueba-portada { display: block; padding: 8px var(--margen) 0; }
 	.disp-portada { display: block; padding: 6px var(--margen) 0; font-size: 13px; line-height: 1.4; }
 	.cabecera { padding-top: 4px; }
 	.disp-portada .estado { display: inline; font-size: inherit; line-height: inherit; }
@@ -90,7 +103,7 @@
 	.portada { --banda-min: 90px; }
 }
 @media (max-width: 1023px) and (orientation: portrait) and (min-height: 900px) {
-	.portada { --extra: 232px; }
+	.portada { --extra: calc(296px + var(--mas, 0px)); }
 	.bajada-portada { display: block; padding: 10px var(--margen) 0; font-size: 15px; line-height: 1.35; color: var(--tinta-2); text-wrap: pretty; }
 }
 
@@ -295,6 +308,7 @@
 	.titular { font-size: clamp(19px, 1.6vw, 25px); }
 	/* La bajada y la disponibilidad van juntas en la celda de abajo a la izquierda (en celular el contenedor «desaparece») */
 	.base-portada { display: flex; flex-direction: column; gap: 18px; grid-column: 1; grid-row: 3; padding: 0 40px 44px var(--margen); max-width: calc(34ch + var(--margen)); }
+	.prueba-portada { display: block; order: 0; font-size: 16px; line-height: 1.4; }
 	.disp-portada { display: block; order: 0; }
 	.disp-cv { padding-left: 20px; }
 	.bajada-portada {

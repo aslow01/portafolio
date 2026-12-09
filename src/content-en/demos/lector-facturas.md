@@ -3,7 +3,7 @@ titulo: "Invoice reader and reconciler"
 resumen: "Matches the electronic invoices received against what is entered in the management system and tells you which ones are missing, which were entered incorrectly and which appear twice. Runs in the browser, with fictitious data."
 estado: en-vivo
 repo: https://github.com/aslow01/demo-lector-facturas
-demo: https://facturas.matiasormeno.com.ar
+demo: https://facturas.matiasormeno.com.ar/?ejemplo=1
 orden: 1
 subdominio: facturas
 stack: ["TypeScript", "Vite", "pdf.js", "jsQR"]

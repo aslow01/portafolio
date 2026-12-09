@@ -3,7 +3,7 @@ titulo: "Lector y conciliador de facturas"
 resumen: "Cruza las facturas electrónicas recibidas con lo cargado en el sistema de gestión y dice cuáles faltan cargar, cuáles están mal cargadas y cuáles figuran dos veces. Corre en el navegador, con datos ficticios."
 estado: en-vivo
 repo: https://github.com/aslow01/demo-lector-facturas
-demo: https://facturas.matiasormeno.com.ar
+demo: https://facturas.matiasormeno.com.ar/?ejemplo=1
 orden: 1
 subdominio: facturas
 stack: ["TypeScript", "Vite", "pdf.js", "jsQR"]

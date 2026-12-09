@@ -24,6 +24,7 @@ test('enlaces: las páginas internas del sitio valen', () => {
 test('enlaces: el correo exacto, las tres demos, los repositorios públicos y el LinkedIn publicado', () => {
 	assert.deepEqual(permitido(`mailto:${correo}`), { href: `mailto:${correo}`, externo: false });
 	assert.deepEqual(permitido('https://facturas.matiasormeno.com.ar'), { href: 'https://facturas.matiasormeno.com.ar', externo: true });
+	assert.deepEqual(permitido('https://facturas.matiasormeno.com.ar/?ejemplo=1'), { href: 'https://facturas.matiasormeno.com.ar/?ejemplo=1', externo: true });
 	assert.deepEqual(permitido('https://flota.matiasormeno.com.ar/'), { href: 'https://flota.matiasormeno.com.ar', externo: true });
 	assert.equal(permitido('https://tablero.matiasormeno.com.ar')?.externo, true);
 	for (const repo of ['demo-lector-facturas', 'demo-control-flota', 'demo-tablero-gestion', 'portafolio']) {

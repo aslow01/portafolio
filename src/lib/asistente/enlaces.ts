@@ -79,8 +79,10 @@ export function enlacePermitido(destino: string, reglas: ReglasEnlaces): EnlaceV
 	if (!u || u.protocol !== 'https:' || u.username !== '' || u.password !== '' || u.port !== '') return null;
 
 	if (HOSTS_DEMO.has(u.hostname)) {
-		if (u.pathname !== '/' || u.search !== '' || u.hash !== '') return null;
-		return { href: `https://${u.hostname}`, externo: true };
+		// Único parámetro permitido: `?ejemplo=1` en el lector de facturas (abre la demo con el ejemplo cargado; es el enlace de «Probar la demo»).
+		const conEjemplo = u.hostname === 'facturas.matiasormeno.com.ar' && u.search === '?ejemplo=1';
+		if (u.pathname !== '/' || (u.search !== '' && !conEjemplo) || u.hash !== '') return null;
+		return { href: `https://${u.hostname}${conEjemplo ? '/?ejemplo=1' : ''}`, externo: true };
 	}
 	if (u.hostname === 'github.com') {
 		const m = /^\/aslow01\/([a-z0-9-]+)\/?$/.exec(u.pathname);
