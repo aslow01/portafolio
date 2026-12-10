@@ -63,12 +63,12 @@ test('carpeta y caminos: la carpeta es el primer camino declarado y va primero e
 	const lista = Object.fromEntries(expedientes(seis(), 'facturas', true).map((e) => [e.href.split('/')[2], e]));
 	// un caso de los dos caminos abre en el que declara primero: la gestión operativa en Logística, las facturas en Técnico
 	assert.equal(lista.gestion.carpeta, 'logistica');
-	assert.equal(lista.gestion.caminos, 'Logística · Técnico');
+	assert.equal(lista.gestion.caminos, 'Logística · Desarrollo');
 	assert.equal(lista.facturas.carpeta, 'tecnico');
-	assert.equal(lista.facturas.caminos, 'Técnico · Logística');
+	assert.equal(lista.facturas.caminos, 'Desarrollo · Logística');
 	assert.equal(lista.bajas.carpeta, 'logistica');
 	assert.equal(lista.bajas.caminos, 'Logística');
-	assert.equal(lista.erp.caminos, 'Técnico');
+	assert.equal(lista.erp.caminos, 'Desarrollo');
 });
 
 test('carpetaDe: manda el primer camino declarado; los casos reales de los dos caminos abren donde corresponde', () => {

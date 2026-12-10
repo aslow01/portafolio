@@ -124,9 +124,9 @@ test('las fichas en inglés: mismos ids, números, colores y posiciones; solo ca
 		const e = en[i];
 		assert.deepEqual({ id: e.id, numero: e.numero, color: e.color, posicion: e.posicion }, { id: f.id, numero: f.numero, color: f.color, posicion: f.posicion });
 	});
-	assert.deepEqual(en.map((f) => f.corto), ['Logistics', 'Software', 'Demos', 'Projects', 'Contact']);
+	assert.deepEqual(en.map((f) => f.corto), ['Software', 'Demos', 'Logistics', 'Projects', 'Contact']);
 	assert.equal(ficha('tecnico', 'en').nombre, 'Software and AI');
-	assert.equal(ficha('tecnico').nombre, 'Técnico e IA', 'el español no cambia');
+	assert.equal(ficha('tecnico').nombre, 'Desarrollo e IA', 'el español no cambia');
 	assert.equal(fichasDe('es'), fichas);
 });
 
@@ -145,7 +145,7 @@ test('listas y cantidades en inglés: «a, b and c» (sin coma antes de and), «
 	assert.equal(textoEstadoDemo('en-vivo', 'en'), 'live');
 	assert.equal(textoEstadoDemo('en-desarrollo'), 'en desarrollo');
 	assert.equal(rotuloCaso(['logistica', 'tecnico'], 'en'), 'Case · Logistics · Software and AI');
-	assert.equal(rotuloCaso(['tecnico']), 'Caso · Técnico e IA');
+	assert.equal(rotuloCaso(['tecnico']), 'Caso · Desarrollo e IA');
 });
 
 test('inventarioTecnico en inglés: el «live» va antes del sustantivo y «in development» después', () => {
@@ -442,7 +442,7 @@ test('dist: en /en/ los dos CV son PDF en inglés (ninguno avisa «(Spanish)»);
 const ESPANOL = [
 	'Descargar', 'Escribir', 'Cerrar', 'Inicio', 'Siguiente', 'Anterior', 'Página', 'Casos de estudio', 'Mi parte', 'Autoría', 'Caso de estudio',
 	'Cómo trabajo', 'Cómo se verificó', 'Probar la demo', 'Ver el código', 'Ver el caso', 'Hecho con', 'en vivo', 'en desarrollo', 'Volver', 'Más casos',
-	'Logística', 'Técnico', 'Proyectos', 'Contacto', 'Tecnicatura', 'empresa de seguridad', 'Problema', 'Resultado', 'Empresa de', 'Quién hizo qué',
+	'Logística', 'Técnico', 'Desarrollo e IA', 'Proyectos', 'Contacto', 'Tecnicatura', 'empresa de seguridad', 'Problema', 'Resultado', 'Empresa de', 'Quién hizo qué',
 ];
 
 test('dist: ninguna página en inglés conserva títulos, botones o rótulos en español (el texto visible y los nombres accesibles)', conDist, () => {
@@ -471,14 +471,14 @@ test('dist: la portada y /tecnico/ en inglés dicen qué busca (remoto, desarrol
 });
 
 test('dist: las dos tapas técnicas (la ficha de la portada y /tecnico/) tienen el mismo título y la misma línea «Busco», en los dos idiomas', conDist, () => {
-	for (const [idioma, portada, pagina, titulo] of [['es', '/', '/tecnico/', 'Técnico e IA'], ['en', '/en/', '/en/tecnico/', 'Software and AI']]) {
+	for (const [idioma, portada, pagina, titulo] of [['es', '/', '/tecnico/', 'Desarrollo e IA'], ['en', '/en/', '/en/tecnico/', 'Software and AI']]) {
 		const { busco } = textosSitio(idioma);
 		const ficha = sinNbsp(textoVisible(dist.paginas.get(portada).html));
 		const tapa = sinNbsp(textoVisible(dist.paginas.get(pagina).html));
 		assert.ok(ficha.includes(busco), `${portada} no dice «${busco}»`);
 		assert.ok(tapa.includes(busco), `${pagina} no dice «${busco}»`);
 		assert.ok(ficha.includes(titulo) && tapa.includes(titulo), `el título «${titulo}» tiene que estar en ${portada} y en ${pagina}`);
-		assert.match(dist.paginas.get(pagina).html, /<h1[^>]*>[^<]*(Técnico|Software) <span class="resto">(e IA|and AI)<\/span><\/h1>/, `${pagina}: el h1 no es el título de la ficha`);
+		assert.match(dist.paginas.get(pagina).html, /<h1[^>]*>[^<]*(Desarrollo|Software) <span class="resto">(e IA|and AI)<\/span><\/h1>/, `${pagina}: el h1 no es el título de la ficha`);
 	}
 });
 

@@ -12,7 +12,7 @@ const CORREO = 'contacto@matiasormeno.com.ar';
 type Par = { es: string; en: string };
 const R: Record<string, Par & { derivar: boolean }> = {
 	perfil: {
-		es: 'Matías busca trabajo de desarrollo de software y automatización con IA, en forma remota y abierto a otros países. Diseña automatizaciones para áreas administrativas, dirige su desarrollo con IA y las verifica con pruebas automáticas. Más en [Técnico e IA](/#tecnico).',
+		es: 'Matías busca trabajo de desarrollo de software y automatización con IA, en forma remota y abierto a otros países. Diseña automatizaciones para áreas administrativas, dirige su desarrollo con IA y las verifica con pruebas automáticas. Más en [Desarrollo e IA](/#tecnico).',
 		en: 'Matías is looking for software development and AI-assisted automation work, remote and open to other countries. He designs automations for administrative areas, directs their development with AI and verifies them with automated tests. More in [Software & AI](/en/#tecnico).',
 		derivar: false,
 	},
@@ -42,7 +42,7 @@ const R: Record<string, Par & { derivar: boolean }> = {
 		derivar: true,
 	},
 	ingles: {
-		es: `Eso lo aclara el CV técnico; para una conversación en vivo conviene escribirle antes a ${CORREO} y acordar el formato.\n[[CONTACTO]]`,
+		es: `Eso lo aclara el CV de desarrollo; para una conversación en vivo conviene escribirle antes a ${CORREO} y acordar el formato.\n[[CONTACTO]]`,
 		en: `The software CV states that; for a live conversation, please write to him first at ${CORREO} to agree on the format.\n[[CONTACTO]]`,
 		derivar: true,
 	},

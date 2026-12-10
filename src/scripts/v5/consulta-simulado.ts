@@ -53,11 +53,11 @@ function respuestaA(pregunta: string, idioma: Idioma, escenario: Escenario): Res
 	} else if (/parte|ia\b|ai\b|himself|autor/.test(q)) {
 		r = en
 			? { texto: 'Matías conceives, designs, directs and verifies his software; he develops it with AI, which writes the code under his direction. Each case describes his part. See [Software & AI](/en/tecnico/).', derivar: false }
-			: { texto: 'Matías concibe, diseña, dirige y verifica sus sistemas, y los desarrolla con IA, que escribe el código bajo su dirección. Cada caso detalla su parte. Más en [Técnico e IA](/tecnico/).', derivar: false };
+			: { texto: 'Matías concibe, diseña, dirige y verifica sus sistemas, y los desarrolla con IA, que escribe el código bajo su dirección. Cada caso detalla su parte. Más en [Desarrollo e IA](/tecnico/).', derivar: false };
 	} else if (/trabajo|puesto|busca|job|role|looking/.test(q)) {
 		r = en
 			? { texto: 'Software development and AI-assisted automation, **remote**, open to other countries. He designs automations for administrative areas, directs their development with AI and verifies them with automated tests. See [Software & AI](/en/tecnico/) and the [case studies](/en/casos/).', derivar: false }
-			: { texto: 'Desarrollo de software y automatización con IA, **remoto** y abierto a otros países. Diseña automatizaciones para el área administrativa, dirige su desarrollo con IA y las verifica con pruebas automáticas. Más en [Técnico e IA](/tecnico/) y en [Casos de estudio](/casos/).', derivar: false };
+			: { texto: 'Desarrollo de software y automatización con IA, **remoto** y abierto a otros países. Diseña automatizaciones para el área administrativa, dirige su desarrollo con IA y las verifica con pruebas automáticas. Más en [Desarrollo e IA](/tecnico/) y en [Casos de estudio](/casos/).', derivar: false };
 	} else if (/poema|poem|receta|recipe|clima|weather/.test(q)) {
 		r = en
 			? { texto: 'I can only answer about Matías\'s portfolio: his case studies, demos, projects, CV and how to contact him. I cannot help with other topics here. Would you like to ask about any of those?', derivar: false }

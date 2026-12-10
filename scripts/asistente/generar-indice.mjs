@@ -84,10 +84,10 @@ function bloquePerfil() {
 		linea('Cómo trabaja', comoTrabajo),
 		linea('Estudios', estudiosActuales),
 		linea('Inducciones en las minas', minas.join(', ')),
-		'El sitio tiene dos caminos: «Logística y minería» (/#logistica) y «Técnico e IA» (/#tecnico), y las secciones Demos (/#demos), Proyectos (/#proyectos) y Contacto (/#contacto). Los casos están en /casos/.',
+		'El sitio tiene dos caminos: «Logística y minería» (/#logistica) y «Desarrollo e IA» (/#tecnico), y las secciones Demos (/#demos), Proyectos (/#proyectos) y Contacto (/#contacto). Los casos están en /casos/.',
 		// La versión en inglés (/en/) tiene las mismas páginas y los mismos identificadores de casos: el contexto se escribe una sola vez, en español
 		// (cada pedido paga el contexto entero) y el asistente traduce al responder; solo cambian las rutas y lo que el sitio en inglés dice distinto.
-		'El sitio tiene una versión en inglés con las mismas páginas bajo /en/: /en/#logistica, /en/#tecnico, /en/#demos, /en/#proyectos, /en/#contacto, /en/casos/ y /en/casos/<id>/ para cada caso (el mismo id). A quien lee la versión en inglés hay que darle enlaces con el prefijo /en/. Las demos en vivo (los tres subdominios) están en español. En la versión en inglés el camino «Técnico e IA» se llama «Software and AI» y su CV, «Software CV».',
+		'El sitio tiene una versión en inglés con las mismas páginas bajo /en/: /en/#logistica, /en/#tecnico, /en/#demos, /en/#proyectos, /en/#contacto, /en/casos/ y /en/casos/<id>/ para cada caso (el mismo id). A quien lee la versión en inglés hay que darle enlaces con el prefijo /en/. Las demos en vivo (los tres subdominios) están en español. En la versión en inglés el camino «Desarrollo e IA» se llama «Software and AI» y su CV, «Software CV».',
 		linea('Idiomas (como los declara la versión en inglés del sitio)', textosSitio('en').idiomas),
 		linea('Estudios (como los dice la versión en inglés del sitio)', textosSitio('en').estudiosActuales),
 	);
@@ -96,14 +96,14 @@ function bloquePerfil() {
 function bloqueContacto() {
 	const cvs = [
 		['CV de logística y minería', cv.logistica],
-		['CV técnico e IA', cv.tecnico],
+		['CV de desarrollo e IA', cv.tecnico],
 	]
 		.filter(([, c]) => c)
 		.map(([t, c]) => `- ${t} (descarga gratuita): ${c.archivo} · ${c.detalle}`);
 	// Los CV de la versión en inglés (los dos caminos tienen PDF en inglés desde el 28/11/2026). Si uno apunta al mismo archivo
 	// que el de español, no se repite.
 	const enIngles = [
-		['CV técnico en inglés', 'tecnico'],
+		['CV de desarrollo en inglés', 'tecnico'],
 		['CV de logística y minería en inglés', 'logistica'],
 	]
 		.filter(([, c]) => cvEn[c] && cvEn[c].archivo !== cv[c]?.archivo)

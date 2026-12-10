@@ -18,8 +18,8 @@ export const OCULTOS = /[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g;
 
 const ROTULOS: Record<Idioma, Record<string, string>> = {
 	es: {
-		'/#tecnico': 'Técnico e IA',
-		'/tecnico/': 'Técnico e IA',
+		'/#tecnico': 'Desarrollo e IA',
+		'/tecnico/': 'Desarrollo e IA',
 		'/#logistica': 'Logística y minería',
 		'/logistica/': 'Logística y minería',
 		'/#demos': 'Demos',

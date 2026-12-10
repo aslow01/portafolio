@@ -58,7 +58,7 @@ test('las frases resaltadas de "Cómo trabajo" están dentro de su primera oraci
 });
 
 test('descripción de la vista previa: valor público sin cambios; las imágenes salen del archivo generado, no de las páginas', () => {
-	assert.equal(descripcionSitio, 'Portafolio de Matías Ariel Ormeño: logística y minería, y técnico e IA.');
+	assert.equal(descripcionSitio, 'Portafolio de Matías Ariel Ormeño: logística y minería, y desarrollo e IA.');
 	// Los archivos y los textos alternativos de las imágenes los comprueba scripts/og.test.mjs. La disposición de la v5 y
 	// las redirecciones los leen de lib/sitio.ts: no escriben el nombre ni una ruta de imagen a mano.
 	for (const ruta of ['layouts/BaseV5.astro', 'v5/Redireccion.astro']) {

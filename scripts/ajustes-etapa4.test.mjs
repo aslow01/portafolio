@@ -32,7 +32,7 @@ test('A9: sin JavaScript, «Cerrar» se oculta solo si no es un enlace de salida
 
 test('C17 (dist): «Cerrar» de /tecnico/ dice a dónde vuelve', conDist, () => {
 	const html = dist.paginas.get('/tecnico/').html;
-	assert.match(html, /<a class="cerrar"[^>]*href="\/#tecnico"[^>]*>\s*<span>Cerrar<\/span>\s*<span class="solo-lector">: volver a Técnico e IA en la portada<\/span>/);
+	assert.match(html, /<a class="cerrar"[^>]*href="\/#tecnico"[^>]*>\s*<span>Cerrar<\/span>\s*<span class="solo-lector">: volver a Desarrollo e IA en la portada<\/span>/);
 });
 
 test('A10: con poca altura (400 % de zoom) el riel de lomos se desplaza en vez de cortarse', () => {

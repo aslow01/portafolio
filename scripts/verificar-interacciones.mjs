@@ -297,7 +297,7 @@ try {
 			const a = document.activeElement;
 			return { banda: a?.getAttribute('data-banda') ?? '', visible: a ? a.matches(':focus-visible') : false };
 		});
-		exigir(f.banda === 'logistica', `el foco quedó en ${await foco(p)}`);
+		exigir(f.banda === 'tecnico', `el foco quedó en ${await foco(p)}`);
 		exigir(f.visible, 'el foco no es visible (:focus-visible)');
 	});
 

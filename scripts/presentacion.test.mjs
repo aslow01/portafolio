@@ -14,7 +14,7 @@ import { mailto } from '../src/lib/sitio.ts';
 
 test('rótulo de caso según los caminos', () => {
 	assert.equal(rotuloCaso(['logistica']), 'Caso · Logística');
-	assert.equal(rotuloCaso(['logistica', 'tecnico']), 'Caso · Logística · Técnico e IA');
+	assert.equal(rotuloCaso(['logistica', 'tecnico']), 'Caso · Logística · Desarrollo e IA');
 });
 
 test('lista con "y" final', () => {

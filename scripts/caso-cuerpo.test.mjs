@@ -161,7 +161,7 @@ test('«Resultado» con listas o con mucho texto no entra en la página azul de 
 });
 
 test('«Más casos»: hasta tres, al final; sin otros casos, no hay página', () => {
-	const otros = [1, 2, 3, 4].map((n) => ({ rotulo: 'Caso · Técnico e IA', titulo: `Caso ${n}`, href: `/casos/c${n}/`, borrador: false }));
+	const otros = [1, 2, 3, 4].map((n) => ({ rotulo: 'Caso · Desarrollo e IA', titulo: `Caso ${n}`, href: `/casos/c${n}/`, borrador: false }));
 	const m = armarCaso(facturas, cuerpoDe('automatizacion-facturas.md'), { mas: otros });
 	const ultima = m.paginas[m.paginas.length - 1];
 	assert.equal(ultima.tipo, 'mas');
@@ -170,7 +170,7 @@ test('«Más casos»: hasta tres, al final; sin otros casos, no hay página', ()
 });
 
 test('«Más casos»: con el total de casos (dos o más) suma la fila «Todos los casos de estudio» al índice, con o sin cartas', () => {
-	const otros = [1, 2].map((n) => ({ rotulo: 'Caso · Técnico e IA', titulo: `Caso ${n}`, href: `/casos/c${n}/`, borrador: false }));
+	const otros = [1, 2].map((n) => ({ rotulo: 'Caso · Desarrollo e IA', titulo: `Caso ${n}`, href: `/casos/c${n}/`, borrador: false }));
 	const conCartas = armarCaso(facturas, cuerpoDe('automatizacion-facturas.md'), { mas: otros, totalCasos: 6 });
 	const ultima = conCartas.paginas[conCartas.paginas.length - 1];
 	assert.equal(ultima.tipo, 'mas');
@@ -187,7 +187,7 @@ test('«Más casos»: con el total de casos (dos o más) suma la fila «Todos lo
 test('«Más casos»: con un solo caso publicado no hay índice al que ir, y sin el dato no cambia nada', () => {
 	const sinIndice = armarCaso(facturas, cuerpoDe('automatizacion-facturas.md'), { totalCasos: 1 });
 	assert.equal(sinIndice.paginas.some((p) => p.tipo === 'mas'), false);
-	const otros = [{ rotulo: 'Caso · Técnico e IA', titulo: 'Caso 1', href: '/casos/c1/', borrador: false }];
+	const otros = [{ rotulo: 'Caso · Desarrollo e IA', titulo: 'Caso 1', href: '/casos/c1/', borrador: false }];
 	const solasCartas = armarCaso(facturas, cuerpoDe('automatizacion-facturas.md'), { mas: otros, totalCasos: 1 });
 	assert.equal(solasCartas.paginas[solasCartas.paginas.length - 1].todos, undefined);
 });

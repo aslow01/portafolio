@@ -185,7 +185,7 @@ test('formato: una respuesta desmesurada se corta', () => {
 test('fuentes: páginas internas distintas, con rótulos de una lista cerrada, máximo tres', () => {
 	const r = f('[x](/#tecnico) [y](/#demos) [z](/#demos) [Facturas](/casos/automatizacion-facturas/) [Bajas](/casos/cargador-bajas/) [mail](mailto:' + correo + ') [CV](' + cv.tecnico.archivo + ') [demo](https://flota.matiasormeno.com.ar)');
 	assert.deepEqual(r.fuentes, [
-		{ href: '/#tecnico', texto: 'Técnico e IA' },
+		{ href: '/#tecnico', texto: 'Desarrollo e IA' },
 		{ href: '/#demos', texto: 'Demos' },
 		{ href: '/casos/automatizacion-facturas/', texto: 'Caso: Facturas' },
 	]);

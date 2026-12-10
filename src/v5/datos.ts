@@ -2,11 +2,11 @@
 // ningún dato suelto (solo la lista de fichas, que es propia de la v5).
 import { experiencia, mesesEntre } from '../lib/experiencia.ts';
 import { descripcionProyectos } from '../lib/presentacion.ts';
-import { bajadaPortada, correo, linkedin, minas, nombre, titular, ubicacion } from '../lib/sitio.ts';
+import { bajadaPortada, correo, github, linkedin, minas, nombre, titular, ubicacion } from '../lib/sitio.ts';
 import { telefono } from '../lib/datos-pendientes.ts';
 import type { Idioma } from '../i18n/idioma.ts';
 
-export { bajadaPortada, correo, linkedin, minas, nombre, telefono, titular, ubicacion };
+export { bajadaPortada, correo, github, linkedin, minas, nombre, telefono, titular, ubicacion };
 
 export type Color = 'cobre' | 'azurita' | 'malaquita' | 'azufre' | 'grafito';
 export type IdFicha = 'logistica' | 'tecnico' | 'demos' | 'proyectos' | 'contacto';
@@ -24,11 +24,11 @@ export interface DatosFicha {
 	posicion: 1 | 2 | 3 | 4 | 5;
 }
 
-/** Las cinco fichas, en orden. La portada, los lomos y el molde leen de acá: no se repiten a mano. */
+/** Las cinco fichas, en orden (desde el 10/12/2026: Desarrollo, Demos, Logística, Proyectos, Contacto). La portada, los lomos y el molde leen de acá: no se repiten a mano. */
 export const fichas: readonly DatosFicha[] = [
-	{ id: 'logistica', numero: '01', nombre: 'Logística y minería', corto: 'Logística', color: 'cobre', posicion: 1 },
-	{ id: 'tecnico', numero: '02', nombre: 'Técnico e IA', corto: 'Técnico', color: 'azurita', posicion: 2 },
-	{ id: 'demos', numero: '03', nombre: 'Demos', corto: 'Demos', color: 'malaquita', posicion: 3 },
+	{ id: 'tecnico', numero: '01', nombre: 'Desarrollo e IA', corto: 'Desarrollo', color: 'azurita', posicion: 1 },
+	{ id: 'demos', numero: '02', nombre: 'Demos', corto: 'Demos', color: 'malaquita', posicion: 2 },
+	{ id: 'logistica', numero: '03', nombre: 'Logística y minería', corto: 'Logística', color: 'cobre', posicion: 3 },
 	{ id: 'proyectos', numero: '04', nombre: 'Proyectos', corto: 'Proyectos', color: 'azufre', posicion: 4 },
 	{ id: 'contacto', numero: '05', nombre: 'Contacto', corto: 'Contacto', color: 'grafito', posicion: 5 },
 ];

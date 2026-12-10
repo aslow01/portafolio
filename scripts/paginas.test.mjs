@@ -34,7 +34,7 @@ test('una foto está rota solo cuando terminó de cargar y no tiene ancho', () =
 });
 
 test('el título del documento: «<título> | <nombre>», sin repetir el nombre si el título ya empieza con él', () => {
-	assert.equal(tituloConNombre('Técnico e IA', 'Ana Pérez'), 'Técnico e IA | Ana Pérez');
+	assert.equal(tituloConNombre('Desarrollo e IA', 'Ana Pérez'), 'Desarrollo e IA | Ana Pérez');
 	assert.equal(tituloConNombre('Logística y minería', 'Ana Pérez'), 'Logística y minería | Ana Pérez');
 	assert.equal(tituloConNombre('Ana Pérez · logística minera', 'Ana Pérez'), 'Ana Pérez · logística minera');
 });

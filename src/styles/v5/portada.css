@@ -7,7 +7,7 @@
 /* ===================== PORTADA: una sola pantalla ===================== */
 .portada {
 	--banda-min: 90px;
-	/* alto que el celular en vertical le descuenta al nombre para mostrar los enlaces rápidos (y la bajada, si hay lugar) */
+	/* alto que el celular en vertical le descuenta al nombre para mostrar los enlaces rápidos */
 	--extra: 0px;
 	/* `--reserva`: el alto de la barra del asistente al pie (consulta.css, solo con asistente y en una columna): se le descuenta al nombre, no a las pestañas */
 	--F: max(44px, min(30vw, calc((100svh - 48px - var(--extra) - var(--reserva, 0px) - 5 * var(--banda-min)) / 2.92)));
@@ -31,11 +31,17 @@
 	.cabeza { display: contents; }
 	.lugar { position: absolute; top: 14px; right: var(--margen); z-index: 1; width: 6.5em; text-align: right; }
 	.nombre { order: 0; }
-	.bajada-portada { order: 1; }
 	.cabecera { display: flex; order: 2; align-items: center; flex-wrap: wrap; gap: 0 20px; padding: 12px var(--margen) 0; }
 	.cabecera .enlace { font-size: 15px; }
 	.cabecera .boton { min-height: 44px; font-size: 15px; padding: 0 16px; white-space: nowrap; }
 	.pila { order: 3; }
+}
+/* LinkedIn, GitHub y el botón del correo en un solo renglón a 375–430 px de ancho */
+@media (max-width: 430px) {
+	.cabecera { gap: 0 12px; }
+	@media (max-width: 374px) { .cabecera { gap: 0 8px; } .cabecera .boton { padding: 0 10px; } }
+	.cabecera .enlace { font-size: 14px; }
+	.cabecera .boton { font-size: 14px; padding: 0 12px; }
 }
 .nombre {
 	display: grid;
@@ -65,46 +71,34 @@
 	letter-spacing: -0.005em;
 	text-wrap: balance;
 }
-.bajada-portada { display: none; }
-/* Prueba de la primera pantalla (9/12/2026): una línea con las cifras del caso de facturas, debajo del titular. Va en celular alto,
-   escritorio y tableta; en celular bajo y apaisado no hay altura y queda en el caso. */
-.prueba-portada { display: none; order: 1; color: var(--texto); font-size: 13px; font-weight: 600; line-height: 1.35; text-wrap: pretty; }
-/* Disponibilidad (9/12/2026): una línea con lámpara «prendida» (forma + texto, nunca solo color) y los dos CV en PDF. Ocupa lo que
-   dejaba libre la bajada; en celular bajo, apaisado y muy angosto no hay lugar y la dice la ficha Contacto. */
+/* Prueba y disponibilidad de la primera pantalla (decisión del 10/12/2026): son lo que lleva a escribir, así que se ven en TODO celular y
+   a cualquier altura (antes solo con 701 px o más de alto). Dos renglones de texto bajo el nombre: la frase de prueba, que enlaza al caso de
+   las facturas, y una sola línea con la disponibilidad (lámpara «prendida»: forma + texto, nunca solo color) y los dos CV en PDF. Lo que
+   cede cuando falta alto es el nombre, no estas líneas. */
 .base-portada { display: contents; }
-.disp-portada { display: none; order: 1; color: var(--texto); }
-.disp-portada .estado { align-items: flex-start; font-size: 14px; font-weight: 600; letter-spacing: 0; line-height: 1.3; }
-.disp-portada .lampara { margin-top: 0.28em; color: var(--malaquita); }
-.disp-cv { display: flex; flex-wrap: wrap; gap: 0 18px; padding-left: 20px; }
-.disp-cv .enlace { min-height: 44px; font-size: 14px; }
-/* Celular y tableta en vertical: la disponibilidad va en el sitio de la bajada, en un solo párrafo (la línea con su lámpara y los CV
-   a continuación, en el mismo renglón si entran). Los enlaces miden 44 px de alto de toque (el relleno vertical y el margen negativo
-   agrandan el área sin mover el texto). La bajada, que dice cómo trabajo, vuelve cuando la pantalla es muy alta (900 px o más). */
-@media (max-width: 1023px) and (orientation: portrait) and (min-height: 701px) {
-	.portada { --extra: calc(212px + var(--mas, 0px)); --banda-min: 84px; --F: max(38px, min(30vw, calc((100svh - 48px - var(--extra) - var(--reserva, 0px) - 5 * var(--banda-min)) / 2.92))); }
-	/* `--mas`: alto que se suma al descuento del nombre cuando el texto de las bandas es más largo (inglés) */
-	.portada { --mas: 0px; }
-	@media (min-width: 375px) { html[lang='en'] .portada { --mas: 80px; } }
-	/* 360 px de ancho y menos de 800 de alto (360 × 740): no entran la prueba, la disponibilidad y el nombre; la prueba tiene prioridad y la
-	   disponibilidad queda en la ficha Contacto. El nombre baja un escalón. */
-	@media (max-width: 374px) and (max-height: 799px) {
-		html .portada { --F: max(32px, min(30vw, calc((100svh - 48px - var(--extra) - var(--reserva, 0px) - 5 * var(--banda-min)) / 2.92))); }
-		html .disp-portada { display: none; }
+.prueba-portada { order: 1; color: var(--texto); font-size: 13px; font-weight: 600; line-height: 1.35; text-wrap: pretty; padding: 8px var(--margen) 0; }
+.prueba-portada a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--texto-2); text-underline-offset: 3px; }
+.prueba-portada a:hover { text-decoration-thickness: 2px; text-decoration-color: currentColor; }
+.disp-portada { order: 1; color: var(--texto); padding: 6px var(--margen) 0; font-size: 13px; font-weight: 600; line-height: 1.4; }
+.disp-portada .estado { display: inline; font-size: inherit; letter-spacing: 0; line-height: inherit; }
+.disp-portada .lampara { display: inline-block; margin: 0 8px 0 0; vertical-align: -0.12em; color: var(--malaquita); }
+/* Los CV van en un renglón propio, debajo de la disponibilidad (sin puntos sueltos al final de un renglón). */
+.disp-cv { display: block; }
+/* Los enlaces miden 44 px de alto de toque: el relleno vertical y el margen negativo agrandan el área sin mover el texto. */
+.disp-portada .enlace { display: inline; min-height: 0; padding: 13px 0; margin: -13px 18px -13px 0; font-size: inherit; white-space: nowrap; }
+/* Celular y tableta en vertical (portada de una columna): el alto que las dos líneas le quitan al nombre y a las pestañas (`--bloque`). */
+.portada { --bloque: 124px; --mas: 0px; }
+@media (max-width: 1023px) and (orientation: portrait) {
+	/* Con 800 px de alto o más entran además los enlaces rápidos (LinkedIn, GitHub y el correo); con menos quedan en Contacto. */
+	@media (min-height: 800px) {
+		.portada { --extra: calc(86px + var(--bloque) + var(--mas)); --F: max(30px, min(30vw, calc((100svh - 52px - var(--extra) - var(--reserva, 0px) - 5 * var(--banda-min)) / 2.92))); }
+		/* `--mas`: alto que se suma al descuento del nombre cuando el texto de las bandas es más largo (inglés) */
+		@media (min-width: 375px) { html[lang='en'] .portada { --mas: 80px; } }
+		.cabecera { padding-top: 4px; }
 	}
-	.prueba-portada { display: block; padding: 8px var(--margen) 0; }
-	.disp-portada { display: block; padding: 6px var(--margen) 0; font-size: 13px; line-height: 1.4; }
-	.cabecera { padding-top: 4px; }
-	.disp-portada .estado { display: inline; font-size: inherit; line-height: inherit; }
-	.disp-portada .lampara { display: inline-block; margin: 0 8px 0 0; vertical-align: -0.12em; }
-	.disp-cv { display: inline; padding: 0; margin-left: 4px; }
-	.disp-cv .enlace { display: inline; min-height: 0; padding: 13px 0; margin: -13px 14px -13px 0; font-size: inherit; white-space: nowrap; }
 }
 @media (max-width: 1023px) and (orientation: portrait) and (min-height: 800px) {
 	.portada { --banda-min: 90px; }
-}
-@media (max-width: 1023px) and (orientation: portrait) and (min-height: 900px) {
-	.portada { --extra: calc(296px + var(--mas, 0px)); }
-	.bajada-portada { display: block; padding: 10px var(--margen) 0; font-size: 15px; line-height: 1.35; color: var(--tinta-2); text-wrap: pretty; }
 }
 
 /* La pila: cinco pestañas. Es la navegación y es la pieza.
@@ -112,8 +106,8 @@
 .pila { flex: 1; display: flex; flex-direction: column; margin-top: calc(var(--oreja) + 14px - var(--reserva, 0px) / 7); min-height: calc(5 * var(--banda-min)); touch-action: pan-y pinch-zoom; }
 /* El destino del salto «Ir a las secciones» recibe el foco para que el siguiente Tab caiga en la primera pestaña: no es un control, no lleva anillo. */
 .pila:focus-visible { outline: none; box-shadow: none; }
-/* La fila de Técnico pesa un 20 % más: su dato va en dos renglones (la etiqueta nueva es más larga) y, con filas iguales, las cinco crecerían y la portada dejaría de entrar en la pantalla. El alto que suma se le descuenta al nombre (`--extra`). */
-.pila ol { flex: 1; display: grid; --peso-tec: 1.2fr; grid-template-rows: minmax(var(--banda-min), 1fr) minmax(var(--banda-min), var(--peso-tec)) repeat(3, minmax(var(--banda-min), 1fr)); }
+/* La fila de Desarrollo (la primera) pesa un 20 % más: su dato va en dos renglones (la etiqueta nueva es más larga) y, con filas iguales, las cinco crecerían y la portada dejaría de entrar en la pantalla. El alto que suma se le descuenta al nombre (`--extra`). */
+.pila ol { flex: 1; display: grid; --peso-tec: 1.2fr; grid-template-rows: minmax(var(--banda-min), var(--peso-tec)) repeat(4, minmax(var(--banda-min), 1fr)); }
 .banda { position: relative; transform-origin: 0 100%; }
 .banda:nth-child(1) { z-index: 1; --i: 0; }
 .banda:nth-child(2) { z-index: 2; --i: 1; }
@@ -301,24 +295,16 @@
 	.lugar { position: static; width: auto; text-align: left; font-size: 14px; }
 	.cabecera { display: flex; order: 0; flex-wrap: nowrap; align-items: center; gap: 24px; padding: 0; }
 	.pila { order: 0; }
-	.bajada-portada { order: 0; }
 	.cabecera .enlace { font-size: 15px; }
 	.cabecera .boton { min-height: 44px; font-size: 15px; padding: 0 16px; white-space: nowrap; }
 	.nombre { grid-column: 1; grid-row: 2; align-self: center; font-size: min(12.6vw, 20.5svh); padding-right: 40px; }
 	.titular { font-size: clamp(19px, 1.6vw, 25px); }
-	/* La bajada y la disponibilidad van juntas en la celda de abajo a la izquierda (en celular el contenedor «desaparece») */
-	.base-portada { display: flex; flex-direction: column; gap: 18px; grid-column: 1; grid-row: 3; padding: 0 40px 44px var(--margen); max-width: calc(34ch + var(--margen)); }
-	.prueba-portada { display: block; order: 0; font-size: 16px; line-height: 1.4; }
-	.disp-portada { display: block; order: 0; }
-	.disp-cv { padding-left: 20px; }
-	.bajada-portada {
-		display: block;
-		padding: 0;
-		font-size: 17px;
-		line-height: 1.45;
-		color: var(--tinta-2);
-		text-wrap: pretty;
-	}
+	/* La prueba y la disponibilidad van juntas en la celda de abajo a la izquierda (en celular el contenedor «desaparece») */
+	.base-portada { display: flex; flex-direction: column; gap: 14px; grid-column: 1; grid-row: 3; padding: 0 40px 44px var(--margen); max-width: calc(36ch + var(--margen)); }
+	.prueba-portada { order: 0; padding: 0; font-size: 17px; line-height: 1.4; }
+	.disp-portada { order: 0; padding: 0; font-size: 14px; line-height: 1.45; }
+	.disp-portada .enlace { font-size: 14px; }
+	.disp-cv { margin-top: 2px; }
 	.pila { grid-column: 2; grid-row: 1 / 4; margin-top: calc(var(--oreja) + 24px); min-height: 0; }
 	.pila ol { grid-template-rows: repeat(5, minmax(0, 1fr)); }
 	.pila .p1 .oreja { padding-left: 40px; }
@@ -328,13 +314,19 @@
 	.dato .mas { display: none; }
 	.asoma { width: 32%; right: calc(40px + 24px); }
 }
+/* Columna izquierda angosta (hasta 1339 px): con GitHub, los enlaces rápidos y «ES | EN» no entran en un renglón; se compactan para que el selector no baje a una tercera fila */
+@media (max-width: 1339px) and ((min-width: 1024px) or ((min-width: 800px) and (orientation: landscape) and (min-height: 521px))) {
+	.cabecera { gap: 14px; }
+	.cabecera .enlace { font-size: 14px; }
+	.cabecera .boton { font-size: 14px; padding: 0 12px; }
+}
 /* Dos columnas angostas (hasta 1339 px): el dato de Técnico no entra en un renglón antes del 0,01 (a 17 px, y menos aún con
    espaciado de texto ampliado, que también ensancha la cifra). Va en dos, del mismo cuerpo que los otros cuatro, y su fila pesa
    más (como en celular). El dato se arrima a la palabra, como en celular, para que las cinco filas sigan entrando en la pantalla.
    Desde 1340 px entra en un renglón; el tope de ancho de abajo lo hace pasar a dos cuando el texto crece (espaciado ampliado)
    y así no llega hasta el 0,01. */
 @media (max-width: 1339px) and ((min-width: 1024px) or ((min-width: 800px) and (orientation: landscape) and (min-height: 521px))) {
-	.pila ol { grid-template-rows: minmax(0, 1fr) minmax(0, var(--peso-tec)) repeat(3, minmax(0, 1fr)); }
+	.pila ol { grid-template-rows: minmax(0, var(--peso-tec)) repeat(4, minmax(0, 1fr)); }
 	.dato { margin-top: 2px; }
 	.dato-tec { text-wrap: balance; }
 }
@@ -346,35 +338,47 @@
    con sus dos líneas de dato, era más alta que lo que dejaba el nombre. */
 /* Tableta en vertical: el nombre y las palabras bajan un escalón y los renglones extra del dato (`.mas`) se omiten */
 @media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
-	.portada { --F: min(21vw, calc(10.5svh - 29px - var(--reserva, 0px) / 2.92)); } /* 29 px (eran 21): la línea de disponibilidad suma 25 px */
+	.portada { --F: min(21vw, calc(10.5svh - 34px - var(--reserva, 0px) / 2.92)); } /* 34 px (eran 21): la prueba y la disponibilidad suman unos 125 px */
 	.palabra { font-size: clamp(44px, 5.4svh, 72px); }
 	.dato .mas { display: none; }
 }
-/* Teléfono vertical bajo (375 × 667, 360 × 640, 320 × 640): pestañas más compactas */
-@media (max-width: 767px) and (max-height: 700px) {
-	.portada { --banda-min: 86px; --extra: 0px; --F: max(44px, min(30vw, calc((100svh - 108px - var(--reserva, 0px) - 5 * var(--banda-min)) / 2.62))); }
+/* Teléfono vertical de menos de 800 px de alto (360 × 740, 375 × 667, 360 × 640, 320 × 640): pestañas más compactas y el nombre cede el alto de la prueba y la
+   disponibilidad (`--bloque`): esas dos líneas se ven siempre. Los enlaces rápidos de la cabecera no entran: quedan en Contacto. */
+@media (max-width: 767px) and (max-height: 799px) {
+	.portada { --banda-min: 78px; --extra: 0px; --F: max(30px, min(30vw, calc((100svh - 108px - var(--bloque) - var(--reserva, 0px) - 5 * var(--banda-min)) / 2.62))); }
 	.cabecera { display: none; }
-	.palabra { font-size: clamp(36px, 10.4vw, 96px); }
-	.dato { font-size: 13px; }
+	.nombre { padding-top: 8px; }
+	.pila { margin-top: calc(var(--oreja) + 6px); }
+	.palabra { font-size: clamp(30px, 9vw, 96px); }
+	.dato { font-size: 12.5px; margin-top: 0; }
+	.cara { padding-bottom: calc(var(--oreja) + 1px); }
+	.prueba-portada, .disp-portada { font-size: 12.5px; line-height: 1.35; }
+	.prueba-portada { padding-top: 4px; }
+	.disp-portada { padding-top: 3px; }
 }
 /* Teléfono vertical muy bajo (320 × 568): el nombre y las pestañas un escalón más chicos, para que «Contacto» entre sin desplazar */
 @media (max-width: 767px) and (max-height: 600px) {
-	.portada { --banda-min: 72px; --extra: 0px; --F: 29px; }
-	.cabecera { display: none; }
-	.nombre { padding-top: 8px; }
+	.portada { --banda-min: 72px; --extra: 0px; --F: 24px; }
+	.titular { font-size: 15px; }
+	.prueba-portada { font-size: 12px; line-height: 1.3; padding-top: 3px; }
+	.pila { margin-top: calc(var(--oreja) + 2px); }
+	.cara { padding-bottom: var(--oreja); }
 	/* el titular nuevo, más ancho, llegaría hasta el lugar: «San Juan, Argentina» pasa a un renglón */
 	.lugar { width: auto; white-space: nowrap; }
-	.pila { margin-top: calc(var(--oreja) + 6px); }
-	.palabra { font-size: 32px; }
+	/* con el lugar en un renglón, «ES | EN» se corre a su izquierda (7,6 em dejaban 6,5 em para el lugar: se pisaban) */
+	html .portada .idioma { right: calc(var(--margen) + 11em); top: 0; }
+	.palabra { font-size: 30px; }
 	.dato { font-size: 12px; }
-	.cara { padding-bottom: calc(var(--oreja) + 1px); }
+	/* Sin alto para tres renglones más: la prueba y el CV de desarrollo se quedan; la línea de disponibilidad la dicen la pestaña Desarrollo («remoto») y Contacto */
+	.disp-portada .estado { display: none; }
+	.disp-portada { padding-top: 0; }
 }
 /* Portátil de poca altura (1366 × 657, 1280 × 720) */
 @media (max-height: 740px) and ((min-width: 1024px) or ((min-width: 800px) and (orientation: landscape) and (min-height: 521px))) {
 	.palabra { font-size: min(7vw, 8svh); }
 	.cara { padding-top: 6px; }
-	/* La disponibilidad (con los CV) pesa más que la bajada: con tan poca altura la bajada cede el lugar */
-	.bajada-portada { display: none; }
+	.base-portada { gap: 8px; padding-bottom: 28px; }
+	.prueba-portada { font-size: 15px; }
 }
 /* Celular apaisado y zoom alto: nombre a la izquierda, pila a la derecha. Entra en una pantalla a 844 × 390, 740 × 360 y
    667 × 375; en apaisados más bajos (800 × 360, 568 × 320) se desplaza un poco, dentro del tope de 1,5 pantallas. */
@@ -387,8 +391,9 @@
 	.cabeza { display: flex; flex-wrap: wrap; gap: 8px 16px; grid-column: 1; grid-row: 1; padding: 12px 16px 0 var(--margen); justify-content: flex-start; }
 	.lugar { position: static; width: auto; text-align: left; }
 	.cabecera { display: none; }
+	/* la prueba y la disponibilidad no entran en la columna del nombre (queda para el caso y Contacto) */
+	.prueba-portada, .disp-portada { display: none; }
 	.pila { order: 0; }
-	.bajada-portada { display: none; }
 	.nombre { grid-column: 1; grid-row: 2; align-self: center; font-size: min(10.5vw, 21svh); padding: 0 16px 12px var(--margen); }
 	.titular { font-size: 15px; }
 	.pila { grid-column: 2; grid-row: 1 / 3; margin-top: calc(var(--oreja) + 10px); min-height: calc(5 * var(--banda-min)); }

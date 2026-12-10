@@ -16,7 +16,7 @@ const BEACON = 'https://static.cloudflareinsights.com/beacon.min.js'; // analít
 const IMAGEN_DE_PAGINA = { '/': 'portada', '/tecnico/': 'tecnico', '/casos/': 'casos' };
 // Las ocho del caso, y al final las piezas propias: Método y Laboratorio, y la tarjeta de trabajo independiente (el Traductor está oculto, en borrador, hasta que funcione).
 const PAGINAS_TECNICO = ['tapa', 'el-caso', 'como-trabajo', 'que-hice-yo', 'como-se-verifico', 'circuito', 'prueba-centavo', 'prueba-dia', 'metodo', 'laboratorio', 'independiente'];
-const HREFS_LOMOS_DE_SALIDA = ['/', '/#logistica', '/tecnico/', '/#demos', '/#proyectos', '/#contacto'];
+const HREFS_LOMOS_DE_SALIDA = ['/', '/tecnico/', '/#demos', '/#logistica', '/#proyectos', '/#contacto'];
 
 const dist = hayDist ? cargarDist() : undefined;
 const contenido = hayDist ? cargarContenido() : [];

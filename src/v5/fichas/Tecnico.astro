@@ -16,7 +16,7 @@ import { esDeCamino, obraPrincipal } from '../../lib/contenido.ts';
 import { esPublicable } from '../../lib/estados.ts';
 import { capitalizar, textoEstadoDemo } from '../../lib/presentacion.ts';
 import { piezasTecnico } from '../../lib/proyectos.ts';
-import { textosSitio } from '../../lib/sitio.ts';
+import { textosSitio, tecnologias } from '../../lib/sitio.ts';
 import { casosDe, proyectosDe } from '../../i18n/colecciones';
 import { idiomaDe, rutaDe, traductor } from '../../i18n/idioma';
 import { estiloDePieza, idDePieza } from './piezas-tecnico';
@@ -55,7 +55,7 @@ const tres = piezas.length > 2;
 
 <Ficha id="tecnico">
 	<Pagina titulo={t('Tapa', 'Cover')} tapa>
-		<TituloFicha id="tecnico" palabra={t('Técnico', 'Software')} resto={t('e IA', 'and AI')} />
+		<TituloFicha id="tecnico" palabra={t('Desarrollo', 'Software')} resto={t('e IA', 'and AI')} />
 		<p class="rotulo busco">{busco}</p>
 		{
 			acerca && factura.length === sistema.length && (
@@ -75,6 +75,7 @@ const tres = piezas.length > 2;
 			<h3 class="rotulo" id="t-como">{t('Cómo trabajo', 'How I work')}</h3>
 			<p class="principio-c">{principio}</p>
 			{resto.length > 0 && <p class="honesto">{resto[0]}</p>}
+			<p class="con-tec"><span class="con-rot">{t('Con', 'With')}:</span> {tecnologias.join(' · ')}</p>
 		</section>
 		<div class="acciones pg-pie">
 			<a class="boton" href={rutaDe(idioma, caso ? `/casos/${caso.id}/` : '/tecnico/')} data-salir>{t('Ver el caso', 'See the case')} <span class="flecha" aria-hidden="true">→</span></a>
@@ -188,6 +189,19 @@ const tres = piezas.length > 2;
 	.f-tecnico .como { padding-top: 12px; border-top: 1px solid var(--regla); }
 	.f-tecnico .como .principio-c { margin-top: 4px; font-family: var(--f-cartel); font-stretch: 85%; font-weight: 600; font-size: clamp(21px, 5.9vw, 38px); line-height: 1.08; letter-spacing: -0.012em; text-wrap: balance; }
 	.f-tecnico .como .honesto { margin-top: 6px; font-size: 15px; line-height: 1.4; color: var(--texto-2); max-width: 44ch; }
+	/* Las tecnologías (lib/sitio.ts): una línea de texto, sin etiquetas ni logos; el rótulo en negrita y la lista en gris */
+	.f-tecnico .como .con-tec { margin-top: 8px; font-size: 14px; line-height: 1.4; color: var(--texto-2); max-width: 52ch; text-wrap: pretty; }
+	.f-tecnico .como .con-rot { font-weight: 700; color: var(--texto); }
+	/* En celular la lista cabe en dos renglones (a 14 px eran cuatro y la tapa dejaba de entrar en la pantalla) */
+	@media (max-width: 767px) { .f-tecnico .como .con-tec { margin-top: 4px; font-size: 12.5px; line-height: 1.3; } }
+	@media (orientation: landscape) and (max-height: 520px) { .f-tecnico .como .con-tec { margin-top: 2px; font-size: 11.5px; line-height: 1.2; } }
+	/* Celular y tableta en vertical: la figura del centavo cede 26 px de su mínimo y «Cómo trabajo» 4 px de aire, para que la línea de tecnologías entre sin que la tapa deje de caber */
+	@media (max-width: 1023px) and (orientation: portrait) {
+		.f-tecnico .centavo-b { min-height: 178px; }
+		.f-tecnico .como { padding-top: 8px; }
+		.f-tecnico .como .principio-c { margin-top: 2px; }
+		.f-tecnico .como .honesto { margin-top: 3px; }
+	}
 
 	/* La línea «Busco: …» bajo el título (la misma que dice /tecnico/: lib/sitio.ts) */
 	.f-tecnico .tapa .busco { margin: 0; max-width: 46ch; }
@@ -214,6 +228,10 @@ const tres = piezas.length > 2;
 	}
 	/* Angosto (menos de 360 px): «Ver el caso» y la descarga entran en una fila. «Descargar » sale de la vista, pero queda
 	   en el nombre accesible («Descargar CV: PDF · …»), que así contiene el rótulo visible (2.5.3). */
+	/* En inglés el «Download » entero no deja entrar las dos acciones en una fila hasta 400 px: se acorta igual que en pantallas angostas */
+	@media (max-width: 400px) {
+		:lang(en) .f-tecnico .tapa .acciones .largo { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+	}
 	@media (max-width: 359px) {
 		.f-tecnico .tapa .acciones .largo { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 	}

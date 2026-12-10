@@ -1,13 +1,13 @@
 <!--
 Preguntas frecuentes del asistente. Escritas a mano y revisadas por Matías: es el único texto del contexto que no sale de src/.
 Reglas: solo lo que ya está publicado en la web (o en el CV público); nada de sueldo, disponibilidad ni nombre del empleador.
-BORRADOR del 27/11/2026: Matías tiene que confirmar cada respuesta, en especial la del idioma (lo dice el CV técnico, que se descarga).
+BORRADOR del 27/11/2026: Matías tiene que confirmar cada respuesta, en especial la del idioma (lo dice el CV de desarrollo, que se descarga).
 Estos comentarios no llegan al modelo (el generador los quita).
 -->
-- ¿Qué tipo de trabajo busca Matías? Desarrollo de software y automatización con IA, en forma remota y abierto a otros países (así lo dice la página «Técnico e IA»: /#tecnico).
+- ¿Qué tipo de trabajo busca Matías? Desarrollo de software y automatización con IA, en forma remota y abierto a otros países (así lo dice la página «Desarrollo e IA»: /#tecnico).
 - ¿Qué parte hace él y qué parte hace la IA? Él concibe, diseña, dirige y verifica sus sistemas; los desarrolla con IA, que escribe el código bajo su dirección. Cada caso y cada demo detalla su parte (por ejemplo /casos/automatizacion-facturas/).
-- ¿Dónde se descarga el CV? En la sección Contacto (/#contacto) hay dos CV en PDF, de descarga gratuita: el de logística y minería y el técnico e IA.
-- ¿Qué nivel de inglés tiene? El CV técnico, de descarga pública, declara inglés básico (A2). Para una conversación en vivo conviene escribirle antes y acordar el formato.
+- ¿Dónde se descarga el CV? En la sección Contacto (/#contacto) hay dos CV en PDF, de descarga gratuita: el de logística y minería y el de desarrollo e IA.
+- ¿Qué nivel de inglés tiene? El CV de desarrollo, de descarga pública, declara inglés básico (A2). Para una conversación en vivo conviene escribirle antes y acordar el formato.
 - ¿Qué demos se pueden probar? Hay tres, con datos ficticios y código público, que corren en el navegador: el lector y conciliador de facturas, el control de flota y el tablero de cobranzas. Están en /#demos.
 - ¿Los casos de estudio muestran sistemas reales? Son trabajos reales de una empresa de seguridad privada de San Juan, contados de forma anonimizada: se explica el problema, qué se construyó y el resultado. No se publican código, capturas ni datos de esos sistemas. Las demos son propias, hechas desde cero y con datos ficticios.
 - ¿Cómo se contacta a Matías? Por correo, WhatsApp o LinkedIn: los datos están en <contacto> y en /#contacto.

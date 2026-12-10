@@ -12,20 +12,25 @@ import { demoVisible } from '../lib/estados';
 import { proyectosV5 } from '../lib/proyectos';
 import { listaConY } from '../lib/presentacion';
 import { textosSitio } from '../lib/sitio';
-import { correo, cuentaDemos, duracionAltaMontana, ficha, linkedin, minas, nombre, telefono, textoProyectos } from './datos';
+import { correo, cuentaDemos, duracionAltaMontana, ficha, github, linkedin, minas, nombre, telefono, textoProyectos } from './datos';
 import SelectorIdioma from './SelectorIdioma.astro';
-import { demosDe, proyectosDe } from '../i18n/colecciones';
-import { idiomaDe, traductor } from '../i18n/idioma';
+import { esDeCamino, obraPrincipal } from '../lib/contenido';
+import { esPublicable } from '../lib/estados';
+import { casosDe, demosDe, proyectosDe } from '../i18n/colecciones';
+import { idiomaDe, rutaDe, traductor } from '../i18n/idioma';
 
 const idioma = idiomaDe(Astro.currentLocale);
 const t = traductor(idioma);
-const { titular, bajadaPortada, pruebaPortada, ubicacion, disponibilidad } = textosSitio(idioma);
+const { titular, pruebaPortada, ubicacion, disponibilidad } = textosSitio(idioma);
 const cv = cvDe(idioma);
 // Los CV con PDF publicado (el enlace va directo al archivo, como en Contacto).
 const cvs = [
-	{ texto: t('CV técnico', 'Software CV'), pdf: cv.tecnico },
+	{ texto: t('CV de desarrollo', 'Software CV'), pdf: cv.tecnico },
 	{ texto: t('CV logística', 'Logistics CV'), pdf: cv.logistica },
 ].flatMap((c) => (c.pdf ? [{ texto: c.texto, archivo: c.pdf.archivo }] : []));
+// La prueba de la primera pantalla enlaza al caso principal del camino de desarrollo (el de las facturas).
+const casos = (await casosDe(idioma, ({ data }) => esPublicable(data))).filter((c) => esDeCamino(c.data, 'tecnico'));
+const obra = obraPrincipal(casos);
 const demos = await demosDe(idioma, ({ data }) => demoVisible(data));
 // Los mismos proyectos que la ficha Proyectos (si no, la pestaña diría «un juego» y la ficha mostraría también la novela).
 // De la novela no se lee ninguna entrada, solo sus textos fijos: ver lib/proyectos.ts.
@@ -51,6 +56,7 @@ const con = ficha('contacto', idioma);
 		<p class="lugar">{ubicacion}</p>
 		<nav class="cabecera" aria-label={t('Enlaces rápidos', 'Quick links')}>
 			<a class="enlace ext" href={linkedin} rel="noopener">LinkedIn</a>
+			<a class="enlace ext" href={github} rel="noopener">GitHub</a>
 			<a class="boton" href={`mailto:${correo}`}>{t('Escribir por correo', 'Send an email')}</a>
 		</nav>
 		<SelectorIdioma />
@@ -63,40 +69,23 @@ const con = ficha('contacto', idioma);
 		<span class="titular">{titular}</span>
 	</h1>
 	<div class="base-portada">
-		<p class="prueba-portada">{pruebaPortada}</p>
-		<p class="bajada-portada">{bajadaPortada}</p>
+		<p class="prueba-portada">{obra ? <a href={rutaDe(idioma, `/casos/${obra.id}/`)}>{pruebaPortada}</a> : pruebaPortada}</p>
 		<p class="disp-portada">
-			<span class="estado"><span class="lampara prendida" aria-hidden="true"></span><span>{disponibilidad}</span></span>{' '}
-			{cvs.length > 0 && (
-				<span class="disp-cv">
-					{cvs.map((c) => (
-						<a class="enlace baja" href={c.archivo} download>{c.texto}<span class="solo-lector"> (PDF)</span></a>
-					))}
-				</span>
-			)}
+			<span class="estado"><span class="lampara prendida" aria-hidden="true"></span><span>{disponibilidad}</span></span>
+			{
+				cvs.length > 0 && (
+					<span class="disp-cv">
+						{cvs.map((c) => (
+							<a class="enlace baja" href={c.archivo} download>{c.texto} (PDF)</a>
+						))}
+					</span>
+				)
+			}
 		</p>
 	</div>
 
 	<nav class="pila" id="secciones" aria-label={t('Secciones', 'Sections')} tabindex="-1">
 		<ol>
-			<li class={`banda c-${log.color} p${log.posicion}`}>
-				<a href={`#${log.id}`} data-banda={log.id}>
-					<span class="oreja" aria-hidden="true"><span class="num">{log.numero}</span></span>
-					<span class="cara">
-						<span class="asoma asoma-log" aria-hidden="true">
-							<svg viewBox="0 0 120 70" preserveAspectRatio="xMaxYMax meet" focusable="false">
-								<polygon class="s3" points="0,46 22,30 36,38 62,10 80,26 96,18 120,2 120,70 0,70"></polygon>
-								<polygon class="s2" points="0,56 26,40 46,48 74,24 92,34 120,18 120,70 0,70"></polygon>
-								<polygon class="s1" points="10,70 40,54 58,58 92,38 106,44 120,36 120,70"></polygon>
-								<polyline class="cam" pathLength="1" points="18,66 92,58 28,48 88,34"></polyline>
-								<polygon class="ban" points="88,34 88,24 98,24 101,28 88,28"></polygon>
-							</svg>
-						</span>
-						<span class="palabra cartel">{log.corto}</span>
-						<span class="dato"><span class="resto">{t('y minería', 'and mining')}</span> · {duracionAltaMontana(idioma)} {t('en minas', 'in mining logistics')}<span class="mas"> · {t('inducciones en', 'mine-site inductions at')} {listaConY([...minas], idioma)}</span></span>
-					</span>
-				</a>
-			</li>
 			<li class={`banda c-${tec.color} p${tec.posicion}`}>
 				<a href={`#${tec.id}`} data-banda={tec.id}>
 					<span class="oreja" aria-hidden="true"><span class="num">{tec.numero}</span></span>
@@ -118,6 +107,24 @@ const con = ficha('contacto', idioma);
 						<span class="dato">
 							{partesDemos.length > 0 && <span class="resto">{partesDemos[0]}</span>}{partesDemos.slice(1).map((p) => ` · ${p}`)}<span class="mas"> · {t('escritas desde cero, con datos ficticios', 'built from scratch, with fictitious data')}</span>
 						</span>
+					</span>
+				</a>
+			</li>
+			<li class={`banda c-${log.color} p${log.posicion}`}>
+				<a href={`#${log.id}`} data-banda={log.id}>
+					<span class="oreja" aria-hidden="true"><span class="num">{log.numero}</span></span>
+					<span class="cara">
+						<span class="asoma asoma-log" aria-hidden="true">
+							<svg viewBox="0 0 120 70" preserveAspectRatio="xMaxYMax meet" focusable="false">
+								<polygon class="s3" points="0,46 22,30 36,38 62,10 80,26 96,18 120,2 120,70 0,70"></polygon>
+								<polygon class="s2" points="0,56 26,40 46,48 74,24 92,34 120,18 120,70 0,70"></polygon>
+								<polygon class="s1" points="10,70 40,54 58,58 92,38 106,44 120,36 120,70"></polygon>
+								<polyline class="cam" pathLength="1" points="18,66 92,58 28,48 88,34"></polyline>
+								<polygon class="ban" points="88,34 88,24 98,24 101,28 88,28"></polygon>
+							</svg>
+						</span>
+						<span class="palabra cartel">{log.corto}</span>
+						<span class="dato"><span class="resto">{t('y minería', 'and mining')}</span> · {duracionAltaMontana(idioma)} {t('en minas', 'in mining logistics')}<span class="mas"> · {t('inducciones en', 'mine-site inductions at')} {listaConY([...minas], idioma)}</span></span>
 					</span>
 				</a>
 			</li>

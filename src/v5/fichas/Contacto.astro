@@ -2,7 +2,7 @@
 // Ficha 05 · Contacto.
 // Páginas: Escribir (el fichero de canales) y «CV y este sitio» (sin PDF publicado: «Este sitio»). Correo, teléfono, LinkedIn, CV y estudios salen de src/lib: no hay datos de contacto escritos acá.
 import { cvDe, cvEnEspanol, telefono } from '../../lib/datos-pendientes';
-import { correo, linkedin, telefonoVisible, textosSitio } from '../../lib/sitio';
+import { correo, github, linkedin, telefonoVisible, textosSitio } from '../../lib/sitio';
 import { idiomaDe, traductor } from '../../i18n/idioma';
 import { nombre } from '../datos';
 import Ficha from '../Ficha.astro';
@@ -29,19 +29,27 @@ interface Canal {
 	href: string;
 	externo: boolean;
 	partes: string[];
+	/** Un segundo enlace en la misma fila del fichero (LinkedIn y GitHub comparten la fila: con cinco filas la primera página no entra en el celular). */
+	junto?: Canal;
 }
 // Sin teléfono público no hay filas de WhatsApp ni de Teléfono (datos-pendientes.ts).
 const canales: Canal[] = [
 	{ via: t('Correo', 'Email'), href: `mailto:${correo}`, externo: false, partes: [`${usuarioCorreo}@`, dominioCorreo] },
 	...(telefono?.whatsapp ? [{ via: 'WhatsApp', href: telefono.whatsapp, externo: true, partes: [numero] }] : []),
 	...(telefono ? [{ via: t('Teléfono', 'Phone'), href: `tel:${telefono.tel}`, externo: false, partes: [numero] }] : []),
-	{ via: 'LinkedIn', href: linkedin, externo: true, partes: [`${nombre.primero} ${nombre.apellido}`] },
+	{
+		via: 'LinkedIn',
+		href: linkedin,
+		externo: true,
+		partes: [`${nombre.primero} ${nombre.apellido}`],
+		junto: { via: 'GitHub', href: github, externo: true, partes: [github.replace('https://github.com/', '')] },
+	},
 ];
 
 // Los CV: solo los que tienen PDF. Sin ninguno, la página se llama «Este sitio» y la lista no se dibuja.
 const cvs = [
 	{ titulo: t('CV de logística y minería', 'Logistics and mining CV'), pdf: cv.logistica, camino: 'logistica' as const },
-	{ titulo: t('CV técnico e IA', 'Software and AI CV'), pdf: cv.tecnico, camino: 'tecnico' as const },
+	{ titulo: t('CV de desarrollo e IA', 'Software and AI CV'), pdf: cv.tecnico, camino: 'tecnico' as const },
 ].flatMap((c) => (c.pdf ? [{ titulo: c.titulo, pdf: c.pdf, camino: c.camino }] : []));
 const tituloPagina2 = cvs.length > 0 ? t('CV y este sitio', 'CV and this site') : t('Este sitio', 'This site');
 ---
@@ -55,12 +63,14 @@ const tituloPagina2 = cvs.length > 0 ? t('CV y este sitio', 'CV and this site') 
 		<ul class="canales der">
 			{
 				canales.map((c) => (
-					<li class="canal">
-						<a href={c.href} class:list={{ ext: c.externo }} rel={c.externo ? 'noopener' : undefined}>
-							<span class="via">{c.via}</span>
-							<span class="valor">{c.partes.map((t) => <span>{t}</span>)}</span>
-							{!c.externo && <span class="ir" aria-hidden="true">→</span>}
-						</a>
+					<li class:list={['canal', { doble: !!c.junto }]}>
+						{[c, ...(c.junto ? [c.junto] : [])].map((x) => (
+							<a href={x.href} class:list={{ ext: x.externo }} rel={x.externo ? 'noopener' : undefined}>
+								<span class="via">{x.via}</span>
+								<span class="valor">{x.partes.map((t) => <span>{t}</span>)}</span>
+								{!x.externo && <span class="ir" aria-hidden="true">→</span>}
+							</a>
+						))}
 					</li>
 				))
 			}
@@ -120,6 +130,16 @@ const tituloPagina2 = cvs.length > 0 ? t('CV y este sitio', 'CV and this site') 
 	.f-contacto .canal:first-child .ir { grid-row: 2; }
 	.f-contacto .canal:first-child .valor span { display: block; }
 	.f-contacto .canal:last-child a { padding-bottom: 36px; }
+	/* LinkedIn y GitHub comparten fila: dos enlaces del mismo ancho; la solapa de la fila la dibuja el <li>, no cada enlace */
+	.f-contacto .canal.doble::before { content: ''; position: absolute; left: calc(100% * var(--xn)); bottom: 100%; width: 28%; height: 22px; background: var(--c); clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 100%, 0 100%); }
+	.f-contacto .canal.doble > a { flex: 1 1 0; min-width: 0; }
+	.f-contacto .canal.doble > a::before { display: none; }
+	.f-contacto .canal.doble > a { column-gap: 6px; }
+	.f-contacto .canal.doble > a:first-child { padding-right: 10px; }
+	.f-contacto .canal.doble > a + a { padding-left: 14px; box-shadow: inset 2px 0 0 color-mix(in srgb, var(--tx) 25%, transparent); }
+	.f-contacto .canal.doble > a + a:focus-visible { box-shadow: none; }
+	@media (max-width: 767px) { .f-contacto .canal.doble .valor { font-size: 19px; } }
+	@media (max-width: 340px) { .f-contacto .canal.doble .valor { font-size: 16px; } }
 	.f-contacto .canal a:active { transform: translateY(-4px); }
 	@media (hover: hover) { .f-contacto .canal a:hover { transform: translateY(-8px); } }
 	.f-contacto .canal a:focus-visible { outline: 3px solid var(--tx); outline-offset: -8px; box-shadow: none; }
@@ -161,7 +181,7 @@ const tituloPagina2 = cvs.length > 0 ? t('CV y este sitio', 'CV and this site') 
 		   no el de la pantalla (con 5,4vw el «.ar» caía a un tercer renglón) */
 		.f-contacto .canal { container-type: inline-size; }
 		.f-contacto .canal:first-child .valor { font-size: min(88px, calc((100cqi - 80px) / 7.8)); }
-		.f-contacto .canal a::before { height: 30px; width: 24%; }
+		.f-contacto .canal a::before, .f-contacto .canal.doble::before { height: 30px; width: 24%; }
 	}
 	/* Celular en vertical hasta 900 px de alto: con la línea de disponibilidad (y en inglés, también la de idiomas) la primera página
 	   no entra con filas holgadas; las filas ceden su mínimo (donde sobra lugar crecen igual: son flexibles). */

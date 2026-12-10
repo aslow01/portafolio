@@ -6,6 +6,8 @@ import type { Idioma } from '../i18n/idioma.ts';
 
 export const correo = 'contacto@matiasormeno.com.ar';
 export const linkedin = 'https://www.linkedin.com/in/mat%C3%ADas-orme%C3%B1o-98208a3b3';
+/** Perfil público de GitHub (las demos viven en repositorios propios de esa cuenta). */
+export const github = 'https://github.com/aslow01';
 export const ubicacion = 'San Juan, Argentina';
 
 /** El nombre del autor, en partes y completo (scripts/datos-v5.test.mjs comprueba que coincidan). */
@@ -18,10 +20,13 @@ export const bajadaPortada =
 
 /** La prueba de la primera pantalla: las cifras son las del caso «automatizacion-facturas» (resultado.cifra 40 → 300+ y los más de 2.000 comprobantes por mes). */
 export const pruebaPortada =
-	'En uso diario: un cargador de facturas que pasó de 40 a más de 300 por jornada (más de 2.000 comprobantes por mes).';
+	'Automaticé la carga de facturas de una empresa: de 40 a más de 300 por jornada de carga, en uso diario desde agosto de 2026.';
 
 /** Disponibilidad, escrita una sola vez (portada y Contacto). Sin fechas ni mención del empleo actual (decisión del 9/12/2026). */
 export const disponibilidad = 'Disponible para trabajo remoto, también fuera de Argentina.';
+
+/** Tecnologías con las que trabaja, en el orden en que se muestran (tapa de Desarrollo, portada y /tecnico/). Python, SQL y TypeScript/JavaScript confirmados por Matías el 10/12/2026. */
+export const tecnologias = ['TypeScript', 'JavaScript', 'Python', 'SQL', 'Svelte', 'Astro', 'n8n', 'Vitest', 'Playwright', 'Claude Code'] as const;
 
 /** Qué busca, escrito una sola vez: lo dicen la tapa de la ficha Técnico (portada) y la de /tecnico/ (9/12/2026). */
 export const busco = 'Busco: desarrollo de software · remoto · abierto a otros países';
@@ -30,7 +35,7 @@ export const busco = 'Busco: desarrollo de software · remoto · abierto a otros
 export const minas = ['Vicuña', 'Veladero', 'Pachón'] as const;
 
 /** Descripción por defecto de una página (la que no trae la suya). */
-export const descripcionSitio = `Portafolio de ${nombre.completo}: logística y minería, y técnico e IA.`;
+export const descripcionSitio = `Portafolio de ${nombre.completo}: logística y minería, y desarrollo e IA.`;
 
 /**
  * Imagen y texto alternativo de la vista previa al compartir (WhatsApp, LinkedIn, correo). Salen de
@@ -84,7 +89,7 @@ const enIngles = {
 	titular: 'Software development and AI automation',
 	bajadaPortada: 'I design automations for the administration team, develop them with AI under my direction, and verify them with automated tests.',
 	descripcionSitio: `Portfolio of ${nombre.completo}: software development and AI automation, plus mining logistics.`,
-	pruebaPortada: 'In daily use: an invoice-entry tool that went from 40 to 300+ invoices per workday (2,000+ documents a month).',
+	pruebaPortada: 'I automated purchase-invoice entry for a company: from 40 to 300+ per processing day, in daily use since August 2026.',
 	disponibilidad: 'Available for remote work, including outside Argentina.',
 	busco: 'Looking for: remote software development · open to international employers',
 	comprobantesPorMes: 'more than 2,000 documents per month',
