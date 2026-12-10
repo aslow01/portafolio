@@ -20,6 +20,7 @@ import { circuitoDe } from '../lib/circuito.ts';
 import { esDeCamino, filasAutoria, obraPrincipal } from '../lib/contenido.ts';
 import { cvDe, cvEnEspanol } from '../lib/datos-pendientes.ts';
 import { demoVisible, esPublicable, soloPublicable } from '../lib/estados.ts';
+import { demosParaInventario } from '../lib/demo-n8n.ts';
 import { inventarioPublicado, textoEstadoDemo } from '../lib/presentacion.ts';
 import { piezasTecnico } from '../lib/proyectos.ts';
 import { mailto, textosSitio } from '../lib/sitio.ts';
@@ -45,7 +46,7 @@ const idioma = idiomaDe(Astro.currentLocale);
 const t = traductor(idioma);
 const cv = cvDe(idioma);
 const circuitoLector = circuitoDe(idioma);
-const { comoTrabajo, enfasisComoTrabajo, estudiosActuales, bajadaPortada } = textosSitio(idioma);
+const { comoTrabajo, enfasisComoTrabajo, estudiosActuales, bajadaPortada, busco } = textosSitio(idioma);
 const casosCentavo = casosCentavoDe(idioma);
 const lecturasReloj = lecturasRelojDe(idioma);
 const rotulosJornada = rotulosJornadaDe(idioma);
@@ -54,7 +55,7 @@ const obra = obraPrincipal(todos.filter((c) => esDeCamino(c.data, 'tecnico')));
 const demos = await demosDe(idioma, ({ data }) => demoVisible(data));
 // Las piezas propias del camino técnico (método, laboratorio, traductor): las páginas 9 a 11, una carta grande cada una.
 const piezas = piezasTecnico(await proyectosDe(idioma), undefined, idioma);
-const inventario = inventarioPublicado(todos, demos, undefined, idioma, null);
+const inventario = inventarioPublicado(todos, demosParaInventario(demos, idioma), undefined, idioma, null);
 
 // Trabajo independiente (src/lib/trabajo-independiente.ts): las referencias anónimas y los sitios con permiso del cliente; sin
 // ninguno, la página no se genera. La vista previa con datos ficticios (variable VISTA_PREVIA=independiente) existe solo en `npm run dev`: en el
@@ -113,13 +114,13 @@ const ticks = marcasReloj();
 			<Pagina id="tapa" titulo={t('Tapa', 'Cover')} tapa>
 				{
 					idioma === 'en' ? (
-						<h1 class="h1-t cartel" id="t-tecnico" tabindex="-1">Software <span class="resto">development and AI automation</span></h1>
+						<h1 class="h1-t cartel" id="t-tecnico" tabindex="-1">Software <span class="resto">and AI</span></h1>
 					) : (
-						<h1 class="h1-t cartel" id="t-tecnico" tabindex="-1">Desarrollo <span class="resto">de software y automatización</span></h1>
+						<h1 class="h1-t cartel" id="t-tecnico" tabindex="-1">Técnico <span class="resto">e IA</span></h1>
 					)
 				}
 				<p class="pg-lead">{bajadaPortada}</p>
-				<p class="rotulo" data-consulta-invita>{t('Busco: desarrollo de software · remoto · abierto a otros países', 'Looking for: remote software development · open to international employers')}</p>
+				<p class="rotulo" data-consulta-invita>{busco}</p>
 				<div class="acciones">
 					{
 						cv.tecnico && (

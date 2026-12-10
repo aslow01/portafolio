@@ -16,3 +16,26 @@ const carpeta = expediente ? getComputedStyle(expediente).getPropertyValue('--fo
 
 if (hueso) document.querySelector<HTMLAnchorElement>('.lomos .inicio a')?.setAttribute('data-color', hueso);
 if (carpeta) expediente?.querySelectorAll<HTMLAnchorElement>('a.volver[data-salir]').forEach((a) => a.setAttribute('data-color', carpeta));
+
+// «Leer el caso en una página»: pone o saca la clase «una-pagina» de la ficha (interiores.css apila las páginas y esconde el
+// paginador). El botón está en la tapa, que es la página donde se empieza: al volver al carrusel, la ficha queda en ella.
+// El «resize» que se dispara aquí hace que pestanas.ts vuelva a decidir qué páginas son inertes; el cambio se anuncia en una región de estado.
+const boton = expediente?.querySelector<HTMLButtonElement>('[data-una-pagina]');
+const hojas = expediente?.querySelector<HTMLElement>('.hojas');
+if (expediente && boton && hojas) {
+	const aviso = expediente.querySelector<HTMLElement>('[data-una-aviso]');
+	const rol = hojas.getAttribute('aria-roledescription');
+	boton.addEventListener('click', () => {
+		const una = expediente.classList.toggle('una-pagina');
+		boton.textContent = (una ? boton.dataset.textoPaginas : boton.dataset.textoUna) ?? '';
+		// Apilada, la región ya no es un carrusel.
+		if (rol) {
+			if (una) hojas.removeAttribute('aria-roledescription');
+			else hojas.setAttribute('aria-roledescription', rol);
+		}
+		hojas.scrollTop = 0;
+		hojas.scrollLeft = 0;
+		dispatchEvent(new Event('resize'));
+		if (aviso) aviso.textContent = (una ? boton.dataset.avisoUna : boton.dataset.avisoPaginas) ?? '';
+	});
+}

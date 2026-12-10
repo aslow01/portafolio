@@ -114,8 +114,8 @@ test('el nivel de inglés: solo lo que dice el CV técnico, de descarga pública
 	assert.ok(!/fluido|fluent|bilingüe|bilingual/i.test(texto));
 });
 
-test('la frase de lo que busca coincide con la que dice la página técnica', () => {
-	const pagina = readFileSync(join(RAIZ, 'src', 'pages', 'tecnico.astro'), 'utf8');
+test('la frase de lo que busca coincide con la que dicen las dos tapas técnicas (una sola fuente: lib/sitio.ts)', () => {
+	const pagina = readFileSync(join(RAIZ, 'src', 'lib', 'sitio.ts'), 'utf8');
 	assert.match(pagina, /abierto a otros países/);
 	assert.match(texto, /abierto a otros países/);
 });

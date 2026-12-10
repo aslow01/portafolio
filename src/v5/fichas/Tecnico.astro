@@ -27,7 +27,7 @@ const idioma = idiomaDe(Astro.currentLocale);
 const t = traductor(idioma);
 const cv = cvDe(idioma);
 const rotulosJornada = rotulosJornadaDe(idioma);
-const { comoTrabajo } = textosSitio(idioma);
+const { comoTrabajo, busco } = textosSitio(idioma);
 const casos = (await casosDe(idioma, ({ data }) => esPublicable(data))).filter((c) => esDeCamino(c.data, 'tecnico'));
 const caso = obraPrincipal(casos);
 const cifras = jornada(caso?.data.resultado);
@@ -56,6 +56,7 @@ const tres = piezas.length > 2;
 <Ficha id="tecnico">
 	<Pagina titulo={t('Tapa', 'Cover')} tapa>
 		<TituloFicha id="tecnico" palabra={t('Técnico', 'Software')} resto={t('e IA', 'and AI')} />
+		<p class="rotulo busco">{busco}</p>
 		{
 			acerca && factura.length === sistema.length && (
 				<figure class="centavo-b der">
@@ -188,16 +189,23 @@ const tres = piezas.length > 2;
 	.f-tecnico .como .principio-c { margin-top: 4px; font-family: var(--f-cartel); font-stretch: 85%; font-weight: 600; font-size: clamp(21px, 5.9vw, 38px); line-height: 1.08; letter-spacing: -0.012em; text-wrap: balance; }
 	.f-tecnico .como .honesto { margin-top: 6px; font-size: 15px; line-height: 1.4; color: var(--texto-2); max-width: 44ch; }
 
+	/* La línea «Busco: …» bajo el título (la misma que dice /tecnico/: lib/sitio.ts) */
+	.f-tecnico .tapa .busco { margin: 0; max-width: 46ch; }
+
 	@media (min-width: 1024px), (orientation: landscape) and (max-height: 520px) and (min-width: 640px) {
 		.f-tecnico .centavo-b { min-height: 0; }
 	}
 	@media (max-height: 760px) and (max-width: 767px) {
-		.f-tecnico .centavo-b { min-height: 170px; }
+		.f-tecnico .centavo-b { min-height: 132px; }
+		.f-tecnico .tapa .busco { font-size: 12px; letter-spacing: 0.04em; line-height: 1.3; }
 		.f-tecnico .como .principio-c { font-size: 20px; }
+		.f-tecnico .como .honesto { font-size: 14px; line-height: 1.35; }
 	}
 	@media (orientation: landscape) and (max-height: 520px) {
 		.f-tecnico .centavo-b { min-height: 0; max-height: calc(100svh - var(--cabeza) - var(--pag) - 30px); }
 		.f-tecnico .como .principio-c { font-size: 19px; }
+		.f-tecnico .tapa .busco { font-size: 11.5px; letter-spacing: 0.03em; line-height: 1.25; }
+		.f-tecnico .tapa .pg { row-gap: 6px; }
 	}
 	/* Herramientas propias, en el celular: «Ver resumen» de la carta de arriba sube un poco, para que la carta de abajo, que
 	   la cruza, no le tape el subrayado (con «Abrir» no llegaba a tocarla) */

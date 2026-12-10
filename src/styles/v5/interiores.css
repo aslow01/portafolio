@@ -321,6 +321,95 @@ body:has(.expediente.c-cobre) { background: var(--cobre); }
 	.lectura { columns: 2; column-gap: 28px; }
 }
 
+/* ---------- «Leer el caso en una página» ----------
+   Un botón de la tapa apila las páginas del caso, una debajo de la otra, con la clase «una-pagina» (caso.ts). Es lo mismo que
+   hace `.sin-js` en sistema.css, pero con la ficha fija: la que se desplaza es la región `.hojas`. Sin JavaScript ya van apiladas,
+   y el botón no hace falta. */
+/* El botón va bajo la carátula, en su misma columna: en pantallas anchas y apaisadas la columna de la derecha tiene lugar de sobra,
+   y así la tapa no crece. */
+.caratula-col { display: flex; flex-direction: column; }
+.una-pagina-btn { align-self: flex-start; text-align: left; }
+.sin-js .una-pagina-btn { display: none; }
+.expediente.una-pagina .hojas {
+	display: block;
+	overflow-x: hidden;
+	overflow-y: auto;
+	scroll-snap-type: none;
+	scrollbar-width: thin;
+	/* el paginador no está: los lomos de abajo (celular) no tapan el final */
+	padding-bottom: calc(var(--lomos) + env(safe-area-inset-bottom, 0px));
+}
+/* El botón suma una fila a la tapa: en las pantallas bajas la carátula se aprieta un poco para que la tapa siga entrando */
+@media (max-height: 760px) and (max-width: 767px) {
+	.expediente .tapa .pg { gap: 12px; }
+	.caratula > div { padding: 6px 0 7px; }
+}
+@media (max-width: 359px) and (max-height: 700px) {
+	.expediente .tapa .pg { gap: 9px; }
+	.caratula > div { padding: 4px 0 5px; }
+	.caratula dd { font-size: 17px; }
+	.caratula small { margin-top: 2px; line-height: 1.3; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+	.caratula > div { padding: 5px 0 6px; }
+	.caratula dd { font-size: 17px; }
+	.caratula small { margin-top: 2px; font-size: 12.5px; line-height: 1.3; }
+}
+.expediente.una-pagina .hojas::-webkit-scrollbar { display: initial; }
+.expediente.una-pagina .paginador { display: none; }
+.expediente.una-pagina .pagina {
+	flex: none;
+	overflow: visible;
+	scroll-snap-align: none;
+	scroll-snap-stop: normal;
+	background: var(--fondo);
+}
+.expediente.una-pagina .pagina + .pagina { border-top: 1px solid var(--regla); }
+.expediente.una-pagina .pagina:last-child { padding-bottom: 40px; }
+
+/* ---------- Impresión (y «Guardar como PDF») ----------
+   El caso sale siempre entero y sobre papel: sin carpeta de color, cabeza, paginador, lomos ni botones; tinta sobre claro;
+   las páginas una detrás de la otra, sin cortarse a la mitad. */
+@media print {
+	@page { margin: 16mm 14mm; }
+	:root .expediente.ficha.fija { position: static; display: block; padding: 0; animation: none; background: #fff; }
+	html, body, html.con-ficha, html.con-ficha body { overflow: visible; height: auto; background: #fff; }
+	.saltar, .ficha-cabeza, .paginador, .lomos, .cortina, .una-pagina-btn, [data-una-aviso], [class*='consulta'] { display: none; }
+	:root .expediente .hojas { display: block; overflow: visible; height: auto; padding: 0; }
+	:root .expediente .pagina {
+		--fondo: var(--claro);
+		--texto: var(--tinta);
+		--texto-2: var(--tinta-2);
+		--regla: var(--regla-pliego);
+		display: block;
+		flex: none;
+		overflow: visible;
+		width: auto;
+		padding: 0 0 10mm;
+		background: #fff;
+		color: var(--tinta);
+		break-inside: avoid;
+	}
+	:root .expediente .pagina .pg { display: block; }
+	:root .expediente .pagina .pg > * + * { margin-top: 4mm; }
+	:root .expediente .pagina:not(.tapa) { border-top: 1px solid var(--regla-pliego); padding-top: 8mm; }
+	.expediente .pliego { padding: 0; box-shadow: none; background: transparent; }
+	.expediente .solapa-h { clip-path: none; padding: 0; margin-bottom: 3mm; min-height: 0; }
+	.expediente .folio { display: none; }
+	.expediente .h1-t { font-size: 34pt; }
+	.expediente .pg-sub { font-size: 24pt; }
+	.expediente .cifra-c { font-size: 60pt; }
+	.expediente .lectura { max-width: none; display: block; columns: auto; }
+	.expediente .lectura > * + * { margin-top: 3mm; }
+	.expediente .lectura p, .expediente .lectura li { font-size: 11pt; }
+	.expediente .lectura > p:first-child { font-size: 12pt; }
+	.expediente .lectura p > strong { font-size: 15pt; }
+	.expediente .caratula { border-top-color: var(--tinta); }
+	.expediente .caratula > div, .expediente .lectura li, .expediente .quien, .expediente .cartas li { break-inside: avoid; }
+	.expediente .res-der { border-left: 0; padding-left: 0; }
+	/* «Volver» y «Más casos» son de la pantalla: en papel no llevan a ningún lado */
+	.expediente .volver, .expediente .pagina.mas { display: none; }
+}
 @media (forced-colors: active) {
 	.pliego { border: 2px solid CanvasText; }
 	.solapa-h { forced-color-adjust: none; }

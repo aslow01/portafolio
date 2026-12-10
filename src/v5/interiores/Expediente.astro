@@ -2,7 +2,8 @@
 // La página de caso «Expediente»: una ficha fija del color de la carpeta (Técnico e IA)
 // con una tapa-carátula y las hojas claras de lectura, la cifra, la autoría y el cierre. El script de la ficha
 // (pestanas.ts) le agrega el paginador. Todo el contenido sale del modelo (caso.ts); acá solo se dibuja.
-// Sin JavaScript, las páginas van una debajo de la otra y la última lleva «Volver».
+// Sin JavaScript, las páginas van una debajo de la otra y la última lleva «Volver». Con JavaScript, el botón de la tapa («Leer el
+// caso en una página») hace lo mismo a pedido (caso.ts le pone la clase `una-pagina`) y, al imprimir, el caso sale siempre entero.
 import Bloques from './Bloques.astro';
 import EnlaceArchivo from '../EnlaceArchivo.astro';
 import EnlacesDeContacto from '../EnlacesDeContacto.astro';
@@ -46,32 +47,44 @@ const t = traductor(idiomaDe(Astro.currentLocale));
 				<p class="rotulo">{t('Caso de estudio · anonimizado', 'Case study · anonymized')}{borrador && import.meta.env.DEV && <Fragment> <span class="chapa">{t('Borrador', 'Draft')}</span></Fragment>}</p>
 				<h1 class="h1-t cartel" id="t-h1" tabindex="-1">{titulo.primera}{titulo.resto && <Fragment>{' '}<span class="resto">{titulo.resto}</span></Fragment>}</h1>
 				<p class="pg-lead resumen">{modelo.resumen}</p>
-				{
-					caratula.length > 0 && (
-						<dl class="datos caratula der">
-							{caratula.map((f) => (
-								<div class:list={{ 'res-c': f.clave === 'resultado' }}>
-									<dt class="rotulo">{f.rotulo}</dt>
-									<dd>
-										{f.texto}
-										{f.cifra && (
-											<Fragment>
-												<span class="cifra-mini">
-													{f.cifra.antes.map((a) => (
-														<Fragment>{a}<span aria-hidden="true"> → </span><span class="solo-lector">{t(' a ', ' to ')}</span></Fragment>
-													))}
-													{f.cifra.ahora}
-												</span>
-												{f.cifra.unidad && <Fragment> {f.cifra.unidad}</Fragment>}
-												<small>{f.cifra.medicion}</small>
-											</Fragment>
-										)}
-									</dd>
-								</div>
-							))}
-						</dl>
-					)
-				}
+				<div class="der caratula-col">
+					{
+						caratula.length > 0 && (
+							<dl class="datos caratula">
+								{caratula.map((f) => (
+									<div class:list={{ 'res-c': f.clave === 'resultado' }}>
+										<dt class="rotulo">{f.rotulo}</dt>
+										<dd>
+											{f.texto}
+											{f.cifra && (
+												<Fragment>
+													<span class="cifra-mini">
+														{f.cifra.antes.map((a) => (
+															<Fragment>{a}<span aria-hidden="true"> → </span><span class="solo-lector">{t(' a ', ' to ')}</span></Fragment>
+														))}
+														{f.cifra.ahora}
+													</span>
+													{f.cifra.unidad && <Fragment> {f.cifra.unidad}</Fragment>}
+													<small>{f.cifra.medicion}</small>
+												</Fragment>
+											)}
+										</dd>
+									</div>
+								))}
+							</dl>
+						)
+					}
+					<button
+						type="button"
+						class="enlace una-pagina-btn"
+						data-una-pagina
+						data-texto-una={t('Leer el caso en una página', 'Read the case on one page')}
+						data-texto-paginas={t('Volver a leerlo por páginas', 'Go back to reading it by pages')}
+						data-aviso-una={t('El caso se muestra completo, en una sola página.', 'The case is now shown in full, on a single page.')}
+						data-aviso-paginas={t('El caso se muestra por páginas.', 'The case is now shown by pages.')}
+					>{t('Leer el caso en una página', 'Read the case on one page')}</button>
+					<p class="solo-lector" role="status" data-una-aviso></p>
+				</div>
 			</div>
 		</article>
 

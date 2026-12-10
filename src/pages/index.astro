@@ -4,6 +4,7 @@
 // ficha abierta. El comportamiento está en src/scripts/v5/pestanas.ts.
 import BaseV5 from '../layouts/BaseV5.astro';
 import { esPublicable, demoVisible } from '../lib/estados';
+import { demosParaInventario } from '../lib/demo-n8n';
 import { capitalizar, inventarioPublicado } from '../lib/presentacion';
 import { casosDe, demosDe } from '../i18n/colecciones';
 import { idiomaDe, traductor } from '../i18n/idioma';
@@ -20,7 +21,7 @@ const idioma = idiomaDe(Astro.currentLocale);
 const t = traductor(idioma);
 const casos = await casosDe(idioma, ({ data }) => esPublicable(data));
 const demos = await demosDe(idioma, ({ data }) => demoVisible(data));
-const inventario = inventarioPublicado(casos, demos, undefined, idioma, null);
+const inventario = inventarioPublicado(casos, demosParaInventario(demos, idioma), undefined, idioma, null);
 ---
 
 <BaseV5

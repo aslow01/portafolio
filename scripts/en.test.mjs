@@ -8,7 +8,8 @@ import { join } from 'node:path';
 import { circuitoLector, circuitoLectorEn } from '../src/lib/circuito.ts';
 import { filasAutoria } from '../src/lib/contenido.ts';
 import { novela, novelaEn } from '../src/lib/opciones.ts';
-import { bajadaProyectos, cantidad, descripcionProyectos, inventarioTecnico, listaConY, rotuloCaso, textoEstadoDemo } from '../src/lib/presentacion.ts';
+import { bajadaProyectos, cantidad, descripcionProyectos, inventarioPublicado, inventarioTecnico, listaConY, rotuloCaso, textoEstadoDemo } from '../src/lib/presentacion.ts';
+import { demosParaInventario } from '../src/lib/demo-n8n.ts';
 import { comoTrabajo, textosSitio } from '../src/lib/sitio.ts';
 import { duracionAltaMontana, ficha, fichas, fichasDe } from '../src/v5/datos.ts';
 import { expedientes } from '../src/v5/interiores/archivo.ts';
@@ -154,6 +155,15 @@ test('inventarioTecnico en inglés: el «live» va antes del sustantivo y «in d
 	assert.equal(inventarioTecnico(2, [], 'en'), 'two anonymized real cases');
 	assert.equal(inventarioTecnico(1, ['en-vivo', 'en-desarrollo'], 'en'), 'one anonymized case study, one live demo and one demo in development, with fictitious data');
 	assert.equal(inventarioTecnico(5, ['en-vivo', 'en-vivo', 'en-vivo']), 'cinco casos de estudio anonimizados y tres demos en vivo, con datos ficticios', 'el español no cambia');
+});
+
+test('la descripción cuenta la demo de n8n como cuarta demo en vivo (portada y /tecnico/)', () => {
+	const tres = ['lector-facturas', 'control-flota', 'tablero-gestion'].map(() => ({ data: { estado: 'en-vivo' } }));
+	const cuatro = demosParaInventario(tres, 'es');
+	assert.equal(cuatro.length, 4, 'la pieza de n8n suma una demo');
+	assert.equal(tres.length, 3, 'no modifica la lista original');
+	assert.match(inventarioPublicado([], cuatro, false, 'es', null), /cuatro demos en vivo/);
+	assert.match(inventarioPublicado([], demosParaInventario(tres, 'en'), false, 'en', null), /four live demos/);
 });
 
 test('la duración en minas: «1 year» / «N months» en inglés, «1 año» / «N meses» en español', () => {
@@ -458,6 +468,44 @@ test('dist: la portada y /tecnico/ en inglés dicen qué busca (remoto, desarrol
 	assert.match(tecnico, /Looking for: remote software development · open to international employers/i);
 	for (const oracion of textosSitio('en').comoTrabajo.split(/(?<=\.) /)) assert.ok(tecnico.includes(sinNbsp(oracion)), `/en/tecnico/ no tiene: ${oracion.slice(0, 50)}…`);
 	assert.ok(tecnico.includes(sinNbsp(textosSitio('en').estudiosActuales)), '/en/tecnico/ no dice los estudios');
+});
+
+test('dist: las dos tapas técnicas (la ficha de la portada y /tecnico/) tienen el mismo título y la misma línea «Busco», en los dos idiomas', conDist, () => {
+	for (const [idioma, portada, pagina, titulo] of [['es', '/', '/tecnico/', 'Técnico e IA'], ['en', '/en/', '/en/tecnico/', 'Software and AI']]) {
+		const { busco } = textosSitio(idioma);
+		const ficha = sinNbsp(textoVisible(dist.paginas.get(portada).html));
+		const tapa = sinNbsp(textoVisible(dist.paginas.get(pagina).html));
+		assert.ok(ficha.includes(busco), `${portada} no dice «${busco}»`);
+		assert.ok(tapa.includes(busco), `${pagina} no dice «${busco}»`);
+		assert.ok(ficha.includes(titulo) && tapa.includes(titulo), `el título «${titulo}» tiene que estar en ${portada} y en ${pagina}`);
+		assert.match(dist.paginas.get(pagina).html, /<h1[^>]*>[^<]*(Técnico|Software) <span class="resto">(e IA|and AI)<\/span><\/h1>/, `${pagina}: el h1 no es el título de la ficha`);
+	}
+});
+
+test('dist: cada caso tiene su botón «Leer el caso en una página» (en la tapa, con los dos textos y los avisos), en los dos idiomas', conDist, () => {
+	for (const [prefijo, una, paginas] of [['', 'Leer el caso en una página', 'Volver a leerlo por páginas'], ['/en', 'Read the case on one page', 'Go back to reading it by pages']]) {
+		const casos = [...dist.paginas.keys()].filter((r) => new RegExp(`^${prefijo}/casos/[^/]+/$`).test(r));
+		assert.ok(casos.length >= 6, `${prefijo || '/'}: faltan casos`);
+		for (const ruta of casos) {
+			const html = dist.paginas.get(ruta).html;
+			assert.equal((html.match(/data-una-pagina/g) ?? []).length, 1, `${ruta}: tiene que haber un solo botón`);
+			assert.match(html, /<button[^>]*type="button"[^>]*data-una-pagina[^>]*>/, `${ruta}: el botón no es un <button type="button">`);
+			assert.ok(sinNbsp(textoVisible(html)).includes(una), `${ruta}: no dice «${una}»`);
+			assert.ok(html.includes(`data-texto-paginas="${paginas}"`), `${ruta}: no trae el texto de vuelta «${paginas}»`);
+			assert.match(html, /role="status"[^>]*data-una-aviso/, `${ruta}: falta la región de aviso`);
+		}
+	}
+});
+
+test('el caso en una página: la hoja de estilos apila las páginas con «una-pagina» y trae una vista de impresión; el script alterna la clase', () => {
+	const css = readFileSync(join(RAIZ, 'src', 'styles', 'v5', 'interiores.css'), 'utf8');
+	assert.match(css, /\.expediente\.una-pagina \.hojas\s*\{[^}]*display:\s*block/, 'sin las páginas apiladas');
+	assert.match(css, /\.expediente\.una-pagina \.paginador\s*\{\s*display:\s*none/, 'el paginador sigue a la vista con una sola página');
+	assert.match(css, /@media print\s*\{[\s\S]*@page/, 'falta la vista de impresión');
+	const script = readFileSync(join(RAIZ, 'src', 'scripts', 'v5', 'caso.ts'), 'utf8');
+	assert.match(script, /classList\.toggle\('una-pagina'\)/);
+	const pestanas = readFileSync(join(RAIZ, 'src', 'scripts', 'v5', 'pestanas.ts'), 'utf8');
+	assert.match(pestanas, /contains\('una-pagina'\)/, 'pestanas.ts tiene que dejar de volver inertes las páginas con una-pagina');
 });
 
 test('dist: cada caso en inglés trae su título, su resultado y su autoría en inglés', conDist, () => {

@@ -258,7 +258,7 @@ orden.forEach((f, n) => {
 	);
 	// Flechas del teclado: página anterior y siguiente (sin pisar Alt+flecha ni las flechas de una lista de pestañas).
 	f.addEventListener('keydown', (e) => {
-		if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+		if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || f.classList.contains('una-pagina')) return;
 		const t = e.target instanceof Element ? e.target : null;
 		if (t && t.closest('pre, input, textarea, select, [role="tablist"]')) return;
 		// Con el foco en «Anterior» o «Siguiente», ↑ ↓ Re Pág Av Pág desplazan la página que no entra en la pantalla.
@@ -297,9 +297,11 @@ function mostrarLista(o: FichaViva, si: boolean): void {
 //  · la página actual que se desplaza por dentro y no tiene nada enfocable recibe el foco con Tab; si no, con el teclado no había
 //    forma de leerla. Solo la actual, para no sumar una parada por página.
 function pasoPorTeclado(o: FichaViva): void {
+	// Con el caso en una sola página («una-pagina», caso.ts) se ven todas: ninguna es inerte.
+	const apilada = o.f.classList.contains('una-pagina');
 	o.pags.forEach((p, j) => {
-		p.inert = j !== o.idx && !p.contains(d.activeElement);
-		p.tabIndex = j === o.idx && desplaza(p) && ![...p.querySelectorAll(FOCABLE)].some(visible) ? 0 : -1;
+		p.inert = !apilada && j !== o.idx && !p.contains(d.activeElement);
+		p.tabIndex = !apilada && j === o.idx && desplaza(p) && ![...p.querySelectorAll(FOCABLE)].some(visible) ? 0 : -1;
 	});
 }
 
@@ -365,6 +367,12 @@ function actualizar(o: FichaViva, anunciar = false): void {
 
 function ir(o: FichaViva, i: number, foco = false): void {
 	const j = Math.max(0, Math.min(o.total - 1, i));
+	if (o.f.classList.contains('una-pagina')) {
+		// Apilado no hay nada que deslizar: la página de destino se trae a la vista.
+		o.pags[j].scrollIntoView({ block: 'start', behavior: conAnim() ? 'smooth' : 'auto' });
+		if (foco) o.pags[j].focus({ preventScroll: true });
+		return;
+	}
 	o.hojas.scrollTo({ left: j * o.hojas.clientWidth, behavior: conAnim() ? 'smooth' : 'auto' });
 	if (foco) {
 		// la página de destino todavía es inerte (idx no cambió): se la habilita antes de pasarle el foco

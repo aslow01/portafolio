@@ -23,6 +23,9 @@ export const pruebaPortada =
 /** Disponibilidad, escrita una sola vez (portada y Contacto). Sin fechas ni mención del empleo actual (decisión del 9/12/2026). */
 export const disponibilidad = 'Disponible para trabajo remoto, también fuera de Argentina.';
 
+/** Qué busca, escrito una sola vez: lo dicen la tapa de la ficha Técnico (portada) y la de /tecnico/ (9/12/2026). */
+export const busco = 'Busco: desarrollo de software · remoto · abierto a otros países';
+
 /** Las tres minas donde Matías hizo las inducciones. */
 export const minas = ['Vicuña', 'Veladero', 'Pachón'] as const;
 
@@ -83,6 +86,7 @@ const enIngles = {
 	descripcionSitio: `Portfolio of ${nombre.completo}: software development and AI automation, plus mining logistics.`,
 	pruebaPortada: 'In daily use: an invoice-entry tool that went from 40 to 300+ invoices per workday (2,000+ documents a month).',
 	disponibilidad: 'Available for remote work, including outside Argentina.',
+	busco: 'Looking for: remote software development · open to international employers',
 	comprobantesPorMes: 'more than 2,000 documents per month',
 	comoTrabajo:
 		'I understand the problem, define the rules and check that it works, with automated tests. ' +
@@ -100,6 +104,7 @@ const enEspanol = {
 	pruebaPortada,
 	descripcionSitio,
 	disponibilidad,
+	busco,
 	comprobantesPorMes,
 	comoTrabajo,
 	enfasisComoTrabajo: enfasisComoTrabajo as readonly string[],

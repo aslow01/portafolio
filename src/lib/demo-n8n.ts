@@ -30,3 +30,14 @@ const textos = {
 export function demoN8n(idioma: Idioma): { url: string; repo: string; corto: string; titulo: string; bajada: string } | null {
 	return MOSTRAR_DEMO_N8N ? { url: urlDemoN8n, repo: repoDemoN8n, ...textos[idioma] } : null;
 }
+
+/**
+ * Las demos que se cuentan en la descripción de la portada y de /tecnico/: las de la colección `demos` más la de n8n, que
+ * está en vivo pero vive aparte. Sin esto, las descripciones decían «tres demos» y la portada, «4 en vivo».
+ */
+export function demosParaInventario<T extends { data: { estado: string; borrador?: boolean } }>(
+	demos: T[],
+	idioma: Idioma,
+): { data: { estado: string; borrador?: boolean } }[] {
+	return demoN8n(idioma) ? [...demos, { data: { estado: 'en-vivo' } }] : demos;
+}
