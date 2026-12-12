@@ -82,7 +82,7 @@ export function textoEstadoDemo(estado: string, idioma: Idioma = 'es'): string {
 /**
  * Lo que tiene el camino técnico hoy ("un caso de estudio anonimizado y una demo en desarrollo, con datos
  * ficticios"). Con demos al lado el caso es "de estudio"; solo, "real".
- * En inglés: "five anonymized case studies and three live demos, with fictitious data".
+ * En inglés: "five anonymized case studies and three live demos, with fictitious or public data".
  */
 export function inventarioTecnico(casos: number, estadosDemos: string[], idioma: Idioma = 'es'): string {
 	const en = idioma === 'en';
@@ -121,7 +121,7 @@ export function inventarioTecnico(casos: number, estadosDemos: string[], idioma:
 		}
 	}
 	const texto = listaConY(partes, idioma);
-	return demos > 0 ? `${texto}${en ? ', with fictitious data' : ', con datos ficticios'}` : texto;
+	return demos > 0 ? `${texto}${en ? ', with fictitious or public data' : ', con datos ficticios o públicos'}` : texto;
 }
 
 /**

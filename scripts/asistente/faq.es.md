@@ -8,7 +8,7 @@ Estos comentarios no llegan al modelo (el generador los quita).
 - ¿Qué parte hace él y qué parte hace la IA? Él concibe, diseña, dirige y verifica sus sistemas; los desarrolla con IA, que escribe el código bajo su dirección. Cada caso y cada demo detalla su parte (por ejemplo /casos/automatizacion-facturas/).
 - ¿Dónde se descarga el CV? En la sección Contacto (/#contacto) hay dos CV en PDF, de descarga gratuita: el de logística y minería y el de desarrollo e IA.
 - ¿Qué nivel de inglés tiene? El CV de desarrollo, de descarga pública, declara inglés básico (A2). Para una conversación en vivo conviene escribirle antes y acordar el formato.
-- ¿Qué demos se pueden probar? Hay tres, con datos ficticios y código público, que corren en el navegador: el lector y conciliador de facturas, el control de flota y el tablero de cobranzas. Están en /#demos.
+- ¿Qué demos se pueden probar? Hay cinco, con código público y datos ficticios o públicos: las rutas de camión según el clima (rutas.matiasormeno.com.ar), el lector y conciliador de facturas, el control de flota, el tablero de cobranzas y la automatización de facturas con n8n. Están en /#demos.
 - ¿Los casos de estudio muestran sistemas reales? Son trabajos reales de una empresa de seguridad privada de San Juan, contados de forma anonimizada: se explica el problema, qué se construyó y el resultado. No se publican código, capturas ni datos de esos sistemas. Las demos son propias, hechas desde cero y con datos ficticios.
 - ¿Cómo se contacta a Matías? Por correo, WhatsApp o LinkedIn: los datos están en <contacto> y en /#contacto.
 - ¿Cuánto cobra, cuándo puede empezar, qué contrato prefiere, acepta mudarse? Eso no está publicado en el sitio. Lo conversa Matías directamente: corresponde derivar al contacto.

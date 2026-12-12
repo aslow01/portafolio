@@ -64,12 +64,12 @@ test('inventario del camino técnico, armado con lo publicado', () => {
 	assert.equal(inventarioTecnico(1, []), 'un caso real anonimizado');
 	assert.equal(
 		inventarioTecnico(1, ['en-desarrollo']),
-		'un caso de estudio anonimizado y una demo en desarrollo, con datos ficticios',
+		'un caso de estudio anonimizado y una demo en desarrollo, con datos ficticios o públicos',
 	);
-	assert.equal(inventarioTecnico(0, ['en-vivo']), 'una demo en vivo, con datos ficticios');
+	assert.equal(inventarioTecnico(0, ['en-vivo']), 'una demo en vivo, con datos ficticios o públicos');
 	assert.equal(
 		inventarioTecnico(2, ['en-vivo', 'en-desarrollo', 'en-desarrollo']),
-		'dos casos de estudio anonimizados, una demo en vivo y dos demos en desarrollo, con datos ficticios',
+		'dos casos de estudio anonimizados, una demo en vivo y dos demos en desarrollo, con datos ficticios o públicos',
 	);
 });
 
@@ -106,13 +106,13 @@ test('en desarrollo (npm run dev) se ve todo, como las páginas', () => {
 
 test('las demos: no cuentan borradores ni las que están en preparación', () => {
 	const demos = [demo('en-desarrollo'), demo('en-vivo', true), demo('en-preparacion'), demo('en-preparacion')];
-	assert.equal(inventarioPublicado([], demos, false), 'una demo en desarrollo, con datos ficticios');
+	assert.equal(inventarioPublicado([], demos, false), 'una demo en desarrollo, con datos ficticios o públicos');
 });
 
 test('un caso y una demo: singular en los dos', () => {
 	assert.equal(
 		inventarioPublicado(ochoCasos, [demo('en-desarrollo')], false),
-		'un caso de estudio anonimizado y una demo en desarrollo, con datos ficticios',
+		'un caso de estudio anonimizado y una demo en desarrollo, con datos ficticios o públicos',
 	);
 });
 

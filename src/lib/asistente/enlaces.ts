@@ -39,8 +39,8 @@ const RUTAS_FIJAS = new Set([
 export const sinPrefijoEn = (href: string): string => (href.startsWith('/en/') ? href.slice(3) : href);
 const CASO = /^\/casos\/([a-z0-9]+(?:-[a-z0-9]+)*)\/$/;
 
-const HOSTS_DEMO = new Set(['facturas.matiasormeno.com.ar', 'flota.matiasormeno.com.ar', 'tablero.matiasormeno.com.ar', 'automatizacion.matiasormeno.com.ar']);
-const REPOS = new Set(['demo-lector-facturas', 'demo-control-flota', 'demo-tablero-gestion', 'demo-automatizacion-n8n', 'portafolio']);
+const HOSTS_DEMO = new Set(['facturas.matiasormeno.com.ar', 'flota.matiasormeno.com.ar', 'tablero.matiasormeno.com.ar', 'automatizacion.matiasormeno.com.ar', 'rutas.matiasormeno.com.ar']);
+const REPOS = new Set(['demo-lector-facturas', 'demo-control-flota', 'demo-tablero-gestion', 'demo-automatizacion-n8n', 'weather-aware-truck-routing', 'portafolio']);
 
 /** Nada de espacios, controles ni barras invertidas: eso nunca es un destino que el sitio escribiría. */
 const SOSPECHOSO = /[\s\u0000-\u001f\u007f\\]/;

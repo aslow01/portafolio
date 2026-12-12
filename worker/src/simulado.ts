@@ -22,8 +22,8 @@ const R: Record<string, Par & { derivar: boolean }> = {
 		derivar: false,
 	},
 	demos: {
-		es: 'Hay cuatro demos con datos ficticios, que corren en el navegador:\n- [Lector y conciliador de facturas](https://facturas.matiasormeno.com.ar)\n- [Control de flota](https://flota.matiasormeno.com.ar)\n- [Tablero de cobranzas](https://tablero.matiasormeno.com.ar)\n- [Automatización de facturas con n8n](https://automatizacion.matiasormeno.com.ar)\nEl código es público; la lista está en [Demos](/#demos).',
-		en: 'There are four demos with fictional data, running in the browser:\n- [Invoice reader and reconciler](https://facturas.matiasormeno.com.ar)\n- [Fleet control](https://flota.matiasormeno.com.ar)\n- [Collections dashboard](https://tablero.matiasormeno.com.ar)\n- [Invoice automation with n8n](https://automatizacion.matiasormeno.com.ar)\nThe code is public; see the list in [Demos](/en/#demos). The demos are in Spanish.',
+		es: 'Hay cinco demos con datos ficticios o públicos, que corren en el navegador:\n- [Rutas de camión según el clima](https://rutas.matiasormeno.com.ar)\n- [Lector y conciliador de facturas](https://facturas.matiasormeno.com.ar)\n- [Control de flota](https://flota.matiasormeno.com.ar)\n- [Tablero de cobranzas](https://tablero.matiasormeno.com.ar)\n- [Automatización de facturas con n8n](https://automatizacion.matiasormeno.com.ar)\nEl código es público; la lista está en [Demos](/#demos).',
+		en: 'There are five demos with fictitious or public data, running in the browser:\n- [Weather-aware truck routing](https://rutas.matiasormeno.com.ar)\n- [Invoice reader and reconciler](https://facturas.matiasormeno.com.ar)\n- [Fleet control](https://flota.matiasormeno.com.ar)\n- [Collections dashboard](https://tablero.matiasormeno.com.ar)\n- [Invoice automation with n8n](https://automatizacion.matiasormeno.com.ar)\nThe code is public; see the list in [Demos](/en/#demos). Except truck routing, the demos are in Spanish.',
 		derivar: false,
 	},
 	caso: {

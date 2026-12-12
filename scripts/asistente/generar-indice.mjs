@@ -87,7 +87,7 @@ function bloquePerfil() {
 		'El sitio tiene dos caminos: «Logística y minería» (/#logistica) y «Desarrollo e IA» (/#tecnico), y las secciones Demos (/#demos), Proyectos (/#proyectos) y Contacto (/#contacto). Los casos están en /casos/.',
 		// La versión en inglés (/en/) tiene las mismas páginas y los mismos identificadores de casos: el contexto se escribe una sola vez, en español
 		// (cada pedido paga el contexto entero) y el asistente traduce al responder; solo cambian las rutas y lo que el sitio en inglés dice distinto.
-		'El sitio tiene una versión en inglés con las mismas páginas bajo /en/: /en/#logistica, /en/#tecnico, /en/#demos, /en/#proyectos, /en/#contacto, /en/casos/ y /en/casos/<id>/ para cada caso (el mismo id). A quien lee la versión en inglés hay que darle enlaces con el prefijo /en/. Las demos en vivo (los tres subdominios) están en español. En la versión en inglés el camino «Desarrollo e IA» se llama «Software and AI» y su CV, «Software CV».',
+		'El sitio tiene una versión en inglés con las mismas páginas bajo /en/: /en/#logistica, /en/#tecnico, /en/#demos, /en/#proyectos, /en/#contacto, /en/casos/ y /en/casos/<id>/ para cada caso (el mismo id). A quien lee la versión en inglés hay que darle enlaces con el prefijo /en/. Las demos en vivo con subdominio propio están en español, salvo la de rutas de camión (rutas.matiasormeno.com.ar), cuya interfaz está en inglés, español, francés y portugués. En la versión en inglés el camino «Desarrollo e IA» se llama «Software and AI» y su CV, «Software CV».',
 		linea('Idiomas (como los declara la versión en inglés del sitio)', textosSitio('en').idiomas),
 		linea('Estudios (como los dice la versión en inglés del sitio)', textosSitio('en').estudiosActuales),
 	);

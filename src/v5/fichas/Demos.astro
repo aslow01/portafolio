@@ -26,7 +26,7 @@ const tituloAutoria = tituloAutoriaDe(idioma);
 const demos = (await demosDe(idioma, ({ data }) => demoVisible(data))).sort((a, b) => a.data.orden - b.data.orden);
 const vivas = demos.filter((d) => d.data.estado === 'en-vivo');
 const enDesarrollo = demos.filter((d) => d.data.estado === 'en-desarrollo');
-// Cuarta pieza (n8n): apagada hasta que su demo esté en vivo (lib/demo-n8n.ts). Encendida, cuenta como una demo en vivo.
+// Última pieza (n8n): apagada hasta que su demo esté en vivo (lib/demo-n8n.ts). Encendida, cuenta como una demo en vivo.
 const n8n = demoN8n(idioma);
 const cuenta = cuentaDemos([...demos.map((d) => d.data.estado), ...(n8n ? ['en-vivo'] : [])]);
 
@@ -40,11 +40,14 @@ interface Vista {
 	telefono: boolean;
 	/** La captura es un recorte cuadrado que no debe cortarse: se muestra entera salvo cuando la caja es casi cuadrada. */
 	entera?: boolean;
+	/** La captura es apaisada y trae todo su contenido (mapa, recuadros): se muestra entera, centrada, a cualquier proporción de la caja. */
+	contenida?: boolean;
 }
 const vistas: Record<string, Vista> = {
 	'lector-facturas': { corto: t('Lector de facturas', 'Invoice reader'), tapa: 'celular', pagina: 'atencion', telefono: false },
 	'control-flota': { corto: t('Control de flota', 'Fleet control'), tapa: 'alertas', pagina: 'alertas', telefono: true },
 	'tablero-gestion': { corto: t('Tablero de cobranzas', 'Collections dashboard'), tapa: 'resumen', pagina: 'resumen', telefono: false, entera: true },
+	'rutas-clima': { corto: t('Rutas con clima', 'Weather routing'), tapa: 'recomendacion', pagina: 'planificador', telefono: false, contenida: true },
 };
 const vistaDe = (d: Demo): Vista => vistas[d.id] ?? { corto: d.data.titulo, tapa: d.data.laminas[0]?.id ?? '', pagina: d.data.laminas[0]?.id ?? '', telefono: false };
 const laminaDe = (d: Demo, id: string): Lamina | undefined => d.data.laminas.find((l) => l.id === id) ?? d.data.laminas[0];
@@ -83,8 +86,8 @@ const hechoCon = (d: Demo): string => (d.data.stack.length > 0 ? `${t('Hecho con
 			)
 		}
 		<p class="pie-cap">
-			{t('Capturas reales de las demos en vivo. Datos inventados. Herramientas propias, escritas desde cero.', 'Real screenshots of the live demos. Fictitious data. My own tools, built from scratch.')}
-			{idioma === 'en' && ' The demos’ interface is in Spanish.'}
+			{t('Capturas reales de las demos en vivo. Datos inventados o públicos. Herramientas propias, escritas desde cero.', 'Real screenshots of the live demos. Fictitious or public data. My own tools, built from scratch.')}
+			{idioma === 'en' && ' Except for truck routing, the demos’ interface is in Spanish.'}
 		</p>
 	</Pagina>
 
@@ -102,8 +105,8 @@ const hechoCon = (d: Demo): string => (d.data.stack.length > 0 ? `${t('Hecho con
 						{d.data.aviso && <p class="aviso">{d.data.aviso}</p>}
 					</div>
 					{lam && (
-						<div class:list={['lamina', 'der', { telefono: v.telefono, entera: v.entera }]}>
-							<Image src={imagenDe(lam)} width={v.telefono ? 480 : v.entera ? 900 : 768} alt={lam.alt} loading="lazy" decoding="async" />
+						<div class:list={['lamina', 'der', { telefono: v.telefono, entera: v.entera, contenida: v.contenida }]}>
+							<Image src={imagenDe(lam)} width={v.telefono ? 480 : v.entera || v.contenida ? 900 : 768} alt={lam.alt} loading="lazy" decoding="async" />
 						</div>
 					)}
 					<p class="texto">{d.data.resumen}</p>
@@ -257,6 +260,8 @@ const hechoCon = (d: Demo): string => (d.data.stack.length > 0 ? `${t('Hecho con
 	.f-demos .lamina.entera { container-type: size; }
 	.f-demos .lamina.entera img { object-fit: contain; object-position: 50% 0; }
 	@container (min-aspect-ratio: 9/10) and (max-aspect-ratio: 51/50) { .f-demos .lamina.entera img { object-fit: cover; object-position: top left; } }
+	/* Captura apaisada con todo su contenido (rutas): entera y centrada, sin cortar el mapa ni los recuadros. */
+	.f-demos .lamina.contenida img { object-fit: contain; object-position: 50% 50%; }
 	.f-demos .lamina.telefono { width: 62%; align-self: center; max-height: 520px; transform: rotate(-2deg); }
 	.f-demos .lamina.telefono img { object-position: 50% calc(var(--p) * 30%); }
 	.f-demos .hecho { font-size: 14px; color: var(--texto-2); }

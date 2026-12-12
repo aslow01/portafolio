@@ -149,12 +149,12 @@ test('listas y cantidades en inglés: «a, b and c» (sin coma antes de and), «
 });
 
 test('inventarioTecnico en inglés: el «live» va antes del sustantivo y «in development» después', () => {
-	assert.equal(inventarioTecnico(5, ['en-vivo', 'en-vivo', 'en-vivo'], 'en'), 'five anonymized case studies and three live demos, with fictitious data');
-	assert.equal(inventarioTecnico(1, ['en-vivo'], 'en'), 'one anonymized case study and one live demo, with fictitious data');
-	assert.equal(inventarioTecnico(2, ['en-desarrollo', 'en-desarrollo'], 'en'), 'two anonymized case studies and two demos in development, with fictitious data');
+	assert.equal(inventarioTecnico(5, ['en-vivo', 'en-vivo', 'en-vivo'], 'en'), 'five anonymized case studies and three live demos, with fictitious or public data');
+	assert.equal(inventarioTecnico(1, ['en-vivo'], 'en'), 'one anonymized case study and one live demo, with fictitious or public data');
+	assert.equal(inventarioTecnico(2, ['en-desarrollo', 'en-desarrollo'], 'en'), 'two anonymized case studies and two demos in development, with fictitious or public data');
 	assert.equal(inventarioTecnico(2, [], 'en'), 'two anonymized real cases');
-	assert.equal(inventarioTecnico(1, ['en-vivo', 'en-desarrollo'], 'en'), 'one anonymized case study, one live demo and one demo in development, with fictitious data');
-	assert.equal(inventarioTecnico(5, ['en-vivo', 'en-vivo', 'en-vivo']), 'cinco casos de estudio anonimizados y tres demos en vivo, con datos ficticios', 'el español no cambia');
+	assert.equal(inventarioTecnico(1, ['en-vivo', 'en-desarrollo'], 'en'), 'one anonymized case study, one live demo and one demo in development, with fictitious or public data');
+	assert.equal(inventarioTecnico(5, ['en-vivo', 'en-vivo', 'en-vivo']), 'cinco casos de estudio anonimizados y tres demos en vivo, con datos ficticios o públicos', 'el español no cambia');
 });
 
 test('la descripción cuenta la demo de n8n como cuarta demo en vivo (portada y /tecnico/)', () => {
@@ -430,7 +430,7 @@ test('dist: en /en/ los dos CV son PDF en inglés (ninguno avisa «(Spanish)»);
 	assert.doesNotMatch(portada, /logistics CV \(Spanish\)/);
 	assert.match(portada, /Software and AI CV/);
 	assert.doesNotMatch(portada, /Software CV \(Spanish\)|Download CV \(Spanish\)/);
-	assert.match(portada, /The demos’ interface is in Spanish\./);
+	assert.match(portada, /Except for truck routing, the demos’ interface is in Spanish\./);
 	assert.match(portada, /Spanish: native · English: A2 \(I write with translation tools\)/);
 	// En español no aparece nada de eso.
 	const es = sinNbsp(textoVisible(dist.paginas.get('/').html));
