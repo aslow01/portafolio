@@ -122,6 +122,11 @@ const hechoCon = (d: Demo): string => (d.data.stack.length > 0 ? `${t('Hecho con
 								{t('Ver el código', 'View the code')}<span class="solo-lector">: {corto}</span>
 							</a>
 						)}
+						{d.data.videos.map((vid) => (
+							<a class="enlace ext video" href={vid.url} rel="noopener">
+								<span>{vid.titulo}{vid.duracion && <span class="dur"> · {vid.duracion}</span>}</span><span class="solo-lector">: {corto}</span>
+							</a>
+						))}
 						{filas.length > 0 && (
 							<button type="button" class="ver-codigo" data-autoria={`autoria-${d.id}`} hidden>
 								{botonAutoria}<span class="solo-lector">: {corto}</span>
@@ -265,6 +270,9 @@ const hechoCon = (d: Demo): string => (d.data.stack.length > 0 ? `${t('Hecho con
 	.f-demos .lamina.telefono { width: 62%; align-self: center; max-height: 520px; transform: rotate(-2deg); }
 	.f-demos .lamina.telefono img { object-position: 50% calc(var(--p) * 30%); }
 	.f-demos .hecho { font-size: 14px; color: var(--texto-2); }
+	/* Videos de la demo: enlaces como «Ver el código»; el título puede ocupar dos líneas a 360 px, sin pasarse del ancho. */
+	.f-demos .acciones .video { max-width: 100%; min-width: 0; line-height: 1.25; padding: 4px 0; }
+	.f-demos .acciones .video .dur { color: var(--texto-2); font-weight: 400; }
 	.f-demos .en-desarrollo { display: grid; gap: 14px; }
 	.f-demos .en-desarrollo article { padding: 16px 16px 18px; border: 2px dashed var(--regla); display: grid; gap: 8px; align-content: start; }
 	.f-demos .en-desarrollo h4 { font-family: var(--f-cartel); font-stretch: 80%; font-weight: 800; font-size: 30px; line-height: 0.95; letter-spacing: -0.015em; }
@@ -311,6 +319,9 @@ const hechoCon = (d: Demo): string => (d.data.stack.length > 0 ? `${t('Hecho con
 		.f-demos .pg-sub { font-size: clamp(32px, 9.4vw, 44px); }
 		.f-demos .texto { font-size: 16px; line-height: 1.4; }
 		.f-demos .acciones { gap: 4px 16px; }
+		/* Con videos entran dos filas más: la lámina cede unos píxeles (nunca se corta lo de abajo detrás del paginador). */
+		.f-demos .acciones .video { min-height: 40px; font-size: 15px; }
+		.f-demos .pg:has(.video) .lamina { min-height: 126px; }
 		.f-demos .boton { min-height: 48px; padding: 0 14px; gap: 8px; font-size: 16px; }
 	}
 	/* Muy angosto (320 px): un escalón más para que la página pase lo menos posible de una pantalla */

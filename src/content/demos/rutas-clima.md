@@ -4,6 +4,14 @@ resumen: "Rutas de camión en EE. UU. con el pronóstico y las alertas del NWS a
 estado: en-vivo
 repo: https://github.com/aslow01/weather-aware-truck-routing
 demo: https://rutas.matiasormeno.com.ar
+# Videos de YouTube (no listados), narrados en inglés; la ficha los enlaza junto a «Probar la demo» y «Ver el código».
+videos:
+  - titulo: "Video de la demo, en inglés"
+    url: https://youtu.be/CdQg951nXD4
+    duracion: "2:24"
+  - titulo: "Video del código, en inglés"
+    url: https://youtu.be/jtKZvGNFxNE
+    duracion: "2:45"
 # Va primera (orden 0, antes del lector de facturas): es la pieza más completa de las demos y la única que no depende de la
 # normativa de un solo país. La tapa de Demos muestra las dos primeras por orden.
 orden: 0
@@ -38,4 +46,4 @@ Se ingresan origen, destino, hora de salida y peso de la carga. La app propone h
 
 Se hizo con React 19, Vite, TypeScript y Leaflet en la interfaz, y con Django 5.2 en el servidor. La instancia en vivo es gratuita: la primera consulta después de una pausa puede tardar hasta un minuto.
 
-Tiene dos videos en YouTube, uno con la demostración y otro que explica cómo funciona el código; los enlaces están al principio del README del repositorio.
+Tiene dos videos en YouTube, en inglés: uno con la demostración y otro que explica cómo funciona el código. Los enlaces están en esta página, junto a los de la demo y el código, y al principio del README del repositorio.

@@ -74,6 +74,9 @@ const demos = (sufijo: Sufijo) =>
 				prueba: prueba.optional(),
 				caso: reference(`casos${sufijo}`).optional(),
 				pruebaUrl: urlHttps.optional(),
+				// Videos (YouTube, no listados) que se enlazan junto a «Probar la demo» y «Ver el código». Solo enlaces, sin reproductor
+				// incrustado (la CSP no se toca). `duracion` es texto libre, p. ej. «2:24». Sin dato, no se muestra nada.
+				videos: z.array(z.object({ titulo: z.string(), url: urlHttps, duracion: z.string().optional() })).default([]),
 				autoria: autoria.optional(),
 			}),
 	});

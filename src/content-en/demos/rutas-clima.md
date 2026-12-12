@@ -6,6 +6,14 @@ repo: https://github.com/aslow01/weather-aware-truck-routing
 demo: https://rutas.matiasormeno.com.ar
 # Versión en inglés de src/content/demos/rutas-clima.md. Usa la captura gemela, con la interfaz de la app en inglés.
 orden: 0
+# YouTube videos (unlisted), narrated in English; the page links them next to “Try the demo” and “View the code”.
+videos:
+  - titulo: "Demo video, in English"
+    url: https://youtu.be/CdQg951nXD4
+    duracion: "2:24"
+  - titulo: "Code video, in English"
+    url: https://youtu.be/jtKZvGNFxNE
+    duracion: "2:45"
 subdominio: rutas
 stack: ["TypeScript", "React", "Vite", "Leaflet", "Django"]
 laminas:
@@ -31,4 +39,4 @@ You enter an origin, a destination, a departure time and the load weight. The ap
 
 It is built with React 19, Vite, TypeScript and Leaflet on the front end, and Django 5.2 on the server. The live instance is on a free plan: the first request after a pause can take up to a minute.
 
-It has two videos on YouTube, one demonstrating the app and one explaining how the code works; the links are at the top of the repository’s README.
+It has two videos on YouTube, in English: one demonstrating the app and one explaining how the code works. The links are on this page, next to the demo and code links, and at the top of the repository’s README.
