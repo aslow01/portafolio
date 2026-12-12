@@ -8,13 +8,15 @@ test('el más reciente primero, y el actual es el cargo formal', () => {
 	assert.ok(experiencia.length > 0);
 	const desdes = experiencia.map((p) => p.desde);
 	assert.deepEqual(desdes, [...desdes].sort().reverse());
-	assert.equal(experiencia[0].titulo, 'Administración y desarrollo de software');
+	assert.equal(experiencia[0].titulo, 'Desarrollador de software');
 	assert.equal(experiencia[0].hasta, 'hoy');
 });
 
 test('texto del período: meses abreviados con punto y "hoy" para el puesto actual', () => {
-	assert.equal(textoPeriodo(experiencia[0]), 'ago. 2026 – hoy');
-	assert.equal(textoPeriodo(experiencia[1]), 'ago. 2025 – ago. 2026');
+	assert.equal(textoPeriodo(experiencia[0]), 'nov. 2026 – hoy');
+	assert.equal(textoPeriodo(experiencia[1]), 'ago. 2026 – nov. 2026');
+	assert.equal(experiencia[1].titulo, 'Administración y desarrollo de software');
+	assert.equal(textoPeriodo(experiencia[2]), 'ago. 2025 – ago. 2026');
 	assert.equal(textoPeriodo(experiencia.at(-1)), 'sep. 2021 – nov. 2022');
 	assert.equal(textoPeriodo({ ...experiencia[0], desde: '2024-03', hasta: '2024-12' }), 'mar. 2024 – dic. 2024');
 });
@@ -38,7 +40,7 @@ test('cada puesto tiene área, título y fechas con forma AAAA-MM', () => {
 	for (const p of experiencia) {
 		assert.match(p.desde, /^\d{4}-(0[1-9]|1[0-2])$/);
 		assert.ok(p.hasta === 'hoy' || /^\d{4}-(0[1-9]|1[0-2])$/.test(p.hasta));
-		assert.ok(['logistica', 'administracion', 'mantenimiento', 'formacion'].includes(p.area), p.titulo);
+		assert.ok(['logistica', 'administracion', 'desarrollo', 'mantenimiento', 'formacion'].includes(p.area), p.titulo);
 		assert.ok(p.titulo.length > 0);
 	}
 });

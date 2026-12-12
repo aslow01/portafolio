@@ -5,7 +5,7 @@ import { comprobantesPorMes } from './sitio.ts';
 
 /** Mes calendario, 'AAAA-MM'. El tipo no distingue '2026-13': para texto de afuera, `aMes` valida. */
 export type Mes = `${number}-${string}`;
-export type Area = 'logistica' | 'administracion' | 'mantenimiento' | 'formacion';
+export type Area = 'logistica' | 'administracion' | 'desarrollo' | 'mantenimiento' | 'formacion';
 
 export interface Puesto {
 	/** Para el texto y el inicio de la barra. */
@@ -29,8 +29,19 @@ const EMPRESA = 'Empresa de seguridad privada de San Juan';
 // Más reciente primero. Los textos los aprobó el autor.
 export const experiencia: Puesto[] = [
 	{
-		desde: '2026-08',
+		desde: '2026-11',
 		hasta: 'hoy',
+		titulo: 'Desarrollador de software',
+		lugar: EMPRESA,
+		area: 'desarrollo',
+		puntos: [
+			'Desarrollo y mantenimiento de los sistemas internos de la empresa: cargador de facturas, sistema de gestión operativa con web y dos apps móviles, y tableros de gestión. Tiempo completo.',
+			'Diseño y dicto un curso de IA de 20 sesiones para el área administrativa.',
+		],
+	},
+	{
+		desde: '2026-08',
+		hasta: '2026-11',
 		titulo: 'Administración y desarrollo de software',
 		lugar: EMPRESA,
 		area: 'administracion',

@@ -74,8 +74,8 @@ const hitos = [
 		// no tienen fecha más precisa que «antes de julio», no se dice «desde comienzos de año» de las dos. El largo del texto
 		// está medido: con más no entra a 360 × 740 ni a 320 × 640.
 		texto: t(
-			'Paso a administración a pedido de la gerencia. En logística automatizaba partes diarios y bajas de uniformes; en julio empiezo el cargador de facturas, en uso diario desde agosto.',
-			'I moved to administration at management’s request. In logistics I had automated reports and uniform unassignment; I started the invoice loader in July, in use since August.',
+			'Paso a administración a pedido de la gerencia; en julio empiezo el cargador de facturas, en uso diario desde agosto. Desde noviembre, desarrollador de software a tiempo completo.',
+			'I moved to administration at management’s request; I started the invoice loader in July, in use since August. Since November, full-time software developer.',
 		),
 	},
 ];
@@ -111,7 +111,7 @@ const cvLogistica = cv.logistica;
 const conExperiencia = cvLogistica === null;
 // Cada puesto: período, título y lugar (sin los puntos de logística, que viven en el CV).
 const puestos = experiencia.map((p) => ({ periodo: textoPeriodo(p), titulo: p.titulo, lugar: p.lugar }));
-// Los siete puestos no entran en una pantalla a 360 × 740 (medido: 1,25) ni a 390 × 844 (1,03): van en dos páginas.
+// Los ocho puestos (siete hasta el 30/11/2026) no entran en una pantalla a 360 × 740 (medido: 1,25) ni a 390 × 844 (1,03): van en dos páginas.
 const PUESTOS_POR_PAGINA = 4;
 const paginasExperiencia: (typeof puestos)[] = [];
 for (let i = 0; i < puestos.length; i += PUESTOS_POR_PAGINA) paginasExperiencia.push(puestos.slice(i, i + PUESTOS_POR_PAGINA));
