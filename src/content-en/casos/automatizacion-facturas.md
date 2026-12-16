@@ -17,7 +17,7 @@ resultado:
 demo: lector-facturas
 destacado: true
 autoria:
-  yo: "I analyzed the problem with management and the accounting department, designed the workflow (reconciliation, proposal, approval, loading and control) and I defined the control rules: what is checked, when to stop and what a person always decides."
+  yo: "I analyzed the problem with management and the accounting department, designed the workflow (reconciliation, proposal, approval, loading and control) and I defined the control rules: what is checked, when to stop and what a person always decides. Because automating another program’s screen is fragile, I decided the program re-reads the screen after every entry, compares each field with the invoice and stops on any difference, and that every session starts with a test entry that is discarded."
   verificacion: "The program compares every piece of entered data with the document, including the total against ARCA to the cent, and stops at any difference. When it finishes, it searches again for each invoice to confirm it was saved exactly once. Nothing is entered without human approval. I defined the control criteria as I saw the results. During the first weeks I manually compared every entered document against the originals."
 ---
 
@@ -27,13 +27,13 @@ When I moved into administration, at the request of management and the accountin
 
 ## What was built
 
-A desktop program for the administration team, which works alongside the ERP without modifying it:
+A Python program for the administration team that runs on an office server, is used from each workstation and works alongside the ERP without modifying it:
 
 - **Daily reconciliation.** It matches the received documents published by ARCA against what is already entered in the ERP and shows what is missing, with its amount.
 - **Proposal from history.** For each invoice it proposes the expense, the cost center and the taxes based on how that supplier has always been entered. If the history is consistent, the invoice is ready; if not, it goes to review with its confidence level and an explanation of why that is proposed. If the supplier is new, a person fills it in and can save it as a rule for the next ones.
-- **Local AI as a second opinion.** When the proposal is doubtful, an AI that runs in the office, without sending data out, reads the document and suggests an allocation. It only fills in the form: it never approves or saves. It also answers team questions about suppliers and previous entries.
-- **Automatic entry in the ERP.** It enters each approved invoice on the ERP screen, the way a person would.
-- **Beyond invoices.** Over time other expenses were added (receipts, travel allowances), payment orders with double-payment control and a shared payment log that replaced the spreadsheet.
+- **Local AI as a second opinion.** When the proposal is doubtful, a local AI that runs in the office with Ollama, without sending data out, reads the document and suggests an allocation. It only fills in the form: it never approves or saves. It also answers team questions about suppliers and previous entries.
+- **Automatic entry in the ERP.** It enters each approved invoice on the ERP screen by simulating the keyboard and mouse, the way a person would.
+- **Beyond invoices.** Over time other expenses were added (receipts, travel allowances), payment orders with double-payment control and a shared payment log in a MySQL database that replaced the spreadsheet.
 
 ## How it is controlled
 

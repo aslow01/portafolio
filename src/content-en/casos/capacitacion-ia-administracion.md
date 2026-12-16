@@ -11,7 +11,7 @@ resultadoCorto: "I have already taught the first block: AI in Excel, Word, Power
 contexto: "Private security company in San Juan, Argentina"
 rol: "Design and teaching"
 autoria:
-  yo: "I defined the program and the content, and I teach it. I prepared the material and the practice kit with AI and reviewed them."
+  yo: "I defined the program and the content, and I teach it. I decided to teach what data must not be shared with AI and how to opt out of training on one’s own data, and that practice uses a kit of fictitious data, so nobody exposes real information. I prepared the material and the practice kit with AI and reviewed them."
   verificacion: "I review the course with the team’s feedback."
 ---
 

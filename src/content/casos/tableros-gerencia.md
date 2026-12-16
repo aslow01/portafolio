@@ -10,7 +10,7 @@ resultadoCorto: "En uso por la gerencia desde el segundo semestre de 2026."
 contexto: "Empresa de seguridad privada de San Juan"
 rol: "Diseño, desarrollo y verificación"
 autoria:
-  yo: "Definí qué necesitaba ver la gerencia y verifiqué los números."
+  yo: "Definí qué necesitaba ver la gerencia y verifiqué los números. Decidí que la IA solo redacte sobre números que el código ya calculó y que nunca reciba datos individuales, para que el asistente no pueda inventar una cifra."
   verificacion: "Las pruebas automáticas y un recorrido automático de las 25 páginas controlan que todo desglose cierre con el total; yo reviso los números antes de cada entrega."
 ---
 

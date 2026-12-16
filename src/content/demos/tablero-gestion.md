@@ -17,7 +17,7 @@ laminas:
     pie: "El resumen de cobranzas de la demo, con la fecha de corte del 31/10/2026."
     procedencia: "Captura de la demo, escrita desde cero con datos inventados."
 autoria:
-  yo: "Definí el alcance y las reglas del tablero: la fecha de corte se elige solo en cierres de mes, los vencimientos se cuentan en días corridos y sin feriados, y la facturación se muestra sin IVA y los saldos con IVA, con el rótulo en pantalla. Decidí que el control de cierre quede en las pruebas y no en pantalla. Revisé los importes y los consideré plausibles."
+  yo: "Definí el alcance y las reglas del tablero: la fecha de corte se elige solo en cierres de mes, los vencimientos se cuentan en días corridos y sin feriados, y la facturación se muestra sin IVA y los saldos con IVA, con el rótulo en pantalla. Decidí que el control de cierre quede en las pruebas y no en pantalla. También decidí que cada cifra se calcule por dos caminos independientes y que se comparen, y que el dinero se guarde en centavos enteros, para que un total nunca diga una cosa y su detalle otra. Revisé los importes y los consideré plausibles."
   verificacion: "Cada cifra se calcula por dos caminos independientes que tienen que coincidir, y las pruebas lo comprueban. Un cálculo independiente repite las medidas y una prueba de mutaciones planta 60 cambios en el código que las pruebas tienen que detectar."
 ---
 

@@ -10,7 +10,7 @@ resultadoCorto: "First attempt on hold, never used; platform with nine modules, 
 contexto: "Private security company in San Juan, Argentina"
 rol: "Design, development and verification"
 autoria:
-  yo: "I proposed the replacement and defined the feasibility tests and what had to be met to call them good. Then I defined with management what the platform had to solve, designed the architecture and verify each delivery with tests."
+  yo: "I proposed the replacement and defined the feasibility tests and what had to be met to call them good. Then I defined with management what the platform had to solve, designed the architecture and verify each delivery with tests. I decided that isolation between companies is enforced by the database and not only by the code (PostgreSQL row-level security), and I proved it with tests that try to read another company’s data."
   verificacion: "In the first attempt, the migration passed 275 of 275 reconciliation checks and CAEs (electronic invoice authorization codes) were obtained in ARCA’s (Argentina’s tax authority) test environment. The platform has automated tests, mutation tests (rules are broken on purpose to check that some test catches it), invariants and documented architecture decisions; it is developed with fictitious data."
 ---
 

@@ -10,7 +10,7 @@ resultadoCorto: "In use by management since the second half of 2026."
 contexto: "Private security company in San Juan, Argentina"
 rol: "Design, development and verification"
 autoria:
-  yo: "I defined what management needed to see and verified the numbers."
+  yo: "I defined what management needed to see and verified the numbers. I decided the AI only writes about figures the code has already computed and never receives individual records, so the assistant cannot invent a number."
   verificacion: "The automated tests and an automated walkthrough of the 25 pages check that every breakdown adds up to the total; I review the numbers before each delivery."
 ---
 

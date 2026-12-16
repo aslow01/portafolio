@@ -57,7 +57,7 @@ prueba:
   queDice: "Un importe de $ 1.000,00 contra otro de $ 1.000,01 es “otro importe”; la suma 0,1 + 0,2 contra 0,3 no se toma como diferencia."
   titular: "El importe se compara sin tolerancia"
 autoria:
-  yo: "Decidí que el cruce sea una regla fija y sin IA, que no incluya reglas fiscales y cómo se presenta la herramienta: pocas ventanas, y una guía que nunca se abre sola."
+  yo: "Decidí que todo corra en el navegador, sin servidor, con solo dos dependencias de producción (pdf.js y jsQR) y una política de seguridad que bloquea todo lo que no sea del propio sitio, para que las facturas nunca salgan del equipo. También decidí que el cruce sea una regla fija y sin IA, que no incluya reglas fiscales y cómo se presenta la herramienta: pocas ventanas, y una guía que nunca se abre sola."
   verificacion: "Pruebas automáticas de cada regla de cruce. Por ejemplo, un centavo de diferencia en el importe alcanza para marcar la factura como \"Mal cargada: otro importe\"."
 ---
 

@@ -35,7 +35,7 @@ export const cv: Record<'logistica' | 'tecnico', CvPdf | null> = {
  */
 export const cvEn: Record<'logistica' | 'tecnico', CvPdf | null> = {
 	logistica: { archivo: '/cv/matias-ormeno-cv-logistics-en.pdf', detalle: 'PDF · 2 pages · 92 KB' },
-	tecnico: { archivo: '/cv/matias-ormeno-cv-technical-en.pdf', detalle: 'PDF · 1 page · 77 KB' },
+	tecnico: { archivo: '/cv/matias-ormeno-cv-technical-en.pdf', detalle: 'PDF · 1 page · 78 KB' },
 };
 
 /** Los CV de un idioma. */

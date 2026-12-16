@@ -10,7 +10,7 @@ resultadoCorto: "Primer intento en pausa, sin uso; plataforma con nueve módulos
 contexto: "Empresa de seguridad privada de San Juan"
 rol: "Diseño, desarrollo y verificación"
 autoria:
-  yo: "Propuse el reemplazo y definí las pruebas de viabilidad y qué se tenía que cumplir para darlas por buenas. Después definí con la gerencia qué debía resolver la plataforma, diseñé la arquitectura y verifico cada entrega con pruebas."
+  yo: "Propuse el reemplazo y definí las pruebas de viabilidad y qué se tenía que cumplir para darlas por buenas. Después definí con la gerencia qué debía resolver la plataforma, diseñé la arquitectura y verifico cada entrega con pruebas. Decidí que el aislamiento entre empresas lo garantice la base de datos y no solo el código (seguridad por filas en PostgreSQL), y lo probé con pruebas que intentan leer los datos de otra empresa."
   verificacion: "En el primer intento, la migración pasó 275 de 275 controles de cuadre y se obtuvieron CAE en homologación de ARCA. En la plataforma hay pruebas automáticas, pruebas de mutación (se rompen reglas a propósito para comprobar que alguna prueba lo detecta), invariantes y decisiones de arquitectura documentadas; se desarrolla con datos ficticios."
 ---
 

@@ -10,7 +10,7 @@ resultadoCorto: "El equipo de logística dejó de tipear las bajas a mano y pudo
 contexto: "Empresa de seguridad privada de San Juan"
 rol: "Diseño, desarrollo y verificación"
 autoria:
-  yo: "Vi el problema desde adentro, porque era parte de mi trabajo en logística. Diseñé cómo tenía que funcionar el programa y verifiqué lo que cargaba."
+  yo: "Vi el problema desde adentro, porque era parte de mi trabajo en logística. Diseñé cómo tenía que funcionar el programa y verifiqué lo que cargaba. Como el sistema antiguo no tiene API, decidí que el programa no lo modificara: lee lo exportado y tipea lo mismo que se tipeaba a mano, y se detiene antes de cargar si encuentra una diferencia."
   verificacion: "Comparé las bajas cargadas por el programa contra el listado de bajas del sistema."
 ---
 
@@ -20,7 +20,7 @@ Cada persona del personal tiene indumentaria y equipos asignados. Darlos de baja
 
 ## Qué se construyó
 
-Diseñé un programa que hace ese tipeo: toma los datos exportados del sistema de gestión y da de baja lo asignado a cada persona por su cuenta, con mínima intervención. Se detiene y avisa si encuentra una diferencia antes de cargar. Como el sistema no tiene API, el programa funciona por fuera: tipea en él lo mismo que se tipeaba a mano, y no lo modifica.
+Diseñé un programa en Python que hace ese tipeo simulando el teclado y el mouse: toma los datos exportados del sistema de gestión y da de baja lo asignado a cada persona por su cuenta, con mínima intervención. Se detiene y avisa si encuentra una diferencia antes de cargar. Como el sistema no tiene API, el programa funciona por fuera: tipea en él lo mismo que se tipeaba a mano, y no lo modifica.
 
 ## Resultado
 

@@ -10,7 +10,7 @@ resultadoCorto: "Ya dicté el primer bloque: IA en Excel, Word, PowerPoint y cor
 contexto: "Empresa de seguridad privada de San Juan"
 rol: "Diseño y dictado"
 autoria:
-  yo: "Definí el programa y el contenido, y lo dicto yo. El material y el kit de práctica los elaboré con IA y los revisé."
+  yo: "Definí el programa y el contenido, y lo dicto yo. Decidí enseñar qué datos no se comparten con la IA y cómo desactivar el entrenamiento con los datos propios, y que la práctica se haga con un kit de datos ficticios, para que nadie exponga información real. El material y el kit de práctica los elaboré con IA y los revisé."
   verificacion: "Reviso el curso con la devolución del equipo."
 ---
 

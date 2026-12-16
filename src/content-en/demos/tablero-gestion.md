@@ -15,7 +15,7 @@ laminas:
     pie: "The demo’s collections summary, with the cutoff date of Oct 31, 2026."
     procedencia: "Screenshot of the demo, built from scratch with fictitious data."
 autoria:
-  yo: "I defined the scope and rules of the dashboard: the cutoff date can only be a month-end, due dates are counted in calendar days with no holidays, and billing is shown without VAT while balances are shown with VAT, with the label on screen. I decided that the closing check stays in the tests and not on screen. I reviewed the amounts and found them plausible."
+  yo: "I defined the scope and rules of the dashboard: the cutoff date can only be a month-end, due dates are counted in calendar days with no holidays, and billing is shown without VAT while balances are shown with VAT, with the label on screen. I decided that the closing check stays in the tests and not on screen. I also decided that every figure is computed by two independent paths and compared, and that money is stored as whole cents, so a total never says one thing and its breakdown another. I reviewed the amounts and found them plausible."
   verificacion: "Each figure is calculated by two independent routes that must match, and the tests check it. An independent calculation repeats the measurements, and a mutation test plants 60 changes in the code that the tests must detect."
 ---
 

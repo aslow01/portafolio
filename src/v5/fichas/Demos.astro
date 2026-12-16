@@ -184,6 +184,20 @@ const hechoCon = (d: Demo): string => (d.data.stack.length > 0 ? `${t('Hecho con
 					<a class="enlace ext" href={n8n.repo} rel="noopener">
 						{t('Ver el código', 'View the code')}<span class="solo-lector">: {n8n.corto.toLowerCase()}</span>
 					</a>
+					<button type="button" class="ver-codigo" data-autoria="autoria-n8n" hidden>
+						{botonAutoria}<span class="solo-lector">: {n8n.corto.toLowerCase()}</span>
+					</button>
+				</div>
+				<div class="autoria-flujo" id="autoria-n8n">
+					<h4 class="autoria-t">{tituloAutoria}<span class="solo-lector">: {n8n.corto}</span></h4>
+					<dl>
+						{filasAutoria({ yo: n8n.miParte }, idioma).map((f) => (
+							<div class={`fila-a ${f.clave}`}>
+								<dt>{f.rotulo}</dt>
+								<dd>{f.texto}</dd>
+							</div>
+						))}
+					</dl>
 				</div>
 			</Pagina>
 		)

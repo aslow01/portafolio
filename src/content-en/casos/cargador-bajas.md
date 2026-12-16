@@ -10,7 +10,7 @@ resultadoCorto: "The logistics team stopped typing the unassignments by hand and
 contexto: "Private security company in San Juan, Argentina"
 rol: "Design, development and verification"
 autoria:
-  yo: "I saw the problem from the inside, because it was part of my work in logistics. I designed how the program had to work and verified what it entered."
+  yo: "I saw the problem from the inside, because it was part of my work in logistics. I designed how the program had to work and verified what it entered. Since the old system has no API, I decided the program would not modify it: it reads the exported data, types what people used to type by hand, and stops before loading if it finds a difference."
   verificacion: "I compared the unassignments entered by the program against the unassignment list in the system."
 ---
 
@@ -20,7 +20,7 @@ Each member of staff has uniforms and equipment assigned to them. Unassigning th
 
 ## What was built
 
-I designed a program that does that typing: it takes the data exported from the management system and unassigns everything on its own, with minimal intervention. It stops and warns if it finds a difference before entering anything. Because the system has no API, the program works from the outside: it types into the system what used to be typed by hand, and does not modify it.
+I designed a program in Python that does that typing by simulating the keyboard and mouse: it takes the data exported from the management system and unassigns everything on its own, with minimal intervention. It stops and warns if it finds a difference before entering anything. Because the system has no API, the program works from the outside: it types into the system what used to be typed by hand, and does not modify it.
 
 ## Result
 

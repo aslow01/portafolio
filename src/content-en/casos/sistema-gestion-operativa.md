@@ -17,7 +17,7 @@ resultado:
   unidad: "instead of being sent by email"
   medicion: "They used to reach the office days late; today they are entered with a checklist, mileage and photos. Comparison with the previous way of working, not measured in numbers."
 autoria:
-  yo: "I decided which modules the system had, what each one does and how they are used. I proposed how permissions are divided and management approved it."
+  yo: "I decided which modules the system had, what each one does and how they are used. I proposed how permissions are divided and management approved it. I decided the AI assistant does not query data freely: it can only call dedicated queries defined in the code, and each one already filters by the asker’s role."
   verificacion: "I tested the apps on a phone, and then the people who were going to use them tested them. I reviewed which cases the automated tests covered. I tested the AI assistant with improper-access cases, such as a user asking for data they are not allowed to see."
 ---
 

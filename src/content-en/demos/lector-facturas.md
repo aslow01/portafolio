@@ -54,7 +54,7 @@ prueba:
   queDice: "An amount of $1,000.00 against $1,000.01 is a “different amount”; the sum 0.1 + 0.2 against 0.3 is not treated as a difference."
   titular: "No tolerance on the amount"
 autoria:
-  yo: "I decided that the matching would be a fixed rule with no AI, that it would not include tax rules, and how the tool is presented: few windows, and a guide that never opens by itself."
+  yo: "I decided that everything runs in the browser, with no server, only two production dependencies (pdf.js and jsQR) and a security policy that blocks anything not served by the site itself, so invoices never leave the computer. I also decided that the matching would be a fixed rule with no AI, that it would not include tax rules, and how the tool is presented: few windows, and a guide that never opens by itself."
   verificacion: "Automated tests for each matching rule. For example, a one-cent difference in the amount is enough to flag the invoice as “Mal cargada: otro importe” (entered incorrectly: different amount)."
 ---
 

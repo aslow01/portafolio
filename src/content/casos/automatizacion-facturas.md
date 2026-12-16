@@ -17,7 +17,7 @@ resultado:
 demo: lector-facturas
 destacado: true
 autoria:
-  yo: "Analicé el problema con la gerencia y la contaduría, diseñé el flujo (conciliación, propuesta, aprobación, carga y control) y definí las reglas de control: qué se controla, cuándo frenar y qué decide siempre una persona."
+  yo: "Analicé el problema con la gerencia y la contaduría, diseñé el flujo (conciliación, propuesta, aprobación, carga y control) y definí las reglas de control: qué se controla, cuándo frenar y qué decide siempre una persona. Decidí que, como automatizar la pantalla de otro programa es frágil, el programa relea la pantalla después de cada carga, compare cada dato con el comprobante y se detenga ante cualquier diferencia, y que cada sesión empiece con una carga de prueba que se descarta."
   verificacion: "El programa compara cada dato cargado con el comprobante, incluido el total contra ARCA al centavo, y se detiene ante cualquier diferencia. Al terminar busca de nuevo cada factura para confirmar que quedó guardada una sola vez. Nada se carga sin aprobación humana. Los criterios de control los fui definiendo al ver los resultados. Durante las primeras semanas comparé a mano todos los comprobantes cargados contra los originales."
 ---
 
@@ -27,13 +27,13 @@ Cuando pasé a administración, a pedido de la gerencia y de la contaduría, el 
 
 ## Qué se construyó
 
-Un programa de escritorio para el equipo de administración, que trabaja junto al ERP sin modificarlo:
+Un programa en Python para el equipo de administración, que corre en un servidor de la oficina, se usa desde cada puesto y trabaja junto al ERP sin modificarlo:
 
 - **Conciliación diaria.** Cruza los comprobantes recibidos que publica ARCA con lo que ya está cargado en el ERP y muestra lo que falta, con su importe.
 - **Propuesta por historial.** Para cada factura propone el gasto, el centro de costo y los impuestos según cómo se cargó siempre ese proveedor. Si el historial es parejo, la factura queda lista; si no, pasa a revisión con su nivel de confianza y la explicación de por qué se propone eso. Si el proveedor es nuevo, una persona la completa y puede dejarla como regla para las próximas.
-- **IA local como segunda opinión.** Cuando la propuesta es dudosa, una IA que corre en la oficina, sin enviar datos afuera, lee el comprobante y sugiere una imputación. Solo completa el formulario: nunca aprueba ni guarda. También responde consultas del equipo sobre proveedores y cargas anteriores.
-- **Carga automática en el ERP.** Carga cada factura aprobada en la pantalla del ERP, como lo haría una persona.
-- **Más allá de las facturas.** Con el tiempo se sumaron otros egresos (tiques, viáticos), las órdenes de pago con control de doble pago y un registro de pagos compartido que reemplazó a la planilla de cálculo.
+- **IA local como segunda opinión.** Cuando la propuesta es dudosa, una IA local que corre en la oficina con Ollama, sin enviar datos afuera, lee el comprobante y sugiere una imputación. Solo completa el formulario: nunca aprueba ni guarda. También responde consultas del equipo sobre proveedores y cargas anteriores.
+- **Carga automática en el ERP.** Carga cada factura aprobada en la pantalla del ERP simulando el teclado y el mouse, como lo haría una persona.
+- **Más allá de las facturas.** Con el tiempo se sumaron otros egresos (tiques, viáticos), las órdenes de pago con control de doble pago y un registro de pagos compartido en una base MySQL, que reemplazó a la planilla de cálculo.
 
 ## Cómo se controla
 

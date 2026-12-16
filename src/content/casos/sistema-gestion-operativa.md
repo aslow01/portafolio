@@ -17,7 +17,7 @@ resultado:
   unidad: "en lugar de enviarse por correo"
   medicion: "Antes llegaban a la oficina con días de demora; hoy se cargan con lista de control, kilómetros y fotos. Comparación con el trabajo anterior, sin medición en números."
 autoria:
-  yo: "Decidí qué módulos tenía el sistema, qué hace cada uno y cómo se usan. Propuse cómo se reparten los permisos y la gerencia lo aprobó."
+  yo: "Decidí qué módulos tenía el sistema, qué hace cada uno y cómo se usan. Propuse cómo se reparten los permisos y la gerencia lo aprobó. Decidí que el asistente con IA no consulte los datos libremente: solo puede llamar consultas propias, definidas en el código, y cada una ya filtra por el rol de quien pregunta."
   verificacion: "Probé las apps en el celular y después las probaron quienes las iban a usar. Revisé qué casos cubrían las pruebas automáticas. Al asistente con IA lo probé con casos de acceso indebido, como un usuario que pide un dato que no le corresponde ver."
 ---
 
