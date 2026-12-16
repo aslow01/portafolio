@@ -171,13 +171,24 @@ orden.forEach((f, n) => {
 	const pags = [...hojas.children].filter((x): x is HTMLElement => x instanceof HTMLElement);
 	const total = pags.length;
 	const nombre = f.dataset.nombre ?? '';
+	// Una ficha que se lee en una sola página («una-pagina»: /tecnico/, cada caso, Demos) no es un carrusel: es una región con
+	// desplazamiento vertical, sin paginador, y sus páginas son secciones con nombre.
+	const apilada = f.classList.contains('una-pagina');
 	hojas.setAttribute('role', 'region');
-	hojas.setAttribute('aria-roledescription', tr('carrusel', 'carousel'));
-	hojas.setAttribute('aria-label', `${nombre}, ${total} ${total === 1 ? tr('página', 'page') : tr('páginas', 'pages')}`);
+	// El nombre de la región no puede repetir el de la ficha (que ya es una región con el nombre del título): landmark-unique.
+	if (apilada) hojas.setAttribute('aria-label', `${nombre}: ${tr('contenido', 'content')}`);
+	else {
+		hojas.setAttribute('aria-roledescription', tr('carrusel', 'carousel'));
+		hojas.setAttribute('aria-label', `${nombre}, ${total} ${total === 1 ? tr('página', 'page') : tr('páginas', 'pages')}`);
+	}
 	pags.forEach((p, i) => {
-		p.setAttribute('role', 'group');
-		p.setAttribute('aria-roledescription', tr('página', 'page'));
-		p.setAttribute('aria-label', `${i + 1} ${tr('de', 'of')} ${total}: ${tituloDe(p)}`);
+		// Sin `role`: la página es un <article> y `group` no es un rol permitido para él (aria-allowed-role). El rótulo y la
+		// descripción de rol alcanzan para nombrarla.
+		if (apilada) p.setAttribute('aria-label', tituloDe(p));
+		else {
+			p.setAttribute('aria-roledescription', tr('página', 'page'));
+			p.setAttribute('aria-label', `${i + 1} ${tr('de', 'of')} ${total}: ${tituloDe(p)}`);
+		}
 		p.tabIndex = -1;
 		if (conAnim()) p.style.setProperty('--p', '0');
 	});
@@ -198,7 +209,8 @@ orden.forEach((f, n) => {
 	const lin = crear('span', 'pag-lin');
 	const pos = crear('span', 'pag-pos');
 	const nom = crear('span', 'pag-nombre');
-	lin.append(pos, nom);
+	// Con un espacio entre las dos partes, el texto visible es «1 / 6 Tapa» y el nombre accesible empieza igual (2.5.3).
+	lin.append(pos, d.createTextNode(' '), nom);
 	const sol = crear('span', 'solapitas');
 	sol.setAttribute('aria-hidden', 'true');
 	for (let i = 0; i < total; i++) sol.append(crear('i'));
@@ -215,13 +227,16 @@ orden.forEach((f, n) => {
 		const b = crear('button');
 		b.type = 'button';
 		b.dataset.pagina = String(i);
-		b.setAttribute('aria-label', `${tr('Página', 'Page')} ${i + 1}: ${tituloDe(p)}`);
-		b.append(crear('span', 'num', String(i + 1)), crear('span', 'pag-titulo', tituloDe(p)));
+		// El nombre accesible empieza con el texto visible (el número; en solapas compactas, solo el número): «1 Tapa».
+		b.setAttribute('aria-label', `${i + 1} ${tituloDe(p)}`);
+		b.append(crear('span', 'num', String(i + 1)), d.createTextNode(' '), crear('span', 'pag-titulo', tituloDe(p)));
 		li.append(b);
 		lista.append(li);
 	});
 	if (total > 6) lista.classList.add('muchas');
 	nav.append(ant, ind, sig, lista, anuncio);
+	// Apilada no hay nada que paginar: el paginador existe (el resto del script lo usa) pero no se ve ni se lee.
+	nav.hidden = apilada;
 	hojas.after(nav);
 
 	const siguiente = orden[n + 1] ?? null;
@@ -282,7 +297,29 @@ orden.forEach((f, n) => {
 	});
 	f.querySelectorAll<HTMLElement>('[data-ir]').forEach((b) => b.addEventListener('click', () => ir(o, Number(b.dataset.ir), true)));
 	actualizar(o);
+	if (apilada) armarAlLlegar(o);
 });
+
+// Una ficha apilada («una-pagina») no tiene una «página actual»: cada página arma su pieza (la animación de entrada y el avance `--p`)
+// cuando llega a la pantalla, una sola vez. Sin IntersectionObserver, o con el movimiento reducido, todas quedan armadas (`--p: 1`).
+function armarAlLlegar(o: FichaViva): void {
+	if (!conAnim() || !('IntersectionObserver' in window)) {
+		o.pags.forEach((p) => p.style.setProperty('--p', '1'));
+		return;
+	}
+	const mira = new IntersectionObserver(
+		(entradas) => {
+			for (const e of entradas) {
+				if (!e.isIntersecting || !(e.target instanceof HTMLElement)) continue;
+				e.target.classList.add('viva');
+				armar(e.target);
+				mira.unobserve(e.target);
+			}
+		},
+		{ root: o.hojas, threshold: 0.12 },
+	);
+	o.pags.forEach((p) => mira.observe(p));
+}
 
 function mostrarLista(o: FichaViva, si: boolean): void {
 	o.lista.hidden = !si;
@@ -370,7 +407,7 @@ function ir(o: FichaViva, i: number, foco = false): void {
 	if (o.f.classList.contains('una-pagina')) {
 		// Apilado no hay nada que deslizar: la página de destino se trae a la vista.
 		o.pags[j].scrollIntoView({ block: 'start', behavior: conAnim() ? 'smooth' : 'auto' });
-		if (foco) o.pags[j].focus({ preventScroll: true });
+		if (foco) enfocarTituloDePagina(o.pags[j]);
 		return;
 	}
 	o.hojas.scrollTo({ left: j * o.hojas.clientWidth, behavior: conAnim() ? 'smooth' : 'auto' });
@@ -407,8 +444,27 @@ const marcarLomos = (id: string | null): void => {
 		else a.removeAttribute('aria-current');
 	});
 };
+// Con una ficha abierta de la portada, la portada (y con ella su <h1>, el nombre) es inerte: nadie la lee. Para que la página
+// (/logistica/, /demos/… llevan a la ficha) no se quede sin encabezado de nivel 1, el título de la ficha pasa a serlo y sus
+// títulos de página bajan un nivel. Se hace con `aria-level` (el marcado sigue igual: sin JavaScript, la ficha va en el flujo
+// debajo del <h1> de la portada y sus niveles son los del HTML). Las fichas fijas (/tecnico/, un caso) ya traen su <h1>.
+const NIVELES_DE_LA_FICHA: Record<string, string> = { H3: '2', H4: '3', H5: '4' };
+const encabezados = (o: FichaViva, vivos: boolean): void => {
+	if (o.f.classList.contains('fija')) return;
+	const titulo = o.f.querySelector<HTMLElement>('.pg-titulo');
+	if (titulo) {
+		if (vivos) titulo.setAttribute('aria-level', '1');
+		else titulo.removeAttribute('aria-level');
+	}
+	o.f.querySelectorAll<HTMLElement>('h3, h4, h5').forEach((h) => {
+		const nivel = NIVELES_DE_LA_FICHA[h.tagName];
+		if (vivos && nivel) h.setAttribute('aria-level', nivel);
+		else h.removeAttribute('aria-level');
+	});
+};
 const ocultar = (o: FichaViva): void => {
 	o.f.classList.remove('abierta', 'encima');
+	encabezados(o, false);
 	mostrarLista(o, false);
 };
 const enfocarTitulo = (o: FichaViva): void => {
@@ -429,6 +485,13 @@ function recordarPagina(o: FichaViva): void {
 	historial('replace', { ...previo, ficha: o.f.id, pagina: o.idx }, location.href);
 }
 function restaurarPagina(o: FichaViva): void {
+	// Una ficha apilada («una-pagina») guarda hasta dónde se había bajado (`scroll`, al irse de la página: ver «pagehide»).
+	if (o.f.classList.contains('una-pagina')) {
+		const g: unknown = history.state;
+		const y = typeof g === 'object' && g !== null && (g as { ficha?: unknown }).ficha === o.f.id ? (g as { scroll?: unknown }).scroll : undefined;
+		if (typeof y === 'number' && y > 0) o.hojas.scrollTop = y;
+		return;
+	}
 	const i = paginaGuardada(history.state, o.f.id, o.total);
 	if (i <= 0) return;
 	o.hojas.scrollTo({ left: i * o.hojas.clientWidth, behavior: 'auto' });
@@ -464,6 +527,7 @@ function abrir(o: FichaViva, { modo = 'directo', desde = null }: { modo?: ModoAp
 	if (previa) o.f.classList.add('encima');
 	raiz.classList.add('con-ficha');
 	if (portada) portada.inert = true;
+	encabezados(o, true);
 	o.hojas.scrollLeft = 0;
 	o.idx = 0;
 	actualizar(o);
@@ -536,6 +600,7 @@ function cerrar(): void {
 	d.title = tituloOriginal;
 	raiz.classList.remove('con-ficha');
 	if (portada) portada.inert = false;
+	encabezados(o, false);
 	for (const otra of fichas.values())
 		if (otra !== o && otra.f.classList.contains('abierta')) {
 			cortar(otra);
@@ -615,7 +680,7 @@ addEventListener('keydown', (e) => {
 // Flechas ← →: con el foco todavía en <body> (recién cargada la página, sin haber tocado nada) también pasan de página.
 // Con el foco dentro de la ficha ya lo hace el manejador de cada ficha.
 d.addEventListener('keydown', (e) => {
-	if (!abierta || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+	if (!abierta || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || abierta.f.classList.contains('una-pagina')) return;
 	if (e.target !== d.body && e.target !== raiz) return;
 	if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
 	if (d.querySelector('dialog[open]')) return;
@@ -672,6 +737,17 @@ d.addEventListener(
 		}
 		const h = a.getAttribute('href') ?? '';
 		if (!h.startsWith('#')) return;
+		// El índice de una ficha apilada (IndiceDePagina.astro): baja hasta la sección dentro de la ficha. Con el hash en la dirección,
+		// una ficha de la portada se cerraría (popstate): ahí la dirección no cambia; en una página interior sí, para poder compartirla.
+		if (a.hasAttribute('data-ancla') && abierta) {
+			const j = abierta.pags.findIndex((p) => p.id === h.slice(1));
+			if (j >= 0) {
+				e.preventDefault();
+				ir(abierta, j, true);
+				if (abierta.f.classList.contains('fija')) historial('replace', history.state, h);
+			}
+			return;
+		}
 		// «Ir a las secciones»: el foco va a la primera banda (la pila es un contenedor sin anillo y el salto parecía no hacer nada).
 		// Con una ficha abierta se deja el salto de siempre: el hash cierra la ficha y el foco vuelve a su banda.
 		if (h === '#secciones' && !abierta) {
@@ -985,6 +1061,13 @@ d.querySelectorAll<HTMLElement>('.ver-codigo[data-hoja]').forEach((b) => {
 	});
 });
 
+// Al irse de la página, una ficha apilada anota hasta dónde se había bajado: «Atrás» desde un caso vuelve a la sección desde la que se salió.
+addEventListener('pagehide', () => {
+	if (!abierta || !abierta.f.classList.contains('una-pagina') || abierta.hojas.scrollTop <= 0) return;
+	const previo: object = typeof history.state === 'object' && history.state !== null ? history.state : {};
+	historial('replace', { ...previo, ficha: abierta.f.id, scroll: Math.round(abierta.hojas.scrollTop) }, location.href);
+});
+
 // ---------- 8. Arranque ----------
 // El hash de una ficha fija puede ser el de una de sus páginas (/tecnico/#el-caso): abre esa página, sin animación y con el
 // foco en ella. Devuelve si la había (si no, la ficha queda donde estaba).
@@ -994,6 +1077,12 @@ const irAlHash = (o: FichaViva): boolean => {
 		o.pags.map((p) => p.id),
 	);
 	if (i < 0) return false;
+	if (o.f.classList.contains('una-pagina')) {
+		// Apilada: se baja hasta la sección (sin animación: es la carga o un salto del navegador) y el foco va a su título.
+		o.pags[i].scrollIntoView({ block: 'start', behavior: 'auto' });
+		enfocarTituloDePagina(o.pags[i]);
+		return true;
+	}
 	o.hojas.scrollTo({ left: i * o.hojas.clientWidth, behavior: 'auto' });
 	o.idx = i;
 	actualizar(o);

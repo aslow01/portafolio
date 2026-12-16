@@ -11,9 +11,9 @@ routes = [
 
 [vars]
 # Orígenes que pueden llamar al Worker (exactos, sin comodines). En local, el propio Worker admite localhost.
-#   Además del dominio real, la vista previa fija «vista-previa-28-11» de Pages (un solo subdominio, no todo *.pages.dev).
-ALLOWED_ORIGINS     = "https://matiasormeno.com.ar,https://www.matiasormeno.com.ar,https://vista-previa-28-11.matiasormeno-web.pages.dev"
-TURNSTILE_HOSTNAMES = "matiasormeno.com.ar,www.matiasormeno.com.ar,vista-previa-28-11.matiasormeno-web.pages.dev"
+#   Solo el dominio real y www. Ningún *.pages.dev: la vista previa fija «vista-previa-28-11» se retiró el 15/12/2026.
+ALLOWED_ORIGINS     = "https://matiasormeno.com.ar,https://www.matiasormeno.com.ar"
+TURNSTILE_HOSTNAMES = "matiasormeno.com.ar,www.matiasormeno.com.ar"
 MODELO              = "claude-haiku-5-5"   # Solo informativo: el modelo está fijo en el código (MODELO_UNICO en src/handler.ts); otro valor se ignora y deja un aviso en el registro
 MAX_TOKENS_SALIDA   = "300"
 TOPE_DIA            = "40"                 # mensajes globales por día (UTC). Con 15 por visitante, tres IP lo agotan: es el techo de gasto, no una promesa de servicio

@@ -88,10 +88,11 @@ const esCampoDeTexto = (campo: string): boolean => CAMPOS_TEXTOS.some((c) => c =
 export const DATO_PERSONAL = /@|https?:|www\.|\.com|\.ar\b|\d/i;
 
 /**
- * Las cinco webs. Las cuatro hechas (un negocio de venta y logística, dos talleres mecánicos y un cliente del rubro de
- * agricultura y riego) y la quinta, en curso, entran como REFERENCIAS ANÓNIMAS (decisión de Matías del 28/11/2026: tienen datos
- * personales). Los textos son solo lo que se sabe: sitio a medida para el cliente y, en los talleres, una muestra de sus
- * trabajos. Sin stack ni año: no se saben, no se inventan. El rubro de la quinta no se sabe: queda «Cliente particular».
+ * Las cuatro webs hechas como trabajo independiente (un negocio de venta y logística, dos talleres mecánicos y un cliente del rubro de
+ * agricultura y riego) entran como REFERENCIAS ANÓNIMAS (decisión de Matías del 28/11/2026: tienen datos personales). El 15/12/2026
+ * Matías confirmó qué hizo (diseño y desarrollo, dominio, hosting y correo, mantenimiento y SEO), con qué (Astro y HTML y CSS propios) y
+ * cuándo (2023 – actualidad): eso lo dice la tarjeta (`detalle` de `resumenReferencias`), no cada entrada, porque una referencia no puede llevar
+ * números. La quinta web (en curso) se sacó: la decisión del 15/12/2026 habla de cuatro. Los talleres llevan además una muestra de sus trabajos.
  */
 export const trabajosIndependientes: readonly TrabajoIndependiente[] = [
 	{
@@ -99,11 +100,11 @@ export const trabajosIndependientes: readonly TrabajoIndependiente[] = [
 		tipo: 'referencia',
 		rubro: 'Venta y logística',
 		titulo: 'Sitio web para un negocio de venta y logística',
-		queSeHizo: 'Sitio web a medida para el cliente.',
+		queSeHizo: 'Sitio web a medida: diseño y desarrollo, dominio, hosting y correo, mantenimiento y SEO.',
 		en: {
 			rubro: 'Sales and logistics',
 			titulo: 'Website for a sales and logistics business',
-			queSeHizo: 'Custom website for the client.',
+			queSeHizo: 'Custom website: design and development, domain, hosting and email, maintenance and SEO.',
 		},
 	},
 	{
@@ -111,11 +112,11 @@ export const trabajosIndependientes: readonly TrabajoIndependiente[] = [
 		tipo: 'referencia',
 		rubro: 'Taller mecánico',
 		titulo: 'Sitio web para un taller mecánico',
-		queSeHizo: 'Sitio web a medida para el cliente, con una muestra de sus trabajos.',
+		queSeHizo: 'Sitio web a medida, con una muestra de sus trabajos: diseño y desarrollo, dominio, hosting y correo, mantenimiento y SEO.',
 		en: {
 			rubro: 'Auto repair shop',
 			titulo: 'Website for an auto repair shop',
-			queSeHizo: 'Custom website for the client, with a showcase of their work.',
+			queSeHizo: 'Custom website with a showcase of their work: design and development, domain, hosting and email, maintenance and SEO.',
 		},
 	},
 	{
@@ -123,11 +124,11 @@ export const trabajosIndependientes: readonly TrabajoIndependiente[] = [
 		tipo: 'referencia',
 		rubro: 'Taller mecánico',
 		titulo: 'Sitio web para un taller mecánico',
-		queSeHizo: 'Sitio web a medida para el cliente, con una muestra de sus trabajos.',
+		queSeHizo: 'Sitio web a medida, con una muestra de sus trabajos: diseño y desarrollo, dominio, hosting y correo, mantenimiento y SEO.',
 		en: {
 			rubro: 'Auto repair shop',
 			titulo: 'Website for an auto repair shop',
-			queSeHizo: 'Custom website for the client, with a showcase of their work.',
+			queSeHizo: 'Custom website with a showcase of their work: design and development, domain, hosting and email, maintenance and SEO.',
 		},
 	},
 	{
@@ -135,24 +136,11 @@ export const trabajosIndependientes: readonly TrabajoIndependiente[] = [
 		tipo: 'referencia',
 		rubro: 'Agricultura y riego',
 		titulo: 'Sitio web para un cliente del rubro de agricultura y riego',
-		queSeHizo: 'Sitio web a medida para el cliente.',
+		queSeHizo: 'Sitio web a medida: diseño y desarrollo, dominio, hosting y correo, mantenimiento y SEO.',
 		en: {
 			rubro: 'Agriculture and irrigation',
 			titulo: 'Website for a client in agriculture and irrigation',
-			queSeHizo: 'Custom website for the client.',
-		},
-	},
-	{
-		id: 'en-curso-1',
-		tipo: 'referencia',
-		estado: 'en-curso',
-		rubro: 'Cliente particular',
-		titulo: 'Sitio web para un cliente particular',
-		queSeHizo: 'Sitio web a medida para el cliente, en desarrollo.',
-		en: {
-			rubro: 'Private client',
-			titulo: 'Website for a private client',
-			queSeHizo: 'Custom website for the client, currently in development.',
+			queSeHizo: 'Custom website: design and development, domain, hosting and email, maintenance and SEO.',
 		},
 	},
 ];
@@ -321,6 +309,8 @@ const INTRO = {
 export interface ResumenReferencias {
 	principal: string;
 	rubros: string[];
+	/** Qué se hizo, con qué y cuándo: la misma frase para todas las referencias entregadas (vacía si no hay ninguna). */
+	detalle: string;
 }
 
 const RESUMEN = {
@@ -329,12 +319,16 @@ const RESUMEN = {
 		entregados: (n: number) => `${n} ${n === 1 ? 'entregado' : 'entregados'}`,
 		enCurso: (n: number) => `${n} en curso`,
 		y: ' y ',
+		detalle:
+			'Hechos como trabajo independiente, 2023 – actualidad, con Astro y HTML y CSS propios. Me ocupé del diseño y el desarrollo, el dominio, el hosting y el correo, el mantenimiento y el SEO (Search Console).',
 	},
 	en: {
 		base: 'Custom websites for private clients',
 		entregados: (n: number) => `${n} delivered`,
 		enCurso: (n: number) => `${n} in progress`,
 		y: ' and ',
+		detalle:
+			'Built as freelance work, 2023 – present, with Astro and my own HTML and CSS. I handled the design and development, the domain, hosting and email, maintenance and SEO (Search Console).',
 	},
 } as const;
 
@@ -357,6 +351,7 @@ export function resumenReferencias(lista: readonly TrabajoIndependiente[], idiom
 	return {
 		principal: partes.length > 0 ? `${t.base}: ${partes.join(t.y)}.` : `${t.base}.`,
 		rubros: [...cuentas].map(([rubro, n]) => (n > 1 ? `${rubro} (${n})` : rubro)),
+		detalle: entregadas.length > 0 ? t.detalle : '',
 	};
 }
 

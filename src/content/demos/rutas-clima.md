@@ -4,6 +4,7 @@ resumen: "Rutas de camión en EE. UU. con el pronóstico y las alertas del NWS a
 estado: en-vivo
 repo: https://github.com/aslow01/weather-aware-truck-routing
 demo: https://rutas.matiasormeno.com.ar
+aviso: "Corre en un servidor gratuito: la primera carga puede tardar hasta un minuto."
 # Videos de YouTube (no listados), narrados en inglés; la ficha los enlaza junto a «Probar la demo» y «Ver el código».
 videos:
   - titulo: "Video de la demo, en inglés"
@@ -36,8 +37,7 @@ laminas:
     procedencia: "Captura de la app en vivo del 11/12/2026, con el pronóstico y las alertas de ese día."
 autoria:
   yo: "Definí cómo se lee el clima de un viaje: el pronóstico de la hora en que el camión llega a cada punto, con las paradas de descanso obligatorias. Decidí que el valor exacto es el que clasifica y la pantalla lo muestra truncado, para que un número nunca contradiga su nivel; que el costo del viaje no ordene las rutas, y que las alertas del NWS no muevan el puntaje. Y dejé dichos los límites: ruteo de automóvil con tope de 65 mph, sin revisar cierres de ruta ni cadenas."
-  ia: "Concebido y dirigido por mí; especificación, código y pruebas desarrollados con IA."
-  verificacion: "La suite tiene 1.378 pruebas en el servidor (pytest), 633 en la interfaz (Vitest) y 191 de extremo a extremo (Playwright, en escritorio y a 360 px), que corren en cada cambio y también en Linux. Los mismos casos de riesgo los ejecutan pytest y Vitest, y una prueba de contrato compara el servidor con la interfaz para que no diverjan."
+  verificacion: "Según el README del repositorio (cifras del 10/12/2026), la suite tiene 1.378 pruebas en el servidor (pytest), 633 en la interfaz (Vitest) y 191 de extremo a extremo (Playwright, en escritorio y a 360 px), que corren en cada cambio y también en Linux. Los mismos casos de riesgo los ejecutan pytest y Vitest, y una prueba de contrato compara el servidor con la interfaz para que no diverjan."
 ---
 
 Se ingresan origen, destino, hora de salida y peso de la carga. La app propone hasta tres rutas, pone un punto de control cada 10, 25 o 50 millas y lee el pronóstico para la hora en que el camión llegaría a cada uno, con las paradas de descanso obligatorias incluidas. Cada punto se clasifica de Bajo a No viajar, se recomienda una ruta y el motivo se explica con números. Un mapa de calor muestra el clima hora por hora durante las próximas 48 horas. Incluye alertas del servicio meteorológico de EE. UU. (NWS) a la hora en que el camión pasa por cada tramo, una estimación del costo del viaje, tablero de flota y vista del conductor. La interfaz está en inglés, español, francés y portugués de Brasil.

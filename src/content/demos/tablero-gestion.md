@@ -18,7 +18,6 @@ laminas:
     procedencia: "Captura de la demo, escrita desde cero con datos inventados."
 autoria:
   yo: "Definí el alcance y las reglas del tablero: la fecha de corte se elige solo en cierres de mes, los vencimientos se cuentan en días corridos y sin feriados, y la facturación se muestra sin IVA y los saldos con IVA, con el rótulo en pantalla. Decidí que el control de cierre quede en las pruebas y no en pantalla. Revisé los importes y los consideré plausibles."
-  ia: "Concebido y dirigido por mí; especificación, código y pruebas desarrollados con IA."
   verificacion: "Cada cifra se calcula por dos caminos independientes que tienen que coincidir, y las pruebas lo comprueban. Un cálculo independiente repite las medidas y una prueba de mutaciones planta 60 cambios en el código que las pruebas tienen que detectar."
 ---
 

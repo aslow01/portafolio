@@ -5,8 +5,9 @@
 // Node puro: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cv } from '../src/lib/datos-pendientes.ts';
+import { cv, cvInfraestructura } from '../src/lib/datos-pendientes.ts';
 import { fichas } from '../src/v5/datos.ts';
+import { linkedin } from '../src/lib/sitio.ts';
 import { CASOS_PUBLICADOS, cargarContenido, cargarDist, conDist, exigirDist, hayDist } from './dist.mjs';
 import { enlacesRotos, fichasDe, idsRepetidos, lomosDe, paginaDe, problemasDeReferencias, textoVisible } from './sitio-html.mjs';
 
@@ -14,8 +15,9 @@ const ORIGEN = 'https://matiasormeno.com.ar';
 const BEACON = 'https://static.cloudflareinsights.com/beacon.min.js'; // analítica: único script de otro origen
 // La imagen para compartir de las páginas que no son un caso (la de un caso es `caso-<id>`).
 const IMAGEN_DE_PAGINA = { '/': 'portada', '/tecnico/': 'tecnico', '/casos/': 'casos' };
-// Las ocho del caso, y al final las piezas propias: Método y Laboratorio, y la tarjeta de trabajo independiente (el Traductor está oculto, en borrador, hasta que funcione).
-const PAGINAS_TECNICO = ['tapa', 'el-caso', 'como-trabajo', 'que-hice-yo', 'como-se-verifico', 'circuito', 'prueba-centavo', 'prueba-dia', 'metodo', 'laboratorio', 'independiente'];
+// Se lee en una sola página, de corrido: la tapa, el caso y lo que lo respalda (mi parte, verificación, circuito y pruebas), cómo trabajo con la
+// infraestructura y los estudios, y al final las piezas propias (Método y Laboratorio) y la tarjeta de trabajo independiente (el Traductor está oculto, en borrador, hasta que funcione).
+const PAGINAS_TECNICO = ['tapa', 'el-caso', 'que-hice-yo', 'como-se-verifico', 'circuito', 'prueba-centavo', 'prueba-dia', 'como-trabajo', 'infraestructura', 'metodo', 'laboratorio', 'independiente'];
 const HREFS_LOMOS_DE_SALIDA = ['/', '/tecnico/', '/#demos', '/#logistica', '/#proyectos', '/#contacto'];
 
 const dist = hayDist ? cargarDist() : undefined;
@@ -55,12 +57,20 @@ test('la portada tiene las cinco fichas, en orden, y cada una abre con su tapa y
 	}
 });
 
-test('/tecnico/ es la ficha 02 abierta, con sus once páginas (la última, «independiente», son las referencias de sitios para clientes), cada una con su id y en este orden', conDist, () => {
+test('/tecnico/ es la ficha 02 abierta y se lee en una sola página: doce secciones (la última, «independiente», son las referencias de sitios para clientes), cada una con su id y en este orden, y un índice de anclas en la tapa', conDist, () => {
 	const html = dist.paginas.get('/tecnico/').html;
 	const delSitio = fichasDe(html);
 	assert.deepEqual(delSitio.map((f) => f.id), ['tecnico']);
 	assert.deepEqual(delSitio[0].paginas.map((p) => p.id), PAGINAS_TECNICO);
 	assert.equal(delSitio[0].paginas[0].tapa, true);
+	assert.match(html, /<section[^>]*class="[^"]*\bficha\b[^"]*\buna-pagina\b/, '/tecnico/ no es una ficha «una-pagina»');
+	// El índice: un ancla por bloque, todas a ids que existen, en el orden en que se leen
+	const p = dist.paginas.get('/tecnico/');
+	const indice = (html.match(/<nav class="indice-pg"[\s\S]*?<\/nav>/) ?? [''])[0];
+	const anclas = [...indice.matchAll(/href="#([^"]+)"[^>]*data-ancla/g)].map((m) => m[1]);
+	assert.ok(anclas.length >= 5, 'el índice de /tecnico/ tiene menos de cinco anclas');
+	for (const a of anclas) assert.ok(p.ids.includes(a), `el índice enlaza a #${a}, que no existe`);
+	assert.deepEqual(anclas, PAGINAS_TECNICO.filter((id) => anclas.includes(id)), 'el índice no sigue el orden de las secciones');
 });
 
 test('cada página de caso es una ficha fija «caso» con tapa primero, páginas con id y un h1', conDist, () => {
@@ -90,7 +100,7 @@ test('/casos/ es el cajón: un solo h1, sin ficha, un expediente por caso public
 	assert.deepEqual(enlaces.map((e) => e.href), esperados, 'un enlace por caso publicado, en orden, sin repetir');
 	const lista = p.etiquetas.find((e) => e.nombre === 'ol' && clasesDe(e).includes('cajon'));
 	assert.ok(lista, 'sin la lista <ol class="cajon">');
-	assert.equal(clasesDe(lista).includes('muchos'), esperados.length >= 7, '«muchos» es 7 u 8 expedientes');
+	assert.equal(clasesDe(lista).includes('muchos'), esperados.length >= 6, '«muchos» es de 6 a 8 expedientes (DESDE_MUCHOS = 6 desde el 16/12/2026)');
 	assert.equal(p.etiquetas.filter((e) => e.nombre === 'li' && clasesDe(e).includes('exp')).length, esperados.length, 'un li.exp por caso');
 	assert.ok(esperados.length >= 2 && esperados.length <= 8, `el cajón admite de 2 a 8 casos y hay ${esperados.length}`);
 });
@@ -126,14 +136,17 @@ test('todo caso publicado recibe al menos un enlace desde /casos/, y /casos/ se 
 	for (const ruta of rutasDeCasos()) assert.ok(enlazan(paginaDe(dist.paginas.get(ruta).html, { id: 'mas-casos' })), `${ruta}: «Más casos» sin la fila hacia /casos/`);
 });
 
-test('la tapa de /tecnico/ ya no lista títulos de casos sueltos: CV, «Casos de estudio» y correo, en ese orden de foco', conDist, () => {
+test('la tapa de /tecnico/ ya no lista títulos de casos sueltos: CV de desarrollo, CV de infraestructura, «Casos de estudio» y correo, en ese orden de foco', conDist, () => {
 	for (const [ruta, p] of dist.paginas) {
 		assert.ok(!p.etiquetas.some((e) => clasesDe(e).includes('otros-casos')), `${ruta}: sigue la lista «Otros casos de estudio»`);
 	}
 	const tapa = paginaDe(dist.paginas.get('/tecnico/').html, { id: 'tapa' });
 	assert.ok(!tapa.enlaces.some((e) => /^\/casos\/[^/]+\/$/.test(e.href)), 'la tapa enlaza a un caso suelto: la puerta es una sola, /casos/');
 	const hrefs = tapa.enlaces.map((e) => (e.href.startsWith('mailto:') ? 'mailto' : e.href));
-	assert.deepEqual(hrefs, [...(cv.tecnico ? [cv.tecnico.archivo] : []), '/casos/', 'mailto']);
+	// Después de las cuatro acciones va el índice de la página: solo anclas a sus secciones (`#id`)
+	const acciones = [...(cv.tecnico ? [cv.tecnico.archivo] : []), ...(cvInfraestructura ? [cvInfraestructura.archivo] : []), '/casos/', 'mailto'];
+	assert.deepEqual(hrefs.slice(0, acciones.length), acciones);
+	assert.ok(hrefs.slice(acciones.length).every((h) => h.startsWith('#')), 'después de las acciones, la tapa solo enlaza al índice de anclas');
 	const puerta = tapa.enlaces.find((e) => e.href === '/casos/');
 	assert.ok('data-salir' in puerta.data, 'la puerta sale con la cortina');
 	assert.equal(puerta.data['data-n'], String(CASOS_PUBLICADOS.length), 'la solapita cuenta los casos publicados (no un número escrito a mano)');
@@ -174,7 +187,7 @@ test('Técnico en la portada: tercera página «Herramientas propias», con dos 
 
 test('«La carta de atrás»: cada carta grande de proyecto (Proyectos y /tecnico/) lleva un <details class="tras"> con su solapa y sus filas', conDist, () => {
 	// Una página con una carta grande: un `div.carta-grande.con-tras` y un `details.tras` (solapa a un lado) con sus filas.
-	const conTras = (donde, pagina, filas = 3) => {
+	const conTras = (donde, pagina, filas = 2) => {
 		const t = pagina.etiquetas;
 		const detalles = t.filter((e) => e.nombre === 'details' && clasesDe(e).includes('tras'));
 		assert.equal(detalles.length, 1, `${donde}: falta la carta de atrás`);
@@ -189,7 +202,7 @@ test('«La carta de atrás»: cada carta grande de proyecto (Proyectos y /tecnic
 	conTras('/ Novela', paginaDe(portada, { titulo: 'Novela' }), 1); // la novela no lleva fila de autoría con IA ni de verificación (decisión del 28/11)
 	for (const id of ['metodo', 'laboratorio']) conTras(`/tecnico/#${id}`, paginaDe(dist.paginas.get('/tecnico/').html, { id }));
 	const html = dist.paginas.get('/tecnico/').html;
-	assert.equal((html.match(/Quién hizo qué<span class="solo-lector">: /g) ?? []).length, 2, 'la solapa dice «Quién hizo qué: {nombre}»');
+	assert.equal((html.match(/Mi parte<span class="solo-lector">: /g) ?? []).length, 2, 'la solapa dice «Mi parte: {nombre}»');
 });
 
 test('ningún id se repite dentro de una misma página', conDist, () => {
@@ -415,4 +428,24 @@ test('el traductor está oculto (borrador): ninguna página ni texto suyo en dis
 		assert.doesNotMatch(html, /traductor|interview translator|Traductor para entrevistas/i, ruta);
 	}
 	assert.ok(![...dist.paginas.keys()].some((r) => /traductor/i.test(r)), 'ninguna ruta del traductor');
+});
+
+test('la portada (ES y EN) lleva un bloque JSON-LD «Person» con nombre, puesto, url y los dos perfiles, sin teléfono ni correo; el resto de las páginas, ninguno', conDist, () => {
+	for (const [ruta, url] of [['/', 'https://matiasormeno.com.ar/'], ['/en/', 'https://matiasormeno.com.ar/en/']]) {
+		const html = dist.paginas.get(ruta).html;
+		const bloques = [...html.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)].map((m) => m[1]);
+		assert.equal(bloques.length, 1, `${ruta}: debe haber un solo bloque JSON-LD`);
+		const datos = JSON.parse(bloques[0]);
+		assert.equal(datos['@context'], 'https://schema.org');
+		assert.equal(datos['@type'], 'Person');
+		assert.equal(datos.name, 'Matías Ariel Ormeño');
+		assert.equal(datos.url, url);
+		assert.ok(typeof datos.jobTitle === 'string' && datos.jobTitle.length > 0, `${ruta}: sin puesto`);
+		assert.deepEqual(datos.sameAs, ['https://github.com/aslow01', linkedin]);
+		assert.doesNotMatch(bloques[0], /\w@\w|\+54|tel:|mailto:/, `${ruta}: el bloque lleva un dato de contacto`);
+	}
+	for (const [ruta, p] of dist.paginas) {
+		if (ruta === '/' || ruta === '/en/') continue;
+		assert.ok(!p.html.includes('application/ld+json'), `${ruta}: lleva JSON-LD`);
+	}
 });

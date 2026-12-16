@@ -53,13 +53,11 @@ prueba:
         ]),
       ).toEqual({ tipo: "ya-cargada" });
     });
-  autoria: "La regla la definí yo; la prueba se desarrolló con IA y la revisé yo."
   regla: "Si una factura figura en el sistema con otro importe, no cuenta como cargada: la demo la marca “Mal cargada: otro importe” y muestra ambos importes y la diferencia."
   queDice: "Un importe de $ 1.000,00 contra otro de $ 1.000,01 es “otro importe”; la suma 0,1 + 0,2 contra 0,3 no se toma como diferencia."
   titular: "El importe se compara sin tolerancia"
 autoria:
   yo: "Decidí que el cruce sea una regla fija y sin IA, que no incluya reglas fiscales y cómo se presenta la herramienta: pocas ventanas, y una guía que nunca se abre sola."
-  ia: "Concebida y dirigida por mí; desarrollada con IA."
   verificacion: "Pruebas automáticas de cada regla de cruce. Por ejemplo, un centavo de diferencia en el importe alcanza para marcar la factura como \"Mal cargada: otro importe\"."
 ---
 

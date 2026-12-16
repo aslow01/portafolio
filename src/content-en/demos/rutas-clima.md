@@ -4,6 +4,7 @@ resumen: "US truck routes with the forecast and NWS alerts for the hour the truc
 estado: en-vivo
 repo: https://github.com/aslow01/weather-aware-truck-routing
 demo: https://rutas.matiasormeno.com.ar
+aviso: "It runs on a free server: the first load can take up to a minute."
 # Versión en inglés de src/content/demos/rutas-clima.md. Usa la captura gemela, con la interfaz de la app en inglés.
 orden: 0
 # YouTube videos (unlisted), narrated in English; the page links them next to “Try the demo” and “View the code”.
@@ -29,8 +30,7 @@ laminas:
     procedencia: "Screenshot of the live app on Dec 11, 2026, with that day’s forecast and alerts."
 autoria:
   yo: "I defined how a trip’s weather is read: the forecast for the hour the truck reaches each checkpoint, with the mandatory rest stops. I decided that the exact value is what gets classified and the screen shows it truncated, so a number never contradicts its level; that trip cost does not rank the routes; and that NWS alerts do not move the score. And I stated the limits plainly: car-profile routing with a 65 mph cap, no check of road closures or chain laws."
-  ia: "Conceived by me; specification, code and tests developed with AI under my direction."
-  verificacion: "The suite has 1,378 server tests (pytest), 633 interface tests (Vitest) and 191 end-to-end tests (Playwright, desktop and 360 px), which run on every change and also on Linux. The same risk cases run in both pytest and Vitest, and a contract test compares the server with the interface so the two do not diverge."
+  verificacion: "According to the repository README (figures of Dec 10, 2026), the suite has 1,378 server tests (pytest), 633 interface tests (Vitest) and 191 end-to-end tests (Playwright, desktop and 360 px), which run on every change and also on Linux. The same risk cases run in both pytest and Vitest, and a contract test compares the server with the interface so the two do not diverge."
 ---
 
 You enter an origin, a destination, a departure time and the load weight. The app proposes up to three routes, puts a checkpoint every 10, 25 or 50 miles and reads the forecast for the hour the truck would reach each one, mandatory rest stops included. Each checkpoint is classified from Low to No Travel, one route is recommended and the reason is explained in numbers. A heatmap plays the weather hour by hour over the next 48 hours. It includes National Weather Service (NWS) alerts for the hour the truck passes each stretch, a trip cost estimate, a fleet board and a driver view. The interface is in English, Spanish, French and Brazilian Portuguese.

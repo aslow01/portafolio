@@ -1,6 +1,6 @@
 ---
 titulo: "Automating invoice entry"
-resumen: "A loader custom-built for the company, which reconciles invoices against ARCA (Argentina’s tax authority), checks each document before saving it and stops at any difference."
+resumen: "A custom loader that reconciles invoices against ARCA (Argentina’s tax authority), checks each document before saving it and stops at any difference."
 caminos: [tecnico, logistica]
 orden: 2
 estado: publicado
@@ -8,7 +8,7 @@ resultadoCorto: "In daily use: more than 2,000 documents per month."
 regla: "It stops at any difference, however small. Nothing is saved without human approval."
 uso: "Daily, more than 2,000 documents per month"
 contexto: "Private security company in San Juan, Argentina"
-rol: "Design, direction and verification"
+rol: "Design, development and verification"
 lineaObra: "In daily use: more than 2,000 documents per month, at a private security company in San Juan, Argentina."
 resultado:
   cifra: "40 → 300+"
@@ -18,7 +18,6 @@ demo: lector-facturas
 destacado: true
 autoria:
   yo: "I analyzed the problem with management and the accounting department, designed the workflow (reconciliation, proposal, approval, loading and control) and I defined the control rules: what is checked, when to stop and what a person always decides."
-  ia: "Conceived and designed by me; developed with AI under my direction."
   verificacion: "The program compares every piece of entered data with the document, including the total against ARCA to the cent, and stops at any difference. When it finishes, it searches again for each invoice to confirm it was saved exactly once. Nothing is entered without human approval. I defined the control criteria as I saw the results. During the first weeks I manually compared every entered document against the originals."
 ---
 

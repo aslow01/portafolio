@@ -25,7 +25,7 @@ El diseño es la versión 5, «Mezcla». La portada es una pila de cinco pestañ
 | `/` | La portada y sus cinco fichas. |
 | `/tecnico/` | El camino técnico y de IA, en páginas: el caso principal, sus pruebas y, al final, las dos piezas propias (Método y Laboratorio). |
 | `/casos/` | **El cajón**: el índice de casos de estudio. Una pila de expedientes, uno por caso publicado, cada uno con su solapa (número y camino) y el título. Al tocar uno se abre el caso. Entra en una sola pantalla y admite hasta ocho casos; con más, el build falla y pide rediseñar la página. |
-| `/casos/<caso>/` | Un caso de estudio anonimizado: problema, qué se construyó y resultado, con una sección «Mi parte y autoría». |
+| `/casos/<caso>/` | Un caso de estudio anonimizado: problema, qué se construyó y resultado, con una sección «Mi parte» (qué hizo Matías, sin repetir en cada caso cómo se desarrolló). |
 | `/logistica/`, `/demos/`, `/contacto/`, `/proyectos/` | Solo redirigen a su ficha de la portada (`/#<ficha>`). Quedan fuera del sitemap, pero llevan las etiquetas de vista previa (descripción e imagen), porque los rastreadores de LinkedIn y WhatsApp no siguen la redirección. |
 | 404 | Página de error con los lomos de las secciones. |
 
@@ -49,7 +49,7 @@ Dos piezas propias del camino técnico, publicadas:
 - **Método con Claude**: cómo trabaja el autor con un asistente de IA (reglas, agentes y guardas de seguridad).
 - **Laboratorio de modelos**: pruebas para elegir qué modelo de IA conviene a cada tarea de código.
 
-Son las dos últimas páginas de `/tecnico/` (`#metodo` y `#laboratorio`) y una página más, «Herramientas propias», en la ficha Técnico de la portada. Cada una lleva, detrás de su carta, la solapa «+ Quién hizo qué» con tres filas: Mi parte, Autoría y Cómo lo verifiqué. Son proyectos de `src/content/proyectos/` con `camino: tecnico`.
+Son las dos últimas páginas de `/tecnico/` (`#metodo` y `#laboratorio`) y una página más, «Herramientas propias», en la ficha Técnico de la portada. Cada una lleva, detrás de su carta, la solapa «+ Mi parte» con las filas «Mi parte» y «Cómo lo verifiqué» (la fila «Autoría» es opcional y hoy ninguna pieza la usa: la autoría con IA se dice una sola vez, en «Cómo trabajo»). Son proyectos de `src/content/proyectos/` con `camino: tecnico`.
 
 ### Imágenes para compartir
 
@@ -65,9 +65,9 @@ El script usa Playwright como `verificar:paginas` (no es dependencia; ver más a
 
 ## Cómo se hizo
 
-Matías Ariel Ormeño diseñó el sitio, decidió qué se muestra y qué no, dirigió el trabajo y verificó el resultado. **El código, los estilos y las pruebas se desarrollaron con una IA (Claude, de Anthropic) bajo su dirección**: los commits llevan su coautoría. Las revisiones de código, de accesibilidad y las pruebas de uso las hicieron también agentes de IA; las decisiones de contenido y de diseño son de Matías.
+Matías Ariel Ormeño concibió y diseñó el sitio, decidió qué se muestra y qué no, dirigió el trabajo y verificó el resultado; lo desarrolló con IA (Claude Code), con pruebas automáticas y revisión de seguridad. La autoría se dice **una sola vez y en positivo**, en el párrafo «Cómo trabajo» de la portada y del camino técnico (`comoTrabajo` en `src/lib/sitio.ts`): «Concibo, diseño, dirijo y verifico mis sistemas; los desarrollo con IA (Claude Code)». No se repite en cada demo, caso o pie, y tampoco se oculta: los commits llevan la coautoría. Las revisiones de código, de accesibilidad y las pruebas de uso las hicieron también agentes de IA; las decisiones de contenido y de diseño son de Matías.
 
-Matías cursa la Tecnicatura Universitaria en Programación a Distancia (UTN). En este sitio delegó la escritura del código en la IA y se ocupó de dirigirla: qué construir, cómo probarlo y qué revisar antes de publicar. El pie de la ficha de Contacto lo dice también: «Sitio diseñado y dirigido por mí; desarrollado con IA».
+Matías cursa la Tecnicatura Universitaria en Programación a Distancia (UTN) y programa desde 2014.
 
 ## Stack
 

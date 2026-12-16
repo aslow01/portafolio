@@ -52,12 +52,12 @@ function respuestaA(pregunta: string, idioma: Idioma, escenario: Escenario): Res
 			: { texto: 'Cinco demos en vivo, todas con código público y datos ficticios o públicos:\n\n- **Rutas de camión según el clima**: [rutas.matiasormeno.com.ar](https://rutas.matiasormeno.com.ar)\n- **Lector de facturas**: [facturas.matiasormeno.com.ar](https://facturas.matiasormeno.com.ar)\n- **Control de flota**: [flota.matiasormeno.com.ar](https://flota.matiasormeno.com.ar)\n- **Tablero de cobranzas**: [tablero.matiasormeno.com.ar](https://tablero.matiasormeno.com.ar)\n- **Automatización de facturas con n8n**: [automatizacion.matiasormeno.com.ar](https://automatizacion.matiasormeno.com.ar)\n\nMás en [Demos](/#demos).', derivar: false };
 	} else if (/parte|ia\b|ai\b|himself|autor/.test(q)) {
 		r = en
-			? { texto: 'Matías conceives, designs, directs and verifies his software; he develops it with AI, which writes the code under his direction. Each case describes his part. See [Software & AI](/en/tecnico/).', derivar: false }
-			: { texto: 'Matías concibe, diseña, dirige y verifica sus sistemas, y los desarrolla con IA, que escribe el código bajo su dirección. Cada caso detalla su parte. Más en [Desarrollo e IA](/tecnico/).', derivar: false };
+			? { texto: 'Matías conceives, designs, leads and verifies his software, and develops it with AI (Claude Code). He has been programming since 2014. Each case describes his part. See [Software & AI](/en/tecnico/).', derivar: false }
+			: { texto: 'Matías concibe, diseña, dirige y verifica sus sistemas, y los desarrolla con IA (Claude Code). Programa desde 2014. Cada caso detalla su parte. Más en [Desarrollo e IA](/tecnico/).', derivar: false };
 	} else if (/trabajo|puesto|busca|job|role|looking/.test(q)) {
 		r = en
-			? { texto: 'Software development and AI-assisted automation, **remote**, open to other countries. He designs automations for administrative areas, directs their development with AI and verifies them with automated tests. See [Software & AI](/en/tecnico/) and the [case studies](/en/casos/).', derivar: false }
-			: { texto: 'Desarrollo de software y automatización con IA, **remoto** y abierto a otros países. Diseña automatizaciones para el área administrativa, dirige su desarrollo con IA y las verifica con pruebas automáticas. Más en [Desarrollo e IA](/tecnico/) y en [Casos de estudio](/casos/).', derivar: false };
+			? { texto: 'Software development and AI-assisted automation, **remote**, open to other countries. He builds internal tools, integrations and automations, and verifies them with automated tests. See [Software & AI](/en/tecnico/) and the [case studies](/en/casos/).', derivar: false }
+			: { texto: 'Desarrollo de software y automatización con IA, **remoto** y abierto a otros países. Construye herramientas internas, integraciones y automatizaciones, y las verifica con pruebas automáticas. Más en [Desarrollo e IA](/tecnico/) y en [Casos de estudio](/casos/).', derivar: false };
 	} else if (/poema|poem|receta|recipe|clima|weather/.test(q)) {
 		r = en
 			? { texto: 'I can only answer about Matías\'s portfolio: his case studies, demos, projects, CV and how to contact him. I cannot help with other topics here. Would you like to ask about any of those?', derivar: false }

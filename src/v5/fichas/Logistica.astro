@@ -1,6 +1,7 @@
 ---
-// Ficha 01 · Logística y minería. Páginas: Tapa (cornisa), Conducción, En el terreno, De dónde vengo, Casos y demo y, mientras
-// no haya PDF del CV de logística (lib/datos-pendientes.ts, `cv.logistica === null`), Experiencia.
+// Ficha 01 · Logística y minería. Se lee en UNA página con desplazamiento (`apilada`, como Técnico y Demos): la tapa (cornisa) lleva un
+// índice con un ancla por sección: Conducción, En el terreno, De dónde vengo, Casos y demo y, mientras no haya PDF del CV de
+// logística (lib/datos-pendientes.ts, `cv.logistica === null`), Experiencia. Cada sección lleva su `id` (`logistica-…`).
 // Los textos son los de src/lib y los de la v4 (src/pages/logistica.astro e index.astro); donde el prototipo difería,
 // mandan estos. Lo que no tiene fuente en lib se escribe acá, en un solo lugar.
 import { Image } from 'astro:assets';
@@ -18,6 +19,7 @@ import { colorDeCarpeta } from '../interiores/archivo';
 import { carpetaDe } from '../interiores/caso';
 import EnlaceArchivo from '../EnlaceArchivo.astro';
 import Ficha from '../Ficha.astro';
+import IndiceDePagina from '../IndiceDePagina.astro';
 import Pagina from '../Pagina.astro';
 import TituloFicha from '../TituloFicha.astro';
 
@@ -61,11 +63,15 @@ const notaTerreno = t('Pachón (curso Hombre Nuevo). Foto propia, camino de mont
 const hitos = [
 	{
 		anio: '2021–2024',
-		texto: t('Mantenimiento, administración y logística en empresas de San Juan, y formación en programación e IA.', 'Maintenance, administration and logistics at companies in San Juan, and training in programming and AI.'),
+		texto: t('Mantenimiento, administración y logística en San Juan, y formación en programación e IA.', 'Maintenance, administration and logistics in San Juan, and training in programming and AI.'),
 	},
 	{
 		anio: periodoAltaMontana,
-		texto: t(`${duracion} de logística en proyectos mineros y energéticos: flota, combustible y traslados.`, `${duracion} of logistics on mining and energy projects: fleet, fuel and transport.`),
+		// Cifras copiadas del CV de logística (16/12/2026): más de 40 unidades, más de 10.000 litros de combustible por mes y una base de más de 3.000 proveedores (decisión del 16/12/2026; «de distintos rubros» queda en el CV: con esa frase no entraba en 360 × 740). El largo está medido: en 360 × 740 no pasa de tres renglones.
+		texto: t(
+			`${duracion} de logística: más de 40 unidades, más de 10.000 litros de combustible por mes y una base de 3.000+ proveedores.`,
+			`${duracion} of logistics: more than 40 vehicles, more than 10,000 liters of fuel per month and a base of 3,000+ suppliers.`,
+		),
 	},
 	{
 		anio: '2026',
@@ -74,8 +80,8 @@ const hitos = [
 		// no tienen fecha más precisa que «antes de julio», no se dice «desde comienzos de año» de las dos. El largo del texto
 		// está medido: con más no entra a 360 × 740 ni a 320 × 640.
 		texto: t(
-			'Paso a administración a pedido de la gerencia; en julio empiezo el cargador de facturas, en uso diario desde agosto. Desde noviembre, desarrollador de software a tiempo completo.',
-			'I moved to administration at management’s request; I started the invoice loader in July, in use since August. Since November, full-time software developer.',
+			'Pasé a administración; en julio empecé el cargador de facturas, en uso diario desde agosto. Desde noviembre, desarrollador de software a tiempo completo.',
+			'I moved to administration; I started the invoice loader in July, in use since August. Since November, full-time software developer.',
 		),
 	},
 ];
@@ -115,9 +121,18 @@ const puestos = experiencia.map((p) => ({ periodo: textoPeriodo(p), titulo: p.ti
 const PUESTOS_POR_PAGINA = 4;
 const paginasExperiencia: (typeof puestos)[] = [];
 for (let i = 0; i < puestos.length; i += PUESTOS_POR_PAGINA) paginasExperiencia.push(puestos.slice(i, i + PUESTOS_POR_PAGINA));
+
+// El índice de la tapa: una solapa por sección, en el orden en que se leen (cada una lleva al id de su <Pagina>).
+const indice = [
+	{ id: 'logistica-conduccion', texto: t('Conducción', 'Driving') },
+	{ id: 'logistica-terreno', texto: t('En el terreno', 'On site') },
+	{ id: 'logistica-origen', texto: t('De dónde vengo', 'Where I come from') },
+	enlacesDeCasos.length > 0 && { id: 'logistica-casos', texto: t('Casos y demo', 'Cases and demo') },
+	conExperiencia && { id: 'logistica-experiencia', texto: 'Experiencia' },
+].filter(Boolean) as { id: string; texto: string }[];
 ---
 
-<Ficha id="logistica">
+<Ficha id="logistica" apilada>
 	<Pagina titulo={t('Tapa', 'Cover')} tapa clase="log">
 		<TituloFicha id="logistica" palabra={t('Logística', 'Logistics')} resto={t('y minería', 'and mining')} />
 		<p class="lead-tapa">
@@ -138,6 +153,7 @@ for (let i = 0; i < puestos.length; i += PUESTOS_POR_PAGINA) paginasExperiencia.
 				</div>
 			)
 		}
+		<IndiceDePagina items={indice} rotulo={t('En esta página', 'On this page')} />
 		<figure class="cornisa der">
 			<svg viewBox="0 195 400 315" preserveAspectRatio="xMidYMax meet" role="img" aria-labelledby="cornisa-t" focusable="false">
 				<title id="cornisa-t">{tituloCornisa}</title>
@@ -179,7 +195,7 @@ for (let i = 0; i < puestos.length; i += PUESTOS_POR_PAGINA) paginasExperiencia.
 		</figure>
 	</Pagina>
 
-	<Pagina titulo={t('Conducción', 'Driving')}>
+	<Pagina id="logistica-conduccion" titulo={t('Conducción', 'Driving')}>
 		<p class="rotulo">{t('Logística y minería · habilitaciones', 'Logistics and mining · licenses')}</p>
 		<h3 class="pg-sub">{t('Conducción', 'Driving')}</h3>
 		<figure class="foto foto-ripio der">
@@ -199,7 +215,7 @@ for (let i = 0; i < puestos.length; i += PUESTOS_POR_PAGINA) paginasExperiencia.
 		</dl>
 	</Pagina>
 
-	<Pagina titulo={t('En el terreno', 'On site')}>
+	<Pagina id="logistica-terreno" titulo={t('En el terreno', 'On site')}>
 		<p class="rotulo">{t('Logística y minería · inducciones', 'Logistics and mining · site inductions')}</p>
 		<h3 class="pg-sub">{t('En el terreno', 'On site')}</h3>
 		<figure class="foto foto-nieve der">
@@ -217,7 +233,7 @@ for (let i = 0; i < puestos.length; i += PUESTOS_POR_PAGINA) paginasExperiencia.
 		</dl>
 	</Pagina>
 
-	<Pagina titulo={t('De dónde vengo', 'Where I come from')}>
+	<Pagina id="logistica-origen" titulo={t('De dónde vengo', 'Where I come from')}>
 		<h3 class="pg-sub">{t('De dónde vengo', 'Where I come from')}</h3>
 		<ol class="hitos ancho">
 			{
@@ -250,7 +266,7 @@ for (let i = 0; i < puestos.length; i += PUESTOS_POR_PAGINA) paginasExperiencia.
 
 	{
 		enlacesDeCasos.length > 0 && (
-			<Pagina titulo={t('Casos y demo', 'Cases and demo')}>
+			<Pagina id="logistica-casos" titulo={t('Casos y demo', 'Cases and demo')}>
 				<p class="rotulo">{t('Logística y minería · casos y demo', 'Logistics and mining · cases and demo')}</p>
 				<h3 class="pg-sub">{t('Casos y demo', 'Cases and demo')}</h3>
 				<ul class="ver-casos ancho">
@@ -276,7 +292,7 @@ for (let i = 0; i < puestos.length; i += PUESTOS_POR_PAGINA) paginasExperiencia.
 	{
 		conExperiencia &&
 			paginasExperiencia.map((grupo, i) => (
-				<Pagina titulo={i === 0 ? 'Experiencia' : 'Experiencia, continuación'}>
+				<Pagina id={i === 0 ? 'logistica-experiencia' : `logistica-experiencia-${i + 1}`} titulo={i === 0 ? 'Experiencia' : 'Experiencia, continuación'}>
 					<h3 class="pg-sub">
 						Experiencia
 						{i > 0 && (
@@ -436,12 +452,27 @@ for (let i = 0; i < puestos.length; i += PUESTOS_POR_PAGINA) paginasExperiencia.
 	@media (max-width: 359px) {
 		.f-logistica .hitos .anio { font-size: 28px; }
 		.f-logistica .hitos { gap: 8px; }
+		.f-logistica .hitos li { padding-left: 12px; }
+		.f-logistica .hitos p { font-size: 14px; line-height: 1.36; }
 	}
 	/* Teléfono vertical de 640 de alto o menos (360 × 640, 320 × 640): la cornisa cede 40 px para que «Esquema, sin escala» no
 	   quede tapada por el paginador */
 	@media (max-width: 767px) and (max-height: 660px) {
 		.f-logistica .cornisa { min-height: 160px; }
 	}
+	/* ---------- Se lee en UNA página (`una-pagina`, sistema.css): la tapa con su índice y, debajo, una sección tras otra ---------- */
+	.f-logistica.una-pagina .pagina { padding-top: 28px; padding-bottom: 32px; }
+	.f-logistica.una-pagina .pagina.tapa { padding-top: 18px; }
+	.f-logistica.una-pagina .indice-pg { margin-top: 4px; }
+	/* Las fotos ya no toman el alto que sobra de la pantalla: tienen el suyo */
+	.f-logistica.una-pagina .foto-ripio, .f-logistica.una-pagina .foto-nieve { flex: none; min-height: 280px; }
+	@media (min-width: 1024px), (orientation: landscape) and (max-height: 520px) and (min-width: 640px) {
+		.f-logistica.una-pagina .pagina { padding-top: 40px; padding-bottom: 44px; }
+		.f-logistica.una-pagina .pagina.tapa { padding-top: 28px; }
+		.f-logistica.una-pagina .pg { row-gap: 14px; }
+		.f-logistica.una-pagina .pagina:not(.tapa) .pg > .der { grid-row: 1 / span 5; align-self: start; }
+	}
+
 	/* Celular apaisado y zoom alto (844 × 390, 720 × 450): dos columnas, el texto a la izquierda y la pieza a la
 	   derecha a toda la altura; si algo no entra, la página se desplaza por dentro, con aviso */
 	@media (orientation: landscape) and (max-height: 520px) {

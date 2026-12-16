@@ -50,13 +50,11 @@ prueba:
         ]),
       ).toEqual({ tipo: "ya-cargada" });
     });
-  autoria: "I defined the rule; the test was developed with AI and I reviewed it."
   regla: "If an invoice is in the system with a different amount, it does not count as entered: the demo flags it “Mal cargada: otro importe” (entered incorrectly: different amount) and shows both amounts and the difference."
   queDice: "An amount of $1,000.00 against $1,000.01 is a “different amount”; the sum 0.1 + 0.2 against 0.3 is not treated as a difference."
   titular: "No tolerance on the amount"
 autoria:
   yo: "I decided that the matching would be a fixed rule with no AI, that it would not include tax rules, and how the tool is presented: few windows, and a guide that never opens by itself."
-  ia: "Conceived by me; developed with AI under my direction."
   verificacion: "Automated tests for each matching rule. For example, a one-cent difference in the amount is enough to flag the invoice as “Mal cargada: otro importe” (entered incorrectly: different amount)."
 ---
 

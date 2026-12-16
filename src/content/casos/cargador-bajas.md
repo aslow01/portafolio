@@ -1,15 +1,16 @@
 ---
 titulo: "Baja automática de indumentaria y equipos en un sistema antiguo"
-resumen: "Dar de baja la indumentaria y los equipos asignados al personal se tipeaba a mano en un sistema antiguo, sin API; un programa lo automatizó y logística pudo ponerse al día."
+# Título de la pestaña y de la vista previa: con « | Matías Ariel Ormeño» tiene que quedar en 60 caracteres o menos.
+tituloPagina: "Baja automática de indumentaria"
+resumen: "Las bajas de indumentaria y equipos se tipeaban a mano en un sistema antiguo, sin API; un programa lo automatizó y logística pudo ponerse al día."
 caminos: [logistica]
-orden: 3
+orden: 4
 estado: publicado
 resultadoCorto: "El equipo de logística dejó de tipear las bajas a mano y pudo ponerse al día."
 contexto: "Empresa de seguridad privada de San Juan"
-rol: "Diseño, dirección y verificación"
+rol: "Diseño, desarrollo y verificación"
 autoria:
   yo: "Vi el problema desde adentro, porque era parte de mi trabajo en logística. Diseñé cómo tenía que funcionar el programa y verifiqué lo que cargaba."
-  ia: "Concebido, diseñado y dirigido por mí; desarrollado con IA."
   verificacion: "Comparé las bajas cargadas por el programa contra el listado de bajas del sistema."
 ---
 

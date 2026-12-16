@@ -219,6 +219,15 @@
 	.contacto-archivo .larga { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 }
 
+/* Con los CV y el correo en la cabeza, siete expedientes no entraban en 320 × 640 ni en tableta vertical: la bajada y el aire de la cabeza ceden unos píxeles */
+@media (max-width: 359px) {
+	.cajon-archivo .bajada { font-size: 14px; line-height: 1.3; }
+	.archivo-cab { padding-bottom: calc(var(--solapa-al) + 2px); }
+}
+@media (min-width: 768px) and (max-width: 1023px) and (max-aspect-ratio: 3/4) {
+	.archivo-cab { padding-bottom: calc(var(--solapa-al) + 6px); }
+}
+
 /* ---------- Tableta ---------- */
 @media (min-width: 768px) {
 	.cajon-archivo { --solapa-al: 30px; --solapa-ref: 230px; }

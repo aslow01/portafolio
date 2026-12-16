@@ -1,0 +1,32 @@
+---
+// El índice breve de una ficha que se lee en una sola página («una-pagina»: /tecnico/, cada caso y Demos): una fila de solapas
+// con anclas a sus secciones. Sin JavaScript son enlaces a `#id` de siempre; con JavaScript (`data-ancla`), pestanas.ts baja hasta
+// la sección dentro de la ficha y le pasa el foco a su título. Los ids son los de las <Pagina> de la ficha.
+// El estilo está en sistema.css (`.indice-pg`).
+interface Props {
+	items: readonly { id: string; texto: string }[];
+	/** El rótulo visible y el nombre de la navegación («En esta página»). */
+	rotulo: string;
+}
+const { items, rotulo } = Astro.props;
+---
+
+{
+	items.length > 1 && (
+		<nav class="indice-pg" aria-label={rotulo}>
+			<p class="rotulo" aria-hidden="true">{rotulo}</p>
+			<ol>
+				{
+					items.map((it, i) => (
+						<li>
+							<a href={`#${it.id}`} data-ancla>
+								<span class="num" aria-hidden="true">{i + 1}</span>
+								{it.texto}
+							</a>
+						</li>
+					))
+				}
+			</ol>
+		</nav>
+	)
+}

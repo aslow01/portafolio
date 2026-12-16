@@ -3,6 +3,8 @@
 //   - en vivo: una página por demo (resumen, «hecho con», enlaces a la demo y al código, captura);
 //   - en desarrollo: una página con una tarjeta por demo, sin enlaces;
 //   - en preparación: no aparece (demoVisible).
+// La ficha se lee en UNA página con desplazamiento (`apilada`): la tapa lleva un índice con un ancla por demo y las demás páginas van
+// debajo, una tras otra, sin paginador. Los ids de las páginas son `demo-<id>`, `demo-n8n` y `en-desarrollo`.
 // La autoría de cada demo (`autoria`) va en una hoja que abre un botón (src/scripts/v5/demos-hoja.ts); sin JavaScript, el
 // bloque queda en el flujo debajo de las acciones.
 import { Image } from 'astro:assets';
@@ -13,7 +15,9 @@ import { capitalizar, listaConY, textoEstadoDemo } from '../../lib/presentacion'
 import { cuentaDemos } from '../datos';
 import { demosDe, type Demo } from '../../i18n/colecciones';
 import { idiomaDe, traductor } from '../../i18n/idioma';
+import capturaN8n from '../../assets/capturas/n8n-flujo-clara.png';
 import Ficha from '../Ficha.astro';
+import IndiceDePagina from '../IndiceDePagina.astro';
 import Pagina from '../Pagina.astro';
 import TituloFicha from '../TituloFicha.astro';
 
@@ -42,9 +46,11 @@ interface Vista {
 	entera?: boolean;
 	/** La captura es apaisada y trae todo su contenido (mapa, recuadros): se muestra entera, centrada, a cualquier proporción de la caja. */
 	contenida?: boolean;
+	/** La captura es vertical y se muestra entera, sin estirarla al ancho de la columna (tope de ancho propio). */
+	vertical?: boolean;
 }
 const vistas: Record<string, Vista> = {
-	'lector-facturas': { corto: t('Lector de facturas', 'Invoice reader'), tapa: 'celular', pagina: 'atencion', telefono: false },
+	'lector-facturas': { corto: t('Lector de facturas', 'Invoice reader'), tapa: 'celular', pagina: 'atencion', telefono: false, contenida: true, vertical: true },
 	'control-flota': { corto: t('Control de flota', 'Fleet control'), tapa: 'alertas', pagina: 'alertas', telefono: true },
 	'tablero-gestion': { corto: t('Tablero de cobranzas', 'Collections dashboard'), tapa: 'resumen', pagina: 'resumen', telefono: false, entera: true },
 	'rutas-clima': { corto: t('Rutas con clima', 'Weather routing'), tapa: 'recomendacion', pagina: 'planificador', telefono: false, contenida: true },
@@ -55,10 +61,16 @@ const laminaDe = (d: Demo, id: string): Lamina | undefined => d.data.laminas.fin
 const imagenDe = (l: Lamina) => l.movil?.clara ?? l.clara;
 
 const etiqueta = (estado: string): string => capitalizar(textoEstadoDemo(estado, idioma));
+// El índice de la tapa: una solapa por demo, en el orden de las páginas.
+const indice = [
+	...vivas.map((d) => ({ id: `demo-${d.id}`, texto: vistaDe(d).corto })),
+	...(n8n ? [{ id: 'demo-n8n', texto: n8n.corto }] : []),
+	...(enDesarrollo.length > 0 ? [{ id: 'en-desarrollo', texto: t('En desarrollo', 'In development') }] : []),
+];
 const hechoCon = (d: Demo): string => (d.data.stack.length > 0 ? `${t('Hecho con', 'Built with')} ${listaConY(d.data.stack, idioma)}.` : '');
 ---
 
-<Ficha id="demos">
+<Ficha id="demos" apilada>
 	<Pagina titulo={t('Tapa', 'Cover')} tapa>
 		<TituloFicha id="demos" palabra="Demos" />
 		<p class="cuenta-l">
@@ -85,6 +97,7 @@ const hechoCon = (d: Demo): string => (d.data.stack.length > 0 ? `${t('Hecho con
 				</div>
 			)
 		}
+		<IndiceDePagina items={indice} rotulo={t('Las demos', 'The demos')} />
 		<p class="pie-cap">
 			{t('Capturas reales de las demos en vivo. Datos inventados o públicos. Herramientas propias, escritas desde cero.', 'Real screenshots of the live demos. Fictitious or public data. My own tools, built from scratch.')}
 			{idioma === 'en' && ' Except for truck routing, the demos’ interface is in Spanish.'}
@@ -98,15 +111,15 @@ const hechoCon = (d: Demo): string => (d.data.stack.length > 0 ? `${t('Hecho con
 			const filas = filasAutoria(d.data.autoria, idioma);
 			const corto = v.corto.toLowerCase();
 			return (
-				<Pagina titulo={v.corto}>
+				<Pagina id={`demo-${d.id}`} titulo={v.corto}>
 					<div class="demo-cabeza">
 						<h3 class="pg-sub">{d.data.titulo}</h3>
 						<span class="estado"><span class="lampara prendida" aria-hidden="true"></span>{etiqueta(d.data.estado)}</span>
 						{d.data.aviso && <p class="aviso">{d.data.aviso}</p>}
 					</div>
 					{lam && (
-						<div class:list={['lamina', 'der', { telefono: v.telefono, entera: v.entera, contenida: v.contenida }]}>
-							<Image src={imagenDe(lam)} width={v.telefono ? 480 : v.entera || v.contenida ? 900 : 768} alt={lam.alt} loading="lazy" decoding="async" />
+						<div class:list={['lamina', 'der', { telefono: v.telefono, entera: v.entera, contenida: v.contenida, vertical: v.vertical }]}>
+							<Image src={imagenDe(lam)} width={v.telefono ? 480 : v.vertical ? 470 : v.entera || v.contenida ? 900 : 768} alt={lam.alt} loading="lazy" decoding="async" />
 						</div>
 					)}
 					<p class="texto">{d.data.resumen}</p>
@@ -135,7 +148,7 @@ const hechoCon = (d: Demo): string => (d.data.stack.length > 0 ? `${t('Hecho con
 					</div>
 					{filas.length > 0 && (
 						<div class="autoria-flujo" id={`autoria-${d.id}`}>
-							<h4 class="autoria-t">{tituloAutoria}</h4>
+							<h4 class="autoria-t">{tituloAutoria}<span class="solo-lector">: {v.corto}</span></h4>
 							<dl>
 								{filas.map((f) => (
 									<div class={`fila-a ${f.clave}`}>
@@ -153,12 +166,16 @@ const hechoCon = (d: Demo): string => (d.data.stack.length > 0 ? `${t('Hecho con
 
 	{
 		n8n && (
-			<Pagina titulo={n8n.corto}>
+			<Pagina id="demo-n8n" titulo={n8n.corto}>
 				<div class="demo-cabeza">
 					<h3 class="pg-sub">{n8n.titulo}</h3>
 					<span class="estado"><span class="lampara prendida" aria-hidden="true"></span>{t('En vivo', 'Live')}</span>
 				</div>
+				<div class="lamina der contenida">
+					<Image src={capturaN8n} width={900} alt={n8n.capturaAlt} loading="lazy" decoding="async" />
+				</div>
 				<p class="texto">{n8n.bajada}</p>
+				<p class="hecho">{`${t('Hecho con', 'Built with')} ${listaConY([...n8n.stack], idioma)}.`}</p>
 				{idioma === 'en' && <p class="hecho">The demo’s interface is in Spanish.</p>}
 				<div class="acciones pg-pie">
 					<a class="boton ext" href={n8n.url} rel="noopener">
@@ -174,7 +191,7 @@ const hechoCon = (d: Demo): string => (d.data.stack.length > 0 ? `${t('Hecho con
 
 	{
 		enDesarrollo.length > 0 && (
-			<Pagina titulo={t('En desarrollo', 'In development')}>
+			<Pagina id="en-desarrollo" titulo={t('En desarrollo', 'In development')}>
 				<p class="rotulo">{t('Todavía sin demo en vivo', 'No live demo yet')}</p>
 				<h3 class="pg-sub">{t('En desarrollo', 'In development')}</h3>
 				<div class="en-desarrollo ancho">
@@ -192,7 +209,7 @@ const hechoCon = (d: Demo): string => (d.data.stack.length > 0 ? `${t('Hecho con
 								)}
 								{filas.length > 0 && (
 									<div class="autoria-flujo" id={`autoria-${d.id}`}>
-										<h5 class="autoria-t">{tituloAutoria}</h5>
+										<h5 class="autoria-t">{tituloAutoria}<span class="solo-lector">: {d.data.titulo}</span></h5>
 										<dl>
 											{filas.map((f) => (
 												<div class={`fila-a ${f.clave}`}>
@@ -244,12 +261,13 @@ const hechoCon = (d: Demo): string => (d.data.stack.length > 0 ? `${t('Hecho con
 	.f-demos .captura .cap-oreja::before { content: ''; width: 9px; height: 9px; background: currentColor; }
 	/* La flecha es marca de enlace externo: el lector de pantalla no la lee (el nombre lo da el texto alternativo). */
 	.f-demos .captura .cap-oreja::after { content: '↗'; content: '↗' / ''; font-family: var(--f-cartel); font-weight: 600; }
-	.f-demos .captura .cap-marco { display: block; overflow: hidden; height: calc(100% - 34px); background: var(--claro); border: 1px solid var(--captura-borde); box-shadow: var(--sombra-demo-captura); }
-	.f-demos .captura img { width: 100%; }
+	/* La imagen llena el marco (cover) y se recorre con `object-position`: si es más baja que el marco no queda un rectángulo crema vacío debajo */
+	.f-demos .captura .cap-marco { position: relative; display: block; overflow: hidden; height: calc(100% - 34px); background: var(--claro); border: 1px solid var(--captura-borde); box-shadow: var(--sombra-demo-captura); }
+	.f-demos .captura img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 	.f-demos .cap-a { left: 2%; top: 8px; width: 60%; height: 80%; transform: rotate(-3deg) translateY(calc((1 - var(--p)) * 60px)); transform-origin: 0 100%; z-index: 1; }
-	.f-demos .cap-a img { transform: translateY(calc(-30% + var(--p) * 28%)); }
+	.f-demos .cap-a img { object-position: 50% calc((1 - var(--p)) * 70%); }
 	.f-demos .cap-b { right: 3%; bottom: 6px; width: 50%; height: 84%; transform: rotate(2.5deg) translateY(calc((1 - var(--p)) * 140px)); transform-origin: 100% 100%; z-index: 2; }
-	.f-demos .cap-b img { transform: translateY(calc(var(--p) * -33%)); }
+	.f-demos .cap-b img { object-position: 50% calc(var(--p) * 45%); }
 	@media (hover: hover) { .f-demos .captura:hover { transform: rotate(0deg) translateY(-8px); } }
 	.f-demos .captura:focus-visible { outline: 3px solid var(--texto); outline-offset: 4px; box-shadow: none; }
 	.f-demos .pie-cap { font-size: 13px; line-height: 1.35; color: var(--texto-2); }
@@ -329,6 +347,21 @@ const hechoCon = (d: Demo): string => (d.data.stack.length > 0 ? `${t('Hecho con
 		.f-demos .texto { font-size: 15px; }
 		.f-demos .lamina { min-height: 130px; }
 	}
+	/* La página con aviso (la demo que corre en un servidor gratuito) tiene un bloque más: la lámina cede alto, y en apaisado las acciones
+	   pasan debajo de las dos columnas para que la página entre sin desplazarse de más. */
+	@media (max-width: 767px) and (orientation: portrait) {
+		.f-demos .pg:has(.aviso) .lamina { min-height: 96px; }
+	}
+	@media (max-width: 359px) and (max-height: 760px) {
+		.f-demos .pg:has(.aviso) .lamina { min-height: 70px; }
+		.f-demos .demo-cabeza .aviso { font-size: 13px; }
+		.f-demos .pg:has(.aviso) .hecho { font-size: 13px; }
+		.f-demos .pg:has(.aviso) .acciones { gap: 0 16px; }
+	}
+	@media (orientation: landscape) and (max-height: 520px) and (min-width: 640px) {
+		.f-demos .pg:has(.aviso) > .acciones { grid-column: 1 / -1; grid-row: auto; margin-top: 0; }
+		.f-demos .pg:has(.aviso) > .der { grid-row: 1 / span 4; }
+	}
 	/* Escritorio bajo (1024 × 768): el título de la demo, más largo que el del prototipo, baja un escalón */
 	@media (min-width: 1024px) {
 		.f-demos .pg-sub { font-size: min(5.8vw, 11.5svh); }
@@ -353,4 +386,35 @@ const hechoCon = (d: Demo): string => (d.data.stack.length > 0 ? `${t('Hecho con
 		.f-demos .viva .lamina { animation: demos-descubre 600ms var(--sale) backwards 150ms; }
 	}
 	@keyframes demos-descubre { from { clip-path: inset(0 0 100% 0); } }
+	/* ---------- Se lee en UNA página (`una-pagina`, sistema.css): la tapa con su índice y, debajo, una sección por demo ---------- */
+	.f-demos.una-pagina .pagina { padding-top: 28px; padding-bottom: 36px; }
+	.f-demos.una-pagina .pagina.tapa { padding-top: 18px; }
+	/* Las láminas ya no toman el alto que sobra de la pantalla: tienen el suyo, según el ancho */
+	.f-demos.una-pagina .lamina { flex: none; min-height: 0; max-height: none; height: clamp(220px, 64vw, 420px); }
+	.f-demos.una-pagina .lamina.telefono { width: min(72%, 300px); height: clamp(340px, 98vw, 520px); max-height: none; }
+	/* La captura apaisada con todo su contenido se muestra con su proporción: sin franjas crema arriba y abajo */
+	.f-demos.una-pagina .lamina.contenida { height: auto; }
+	.f-demos.una-pagina .lamina.contenida img { position: static; height: auto; object-fit: initial; }
+	/* La captura vertical del Lector (la lista «Requieren atención» con sus estados) va entera, a su proporción y con tope de ancho: sin recorte ni letra gigante */
+	.f-demos.una-pagina .lamina.vertical { width: min(100%, 380px); align-self: flex-start; justify-self: center; }
+	.f-demos.una-pagina .pg-pie { margin-top: 0; }
+	.f-demos.una-pagina .en-desarrollo article { min-height: 0; }
+	.f-demos.una-pagina .indice-pg { margin-top: 4px; }
+	@media (min-width: 1024px), (orientation: landscape) and (max-height: 520px) and (min-width: 640px) {
+		.f-demos.una-pagina .pagina { padding-top: 40px; padding-bottom: 44px; }
+		.f-demos.una-pagina .pagina.tapa { padding-top: 28px; }
+		.f-demos.una-pagina .pg { row-gap: 14px; }
+		.f-demos.una-pagina .pg-sub { font-size: min(5vw, 68px); }
+		.f-demos.una-pagina .pagina:not(.tapa) .pg > .der { grid-row: 1 / span 5; align-self: start; }
+		.f-demos.una-pagina .lamina { height: min(34vw, 470px); }
+		.f-demos.una-pagina .lamina.telefono { width: min(58%, 330px); height: min(44vw, 580px); justify-self: center; }
+		.f-demos.una-pagina .lamina.contenida { height: auto; }
+		/* La tapa: el título, la cuenta, el índice y la nota a la izquierda; las dos capturas a la derecha, con un alto propio */
+		.f-demos.una-pagina .tapa .pg { grid-template-rows: none; align-content: start; }
+		.f-demos.una-pagina .tapa .pg > .capas { grid-row: 1 / span 5; height: min(36vw, 460px); min-height: 0; }
+	}
+	@media (orientation: landscape) and (max-height: 520px) {
+		.f-demos.una-pagina .lamina { height: min(44vh, 300px); }
+		.f-demos.una-pagina .lamina.telefono { height: min(70vh, 300px); }
+	}
 </style>

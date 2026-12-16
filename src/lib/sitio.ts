@@ -16,20 +16,31 @@ export const nombre = { primero: 'Matías', segundo: 'Ariel', apellido: 'Ormeño
 /** Titular y bajada de la portada v5 (la bajada repite la afirmación del camino técnico). */
 export const titular = 'Desarrollo de software y automatización con IA';
 export const bajadaPortada =
-	'Diseño automatizaciones para el área administrativa, dirijo su desarrollo con IA y las verifico con pruebas automáticas.';
+	'Construyo herramientas internas, integraciones y automatizaciones, y las verifico con pruebas automáticas.';
 
 /** La prueba de la primera pantalla: las cifras son las del caso «automatizacion-facturas» (resultado.cifra 40 → 300+ y los más de 2.000 comprobantes por mes). */
 export const pruebaPortada =
 	'Automaticé la carga de facturas de una empresa: de 40 a más de 300 por jornada de carga, en uso diario desde agosto de 2026.';
 
-/** Disponibilidad, escrita una sola vez (portada y Contacto). Sin fechas ni mención del empleo actual (decisión del 9/12/2026). */
-export const disponibilidad = 'Disponible para trabajo remoto, también fuera de Argentina.';
+/** Disponibilidad, escrita una sola vez (portada y Contacto). Inmediata (decisión del 15/12/2026); sin fechas ni mención del empleo actual. */
+export const disponibilidad = 'Disponibilidad inmediata para trabajo remoto, también fuera de Argentina.';
 
-/** Tecnologías con las que trabaja, en el orden en que se muestran (tapa de Desarrollo, portada y /tecnico/). Python, SQL y TypeScript/JavaScript confirmados por Matías el 10/12/2026. */
-export const tecnologias = ['TypeScript', 'JavaScript', 'Python', 'SQL', 'Svelte', 'Astro', 'n8n', 'Vitest', 'Playwright', 'Claude Code'] as const;
+/**
+ * Tecnologías con las que trabaja, en el orden en que se muestran (tapa de Desarrollo, portada y /tecnico/). Una sola lista, la misma del
+ * CV técnico y de la propuesta de LinkedIn (busqueda/48, 15/12/2026): solo lo que Matías puede mostrar en una demo y explicar en una
+ * entrevista. Python, SQL y TypeScript/JavaScript confirmados por Matías el 10/12/2026.
+ */
+export const tecnologias = ['TypeScript', 'JavaScript', 'Python', 'SQL', 'React', 'Django', 'Svelte', 'Astro', 'n8n', 'Docker', 'Playwright', 'Claude Code'] as const;
+
+/** Infraestructura y seguridad, en genérico (decisión del 15/12/2026): sin servidores, redes ni sistemas de la empresa. */
+export const infraestructura =
+	'Más de 2 años administrando y endureciendo servidores Windows y Linux, en el trabajo actual y en servidores propios. También Docker, redes, CCTV y electrónica.';
+/** El Cyber Verification Program es una verificación de cuenta: se dice con el texto decidido (15/12/2026), sin agrandarlo. La aclaración «no una certificación» queda en el CV de infraestructura (decisión del 16/12/2026). */
+export const programaCyber =
+	'Cyber Verification Program de Anthropic (Defense Access), aprobado en diciembre de 2026.';
 
 /** Qué busca, escrito una sola vez: lo dicen la tapa de la ficha Técnico (portada) y la de /tecnico/ (9/12/2026). */
-export const busco = 'Busco: desarrollo de software · remoto · abierto a otros países';
+export const busco = 'Busco: desarrollo de software y automatización · remoto · abierto a otros países';
 
 /** Las tres minas donde Matías hizo las inducciones. */
 export const minas = ['Vicuña', 'Veladero', 'Pachón'] as const;
@@ -66,14 +77,14 @@ export const comprobantesPorMes = 'más de 2.000 comprobantes por mes';
 /** Párrafo "Cómo trabajo" de la portada y del camino técnico. */
 export const comoTrabajo =
 	'Entiendo el problema, defino las reglas y compruebo que funcione, con pruebas automáticas. ' +
-	'Diseño los sistemas y dirijo el desarrollo con IA, con pruebas y revisión de seguridad. ' +
-	'Las ideas y los diseños son míos; la IA escribe el código bajo mi dirección y cada trabajo detalla mi parte.';
+	'Concibo, diseño, dirijo y verifico mis sistemas; los desarrollo con IA (Claude Code), con pruebas y revisión de seguridad. ' +
+	'Programo desde 2014: empecé con páginas web, juegos y mods, y estudiando por mi cuenta; cada caso y cada demo detalla mi parte.';
 
 /** Las dos frases que /tecnico/ resalta en la primera oración de `comoTrabajo` (están dentro de ella: sitio.test.mjs lo comprueba). */
 export const enfasisComoTrabajo = ['defino las reglas', 'compruebo que funcione'] as const;
 
 /** Estudios en curso, para la ficha "Estudios" de logística y técnico (formación tiene el detalle con fechas). */
-export const estudiosActuales = 'Tecnicatura Universitaria en Programación a Distancia (UTN), en curso';
+export const estudiosActuales = 'Tecnicatura Universitaria en Programación a Distancia (UTN), en curso desde 2025';
 
 /** Número de teléfono con espacios duros (U+00A0): no se parte en dos renglones. */
 export function telefonoVisible(visible: string): string {
@@ -86,19 +97,21 @@ export function telefonoVisible(visible: string): string {
  * `frases()` (v5/fichas/tecnico-datos.ts) parte por oraciones y la página resalta `enfasisComoTrabajo`.
  */
 const enIngles = {
-	titular: 'Software development and AI automation',
-	bajadaPortada: 'I design automations for the administration team, develop them with AI under my direction, and verify them with automated tests.',
-	descripcionSitio: `Portfolio of ${nombre.completo}: software development and AI automation, plus mining logistics.`,
+	titular: 'Software Development and Automation with AI',
+	bajadaPortada: 'I build internal tools, integrations and automations, and verify them with automated tests.',
+	descripcionSitio: `Portfolio of ${nombre.completo}: software development and automation with AI, plus mining logistics.`,
 	pruebaPortada: 'I automated purchase-invoice entry for a company: from 40 to 300+ per processing day, in daily use since August 2026.',
-	disponibilidad: 'Available for remote work, including outside Argentina.',
-	busco: 'Looking for: remote software development · open to international employers',
+	disponibilidad: 'Available immediately for remote work, including outside Argentina.',
+	busco: 'Looking for: software development and automation · remote · open to international employers',
 	comprobantesPorMes: 'more than 2,000 documents per month',
 	comoTrabajo:
 		'I understand the problem, define the rules and check that it works, with automated tests. ' +
-		'I design the systems and develop them with AI, with tests and security review. ' +
-		'The ideas and designs are mine; the AI writes the code under my direction, and each project details my part.',
+		'I conceive, design, lead and verify my systems; I develop them with AI (Claude Code), with tests and security review. ' +
+		'I have been programming since 2014: I started with web pages, games and mods, and by studying on my own; each case and demo details my part.',
 	enfasisComoTrabajo: ['define the rules', 'check that it works'] as readonly string[],
-	estudiosActuales: 'Associate degree in Programming, distance learning (National Technological University, UTN, Argentina), in progress',
+	infraestructura: 'More than 2 years administering and hardening Windows and Linux servers, at work and on my own. Also Docker, networking, CCTV and electronics.',
+	programaCyber: 'Anthropic Cyber Verification Program — Defense Access (Dec 2026).',
+	estudiosActuales: 'Associate degree in Programming, distance learning (National Technological University, UTN, Argentina), in progress since 2025',
 	ubicacion: 'San Juan, Argentina',
 	idiomas: 'Spanish: native · English: A2 (I write with translation tools)',
 };
@@ -113,10 +126,12 @@ const enEspanol = {
 	comprobantesPorMes,
 	comoTrabajo,
 	enfasisComoTrabajo: enfasisComoTrabajo as readonly string[],
+	infraestructura,
+	programaCyber,
 	estudiosActuales,
 	ubicacion,
-	/** Solo la versión en inglés declara los idiomas (pedido de Matías, 27/11/2026): en español no hay nada que decir. */
-	idiomas: '',
+	/** Los idiomas se declaran en las dos versiones (pedido de Matías, 16/12/2026; antes solo en inglés). */
+	idiomas: 'Español: nativo · Inglés: A2 (escribo con herramientas de traducción)',
 };
 
 /** Los textos fijos del sitio en un idioma. */

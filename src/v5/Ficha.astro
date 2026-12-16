@@ -3,7 +3,7 @@
 // número y el nombre, y «Cerrar») y el carrusel de páginas. El script (src/scripts/v5/pestanas.ts) le agrega el
 // paginador debajo. Las páginas van en el <slot>, una <Pagina> por página; la primera lleva el <TituloFicha>.
 // Sin JavaScript, la ficha queda en el flujo, debajo de la portada, con todas sus páginas a la vista.
-import { ficha, type IdFicha } from './datos';
+import { ficha, partirNombre, type IdFicha } from './datos';
 import Utiles from './Utiles.astro';
 import { idiomaDe, rutaDe, traductor } from '../i18n/idioma';
 
@@ -16,23 +16,29 @@ interface Props {
 	fija?: boolean;
 	/** Solo con `fija`: a dónde sale «Cerrar». Por defecto, a la ficha en la portada (`/#<id>`). */
 	salida?: string;
+	/**
+	 * La ficha se lee en UNA página con desplazamiento (clase `una-pagina`): sus páginas van una debajo de la otra, sin
+	 * paginador ni flechas, y llevan un índice con anclas arriba (<IndiceDePagina>). Lo usan /tecnico/ y Demos.
+	 */
+	apilada?: boolean;
 }
-const { id, fija = false, salida } = Astro.props;
+const { id, fija = false, salida, apilada = false } = Astro.props;
 const idioma = idiomaDe(Astro.currentLocale);
 const t = traductor(idioma);
 const f = ficha(id, idioma);
 const destinoSalida = salida ?? rutaDe(idioma, `/#${f.id}`);
+const solapa = partirNombre(f);
 ---
 
 <section
-	class:list={['ficha', `c-${f.color}`, `p${f.posicion}`, `f-${f.id}`, { fija }]}
+	class:list={['ficha', `c-${f.color}`, `p${f.posicion}`, `f-${f.id}`, { fija, 'una-pagina': apilada }]}
 	id={f.id}
 	data-nombre={f.nombre}
 	aria-labelledby={`t-${f.id}`}
 >
 	<div class="ficha-cabeza">
-		<p class="oreja"><span class="num">{f.numero}</span><b>{f.nombre}</b></p>
-		<Utiles izquierda={f.posicion >= 4}>
+		<p class="oreja"><span class="num">{f.numero}</span><b>{solapa.principal}{solapa.resto && <span class="o-resto">{solapa.resto}</span>}</b></p>
+		<Utiles izquierda={f.posicion >= 4} ficha={f.nombre}>
 			{
 				fija ? (
 					<a slot="cerrar" class="cerrar" href={destinoSalida} data-salir><span>{t('Cerrar', 'Close')}</span><span class="solo-lector">{t(`: volver a ${f.nombre} en la portada`, `: back to ${f.nombre} on the home page`)}</span></a>

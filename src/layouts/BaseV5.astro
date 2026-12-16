@@ -36,6 +36,12 @@ interface Props {
 	 * `PUBLIC_ASISTENTE_URL`, no se dibuja en ninguna página.
 	 */
 	consulta?: boolean;
+	/**
+	 * Datos estructurados (schema.org) de la página, como objeto: salen en un bloque `<script type="application/ld+json">`. Es un bloque de
+	 * datos, no un script que se ejecute: la política de contenido (`script-src 'self'`) no lo alcanza. scripts/higiene.mjs lo admite solo
+	 * si es JSON válido. Hoy solo lo lleva la portada (la persona).
+	 */
+	datosEstructurados?: Record<string, unknown>;
 }
 const {
 	titulo,
@@ -46,6 +52,7 @@ const {
 	saltar: saltarPedido,
 	clasesHtml = 'con-fotos',
 	consulta: conConsulta = true,
+	datosEstructurados,
 } = Astro.props;
 // El idioma sale de la dirección (`Astro.currentLocale`, i18n nativa de Astro): /en/… es inglés; el resto, español.
 const idioma = idiomaDe(Astro.currentLocale);
@@ -72,6 +79,8 @@ const { archivo, alt: altImagen } = imagenSocial(queImagen, import.meta.env.DEV,
 const imagen = new URL(archivo, Astro.site);
 // La misma página en cada idioma, para `hreflang` (y `x-default`, que es el español).
 const versiones = alternas(Astro.url.pathname, Astro.site!);
+// `<` escapado: el JSON nunca puede cerrar la etiqueta `<script>` (ni aunque algún dato futuro lo trajera).
+const jsonLd = datosEstructurados ? JSON.stringify(datosEstructurados).replace(/</g, '\\u003c') : null;
 ---
 
 <!doctype html>
@@ -109,6 +118,7 @@ const versiones = alternas(Astro.url.pathname, Astro.site!);
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:image" content={imagen} />
 		<meta name="twitter:image:alt" content={altImagen} />
+		{jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
 		<script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "40d169325dab43f0a702d3a7352bc826"}'></script>
 	</head>
 	<body>

@@ -29,7 +29,7 @@ export const TOPE_ABSOLUTO = 1.5;
 
 /** La razón más alta aceptable para una pantalla de `ancho` × `alto`. */
 export function topeDeRazon({ ancho, alto }) {
-	if (alto <= 520) return 1.5; // apaisado
+	if (alto <= 520) return 1.4; // apaisado (844 × 390): con margen bajo el máximo absoluto, para que el próximo texto no lo rompa (16/12/2026)
 	if (ancho <= 320) return 1.25;
 	if (ancho <= 360) return 1.02;
 	if (ancho <= 1440) return 1.0; // 390 × 844, 768 × 1024 y 1440 × 900 (y lo que quede entre medio, por el criterio más duro)

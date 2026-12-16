@@ -29,3 +29,12 @@
 # Estas cabeceras se SUMAN a las de /* (Cloudflare Pages junta las reglas que coinciden).
 /o/*
   X-Robots-Tag: noindex
+
+# Direcciones de Pages (matiasormeno-web.pages.dev y las de cada despliegue): que no aparezcan en los buscadores. El dominio real
+# es matiasormeno.com.ar y las reglas con dirección completa no lo alcanzan. Cloudflare Pages documenta estos marcadores
+# (:project, :version) en «Headers». Se SUMAN a las de /* (probado en scripts/cabeceras.test.mjs).
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

@@ -1,7 +1,8 @@
 // Cuarta pieza de la ficha Demos: «Automatización de facturas con n8n», que se publica en su propio subdominio.
 // Activa (9/12/2026): la demo está en vivo. Con `MOSTRAR_DEMO_N8N = false` no se dibuja nada (ni la página en Demos ni el
-// recuento de la portada). La demo es una pieza aparte de la colección `demos` a propósito: no tiene capturas propias,
-// y así no hace falta tocar el contenido.
+// recuento de la portada). La demo es una pieza aparte de la colección `demos` a propósito (sin láminas en el contenido); su captura
+// real (16/12/2026, de la demo en vivo: el recorrido del flujo con la factura 11, que tiene tres errores) vive en
+// src/assets/capturas/n8n-flujo-clara.png y el texto alternativo, abajo.
 
 import type { Idioma } from '../i18n/idioma.ts';
 
@@ -10,6 +11,8 @@ export const MOSTRAR_DEMO_N8N = true;
 
 export const urlDemoN8n = 'https://automatizacion.matiasormeno.com.ar';
 export const repoDemoN8n = 'https://github.com/aslow01/demo-automatizacion-n8n';
+/** Con qué está hecha (16/12/2026), según el repositorio de la demo: el flujo es de n8n (nodos Webhook, Code, IF, Set y Respond to Webhook) y la página, de TypeScript y Vite (package.json). */
+export const stackDemoN8n = ['n8n', 'TypeScript', 'Vite'] as const;
 
 const textos = {
 	es: {
@@ -17,18 +20,22 @@ const textos = {
 		titulo: 'Automatización de facturas con n8n',
 		bajada:
 			'Un flujo de n8n recibe facturas de ejemplo, valida CUIT, totales e IVA, separa las que tienen errores y arma el aviso para el proveedor. Se puede probar en el navegador.',
+		capturaAlt:
+			'Captura de la demo: el recorrido por el flujo de n8n (recibir factura, validar, ¿aprobada?, armar aviso al proveedor y responder), con el camino de una factura con errores resaltado y la lista de controles: tres correctos y uno que falla, el CUIT del receptor.',
 	},
 	en: {
 		corto: 'n8n automation',
 		titulo: 'Invoice automation with n8n',
 		bajada:
 			'An n8n workflow receives sample invoices, validates the CUIT (Argentine tax ID), totals and VAT, sets aside the ones with errors and drafts the notice for the supplier. You can try it in the browser.',
+		capturaAlt:
+			'Screenshot of the demo: the walk through the n8n workflow (receive invoice, validate, approved?, draft the notice for the supplier and respond), with the path of an invoice with errors highlighted and the list of checks: three pass and one fails, the recipient’s CUIT. The interface is in Spanish.',
 	},
 } as const;
 
 /** La pieza en un idioma, o `null` si está apagada. */
-export function demoN8n(idioma: Idioma): { url: string; repo: string; corto: string; titulo: string; bajada: string } | null {
-	return MOSTRAR_DEMO_N8N ? { url: urlDemoN8n, repo: repoDemoN8n, ...textos[idioma] } : null;
+export function demoN8n(idioma: Idioma): { url: string; repo: string; stack: readonly string[]; corto: string; titulo: string; bajada: string; capturaAlt: string } | null {
+	return MOSTRAR_DEMO_N8N ? { url: urlDemoN8n, repo: repoDemoN8n, stack: stackDemoN8n, ...textos[idioma] } : null;
 }
 
 /**

@@ -183,7 +183,7 @@ function bloquesTrabajoIndependiente(lista) {
 		bloques.push(
 			[
 				'<trabajo_independiente id="referencias" url="/tecnico/">',
-				unir(linea('Resumen', r.principal), linea('Rubros', r.rubros.join(', ')), linea('Aviso', 'Referencias anónimas: sin nombres, direcciones ni capturas por privacidad de los clientes.')),
+				unir(linea('Resumen', r.principal), linea('Qué hizo y con qué', r.detalle), linea('Rubros', r.rubros.join(', ')), linea('Aviso', 'Referencias anónimas: sin nombres, direcciones ni capturas por privacidad de los clientes.')),
 				'</trabajo_independiente>',
 			].join('\n'),
 		);

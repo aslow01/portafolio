@@ -99,10 +99,10 @@ test('prueba: la ruta es relativa al repositorio, sin subir de carpeta ni letras
 	}
 });
 
-test('prueba: sin línea de autoría o con código vacío o demasiado largo falla', () => {
+test('prueba: la línea de autoría es opcional (se dice una vez, en «Cómo trabajo»); en blanco, con código vacío o demasiado largo falla', () => {
 	assert.equal(prueba.safeParse({ ...pruebaOk, autoria: '' }).success, false);
 	const { autoria: _, ...sinAutoria } = pruebaOk;
-	assert.equal(prueba.safeParse(sinAutoria).success, false);
+	assert.equal(prueba.safeParse(sinAutoria).success, true);
 	assert.equal(prueba.safeParse({ ...pruebaOk, codigo: '' }).success, false);
 	const largo = Array.from({ length: 40 }, () => 'x').join('\n');
 	assert.equal(prueba.safeParse({ ...pruebaOk, desde: 1, hasta: 40, codigo: largo }).success, false);

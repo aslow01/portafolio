@@ -38,13 +38,15 @@ test('telefonoVisible: espacios duros (U+00A0) para que el número no se parta, 
 
 test('"Cómo trabajo" y "Estudios" tienen una sola fuente (sitio.ts): ningún archivo de src/ los repite', () => {
 	assert.match(comoTrabajo, /^Entiendo el problema, defino las reglas/);
-	assert.match(comoTrabajo, /Diseño los sistemas y dirijo el desarrollo con IA/);
-	assert.doesNotMatch(comoTrabajo, /2014/);
-	assert.match(estudiosActuales, /UTN\), en curso$/);
+	// La autoría con IA se dice una sola vez, en positivo (decisión del 15/12/2026); «Programo desde 2014» se puede decir (misma fecha).
+	assert.match(comoTrabajo, /Concibo, diseño, dirijo y verifico mis sistemas; los desarrollo con IA \(Claude Code\)/);
+	assert.match(comoTrabajo, /Programo desde 2014/);
+	assert.doesNotMatch(comoTrabajo, /la IA escribe el código/, 'no se escribe como si la IA hiciera todo');
+	assert.match(estudiosActuales, /UTN\), en curso desde 2025$/);
 	assert.ok(fuentesDelTexto.some((r) => rel(r).startsWith('v5/')), 'la prueba no está mirando los archivos de la v5');
 	for (const ruta of fuentesDelTexto) {
 		const t = texto(ruta);
-		assert.doesNotMatch(t, /Diseño los sistemas y dirijo el desarrollo con IA/, rel(ruta));
+		assert.doesNotMatch(t, /Concibo, diseño, dirijo y verifico mis sistemas/, rel(ruta));
 		assert.doesNotMatch(t, /Tecnicatura Universitaria en Programación a Distancia/, rel(ruta));
 		assert.doesNotMatch(t, /Entiendo el problema, defino las reglas/, rel(ruta));
 	}

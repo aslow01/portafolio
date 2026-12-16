@@ -60,8 +60,8 @@ export const prueba = z
 			.string()
 			.max(4000)
 			.refine((c) => c.trim() !== '', 'el código no puede estar en blanco'),
-		/** Quién hizo qué en esta prueba: se muestra tal cual, siempre. */
-		autoria: textoLleno,
+		/** Mi parte en esta prueba. Opcional: desde el 15/12/2026 la autoría con IA se dice una sola vez (Cómo trabajo), no en cada prueba. */
+		autoria: textoLleno.optional(),
 		/** La regla de negocio que comprueba, en castellano (se muestra junto al código). */
 		regla: textoLleno,
 		/** Qué dice la prueba, en una línea de castellano. */

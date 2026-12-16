@@ -35,7 +35,7 @@ export interface CasoDelCajon {
 /** El escalonado y las medidas del cajón están probados hasta ocho expedientes. */
 export const MAX_EXPEDIENTES = 8;
 /** Desde cuántos expedientes la pila se achica (clase `muchos`). */
-const DESDE_MUCHOS = 7;
+const DESDE_MUCHOS = 6;
 
 /** `true` si la lista es larga y el CSS usa las medidas de `.cajon.muchos`. */
 export const hayMuchos = (cantidad: number): boolean => cantidad >= DESDE_MUCHOS;

@@ -11,7 +11,7 @@ test('topes por tamaño, tal como los fija la especificación', () => {
 	assert.equal(topeDeRazon(tam('1440x900')), 1.0);
 	assert.equal(topeDeRazon(tam('360x740')), 1.02);
 	assert.equal(topeDeRazon(tam('320x640')), 1.25);
-	assert.equal(topeDeRazon(tam('844x390')), 1.5);
+	assert.equal(topeDeRazon(tam('844x390')), 1.4);
 	assert.equal(TAMANOS.length, 6);
 });
 
@@ -33,7 +33,8 @@ test('una página que entra justo no tiene problema; pasarse del tope sí, con e
 	assert.notEqual(problemaDeRazon(1.1, tam('360x740')), undefined);
 	assert.equal(problemaDeRazon(1.25, tam('320x640')), undefined);
 	assert.notEqual(problemaDeRazon(1.3, tam('320x640')), undefined);
-	assert.equal(problemaDeRazon(1.46, tam('844x390')), undefined);
+	assert.equal(problemaDeRazon(1.4, tam('844x390')), undefined);
+	assert.notEqual(problemaDeRazon(1.46, tam('844x390')), undefined, 'apaisado: el tope es 1,4, con margen bajo el máximo absoluto');
 });
 
 test('más de 1,50 no es aceptable en ningún tamaño', () => {

@@ -62,7 +62,7 @@ const modelo = armarCaso(
 ---
 
 <BaseV5
-	titulo={d.titulo}
+	titulo={d.tituloPagina ?? d.titulo}
 	descripcion={d.resumen}
 	imagenSocial={`caso-${caso.id}`}
 	tipoOg="article"

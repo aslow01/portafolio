@@ -9,8 +9,10 @@ import SelectorIdioma from './SelectorIdioma.astro';
 interface Props {
 	/** Las fichas 04 y 05 llevan las utilidades a la izquierda de la cabeza. */
 	izquierda?: boolean;
+	/** El nombre de la ficha: da nombre propio al selector de idioma de su cabeza (hay uno por ficha y no pueden llamarse igual). */
+	ficha?: string;
 }
-const { izquierda = false } = Astro.props;
+const { izquierda = false, ficha } = Astro.props;
 ---
 
 <div class:list={['utiles', { izq: izquierda }]}>
@@ -18,11 +20,11 @@ const { izquierda = false } = Astro.props;
 		izquierda ? (
 			<Fragment>
 				<slot name="cerrar" />
-				<SelectorIdioma />
+				<SelectorIdioma ficha={ficha} />
 			</Fragment>
 		) : (
 			<Fragment>
-				<SelectorIdioma />
+				<SelectorIdioma ficha={ficha} />
 				<slot name="cerrar" />
 			</Fragment>
 		)

@@ -42,7 +42,7 @@ test('la novela figura sin título, con textos fijos, aunque no haya ninguna ent
 		sinTitulo: true,
 		orden: 1,
 		filas: [
-			{ clave: 'yo', rotulo: 'Mi parte', texto: 'La escribo yo solo: la historia y cada capítulo.' },
+			{ clave: 'yo', rotulo: 'Mi parte', texto: 'Escribo la historia y cada capítulo.' },
 		],
 		enlaces: [],
 		tamanoTitulo: 'largo',
@@ -154,7 +154,7 @@ test('la autoría de la novela sale de lib/opciones.ts, nunca de su entrada', ()
 	const n = lista.find((p) => p.tipo === 'novela');
 	assert.equal(n.filas.length, 1, 'la novela no lleva fila de autoría con IA ni de verificación');
 	assert.deepEqual(novela.autoria, {
-		yo: 'La escribo yo solo: la historia y cada capítulo.',
+		yo: 'Escribo la historia y cada capítulo.',
 		ia: '',
 		verificacion: '',
 	});
@@ -228,8 +228,8 @@ const FICHAS = {
 		titulo: 'Afterfall',
 		texto: 'Juego de supervivencia contra infectados, pensado para Unreal Engine.',
 		aparte: 'Hoy está en etapa de diseño. Todavía no hay capturas.',
-		// Una sola fórmula de autoría (decisión del 9/12/2026): sin filas ia ni verificacion.
-		autoria: { yo: 'Concebido, diseñado y dirigido por mí; lo desarrollo con IA.' },
+		// La autoría con IA se dice una sola vez, en «Cómo trabajo» (decisión del 15/12/2026): sin filas ia ni verificacion.
+		autoria: { yo: 'Concebido y diseñado por mí.' },
 		topeAparte: 110,
 	},
 	'metodo-claude.md': {
@@ -242,7 +242,6 @@ const FICHAS = {
 		aparte: 'Un modelo liviano lee, uno intermedio analiza y el más capaz decide.',
 		autoria: {
 			yo: 'Fijo las reglas y reviso los cambios.',
-			ia: 'Claude escribe los archivos de reglas, agentes y guardas.',
 			verificacion: 'Reviso cada cambio; la guarda de comandos tiene pruebas automáticas.',
 		},
 		topeAparte: 130,
@@ -257,7 +256,6 @@ const FICHAS = {
 		aparte: 'Cuando todos los modelos sacan el puntaje máximo, la prueba ya no distingue y se endurece.',
 		autoria: {
 			yo: 'Diseñé las pruebas junto con Claude y decidí qué datos podían salir a cada proveedor.',
-			ia: 'Claude diseñó las pruebas conmigo.',
 			verificacion: 'Cada tarea tiene un chequeo oculto, probado con una solución correcta y con versiones rotas a propósito.',
 		},
 		topeAparte: 130,
@@ -324,7 +322,7 @@ test('traductor-entrevistas.md: en desarrollo, dice qué está hecho y qué falt
 	assert.equal(v.pagina, 'Traductor');
 	assert.equal(v.titulo, 'Traductor para entrevistas');
 	assert.deepEqual(v.enlaces, [], 'sin enlace: el repositorio es privado');
-	assert.equal(v.filas.length, 3);
+	assert.equal(v.filas.length, 2);
 	assert.ok(v.texto.length <= 90, 'texto > 90');
 	// Dice qué está hecho, qué está en curso y qué falta.
 	assert.match(v.aparte, /Hecho:.*En curso:.*Falta:/);

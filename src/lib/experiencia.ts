@@ -47,7 +47,7 @@ export const experiencia: Puesto[] = [
 		area: 'administracion',
 		puntos: [
 			`Carga y control de la facturación de la empresa: ${comprobantesPorMes}.`,
-			'Diseño y dirección, con IA, de un cargador de facturas.',
+			'Diseño y dirección de un cargador de facturas.',
 			'Apoyo continuo a Logística.',
 		],
 	},

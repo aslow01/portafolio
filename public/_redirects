@@ -6,11 +6,25 @@
 # Los enlaces /o/... solo viven en CV y perfiles: no están en el sitemap ni en ninguna página del sitio.
 # Reglas: la primera que coincide gana (por eso las exactas van antes que los comodines); solo direcciones del mismo sitio;
 # una `*` por regla. La ruta sin barra final necesita su propia regla (si no, da 404). Se prueba en scripts/redirects.test.mjs.
-# Canales: cv-tecnico, cv-logistica, cv-en (los dos CV en inglés), linkedin, postulaciones, portales, correo.
+# Canales: cv-tecnico, cv-infra (CV de infraestructura en español), cv-logistica, cv-en (los CV técnico y de logística en inglés),
+# cv-infra-en (CV de infraestructura en inglés), linkedin, postulaciones, portales, correo.
+
+# Direcciones que dejaron de existir (16/12/2026): el caso del reemplazo del sistema de gestión se fusionó con el de la plataforma
+# multiempresa («Plataforma multiempresa y su intento anterior»). Redirección permanente (301) a la dirección nueva, en español y
+# en inglés, con y sin barra final. Se prueba en scripts/redirects.test.mjs.
+
+/casos/reemplazo-erp-facturacion /casos/plataforma-multiempresa/ 301
+/casos/reemplazo-erp-facturacion/ /casos/plataforma-multiempresa/ 301
+/en/casos/reemplazo-erp-facturacion /en/casos/plataforma-multiempresa/ 301
+/en/casos/reemplazo-erp-facturacion/ /en/casos/plataforma-multiempresa/ 301
 
 /o/cv-tecnico /o/cv-tecnico/ 301
 /o/cv-tecnico/ /tecnico/ 200
 /o/cv-tecnico/* /:splat 200
+
+/o/cv-infra /o/cv-infra/ 301
+/o/cv-infra/ /tecnico/ 200
+/o/cv-infra/* /:splat 200
 
 /o/cv-logistica /o/cv-logistica/ 301
 /o/cv-logistica/ /logistica/ 200
@@ -19,6 +33,10 @@
 /o/cv-en /o/cv-en/ 301
 /o/cv-en/ /en/ 200
 /o/cv-en/* /:splat 200
+
+/o/cv-infra-en /o/cv-infra-en/ 301
+/o/cv-infra-en/ /en/tecnico/ 200
+/o/cv-infra-en/* /:splat 200
 
 /o/linkedin /o/linkedin/ 301
 /o/linkedin/ / 200

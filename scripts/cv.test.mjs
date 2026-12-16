@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { cv, cvDe, cvEn, cvEnEspanol } from '../src/lib/datos-pendientes.ts';
+import { cv, cvDe, cvEn, cvEnEspanol, cvInfraestructura, cvInfraestructuraEn } from '../src/lib/datos-pendientes.ts';
 import { RAIZ, cargarDist, conDist } from './dist.mjs';
 
 const CARPETA = join(RAIZ, 'public', 'cv');
@@ -12,8 +12,8 @@ const ARCHIVOS = { logistica: '/cv/matias-ormeno-cv-logistica.pdf', tecnico: '/c
 // Los CV en inglés (los de /en/): uno por camino (el de logística, desde el 28/11/2026).
 const ARCHIVO_EN = '/cv/matias-ormeno-cv-technical-en.pdf';
 const ARCHIVO_EN_LOGISTICA = '/cv/matias-ormeno-cv-logistics-en.pdf';
-// Los CV de infraestructura (15/12/2026): publicados en public/cv/ para enlazarlos desde postulaciones y LinkedIn; la web todavía
-// no los ofrece en ninguna página (no hay lugar claro en la tapa ni en «CV y este sitio»), por eso no entran en `cv` ni en `cvEn`.
+// Los CV de infraestructura (15/12/2026): publicados en public/cv/ para postulaciones y LinkedIn. La web los ofrece en la tapa de
+// /tecnico/ y /en/tecnico/ (junto al de desarrollo); por eso no entran en `cv` ni en `cvEn` (uno por camino) sino en `cvInfraestructura*`.
 const ARCHIVOS_INFRA = ['/cv/matias-ormeno-cv-infraestructura.pdf', '/cv/matias-ormeno-cv-infrastructure-en.pdf'];
 const leerPdf = (archivo) => readFileSync(join(RAIZ, 'public', ...archivo.split('/').filter(Boolean)));
 
@@ -42,13 +42,29 @@ test('en public/cv/ solo están los CV públicos (los dos en español y los dos 
 	);
 });
 
-test('los CV de infraestructura son PDF de verdad y no están enlazados desde la web', conDist, () => {
+test('los CV de infraestructura son PDF de verdad, con su detalle real, y la tapa de /tecnico/ los ofrece con download', conDist, () => {
 	const dist = cargarDist();
-	for (const archivo of ARCHIVOS_INFRA) {
-		const bytes = leerPdf(archivo);
-		assert.equal(bytes.subarray(0, 5).toString('latin1'), '%PDF-', `${archivo}: no empieza con %PDF-`);
-		assert.ok(dist.archivos.has(archivo), `${archivo} no está en dist/`);
-		for (const [ruta, p] of dist.paginas) assert.ok(!p.enlaces.some((e) => e.href === archivo), `${ruta} enlaza a ${archivo}: si se ofrece, súmelo a la prueba de enlaces`);
+	const ofrecidos = new Map([
+		['/tecnico/', cvInfraestructura],
+		['/en/tecnico/', cvInfraestructuraEn],
+	]);
+	for (const [ruta, datos] of ofrecidos) {
+		assert.ok(datos, `${ruta}: el CV de infraestructura está en null`);
+		const bytes = leerPdf(datos.archivo);
+		assert.equal(bytes.subarray(0, 5).toString('latin1'), '%PDF-', `${datos.archivo}: no empieza con %PDF-`);
+		assert.ok(dist.archivos.has(datos.archivo), `${datos.archivo} no está en dist/`);
+		const paginas = [...bytes.toString('latin1').matchAll(/\/Type\s*\/Page(?![s\w])/g)].length;
+		const kb = Math.round(bytes.length / 1024);
+		const en = ruta.startsWith('/en/');
+		assert.equal(datos.detalle, `PDF · ${paginas} ${en ? (paginas === 1 ? 'page' : 'pages') : paginas === 1 ? 'página' : 'páginas'} · ${kb} KB`, `${datos.archivo}: el detalle no coincide con el archivo`);
+		const enlace = dist.paginas.get(ruta)?.enlaces.find((e) => e.href === datos.archivo);
+		assert.ok(enlace, `${ruta} no ofrece ${datos.archivo}`);
+		assert.ok(enlace.descarga, `${ruta}: ${datos.archivo} sin download`);
+	}
+	// Y solo ahí: en el resto de las páginas no hay un enlace suelto al CV de infraestructura.
+	for (const [ruta, p] of dist.paginas) {
+		if (ofrecidos.has(ruta)) continue;
+		for (const datos of ofrecidos.values()) assert.ok(!p.enlaces.some((e) => e.href === datos.archivo), `${ruta} enlaza a ${datos.archivo}: si se ofrece, súmelo a la prueba`);
 	}
 });
 
@@ -82,5 +98,5 @@ test('dist: cada CV está en dist/ y cada enlace de descarga (con download) apun
 			enlazados.add(e.href);
 		}
 	}
-	assert.deepEqual([...enlazados].sort(), [...Object.values(ARCHIVOS), ARCHIVO_EN, ARCHIVO_EN_LOGISTICA].sort(), 'cada CV debe estar enlazado desde alguna página');
+	assert.deepEqual([...enlazados].sort(), [...Object.values(ARCHIVOS), ARCHIVO_EN, ARCHIVO_EN_LOGISTICA, ...ARCHIVOS_INFRA].sort(), 'cada CV debe estar enlazado desde alguna página');
 });

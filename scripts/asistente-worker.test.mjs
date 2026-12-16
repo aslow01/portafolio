@@ -154,40 +154,38 @@ test('CORS: un origen no listado recibe 403 sin cabeceras CORS, también con loc
 	}
 });
 
-test('wrangler.toml: se admite el origen de la vista previa fija de Pages y ningún otro *.pages.dev', async () => {
+test('wrangler.toml: solo se admiten el dominio propio y www; ningún *.pages.dev (la vista previa del 28/11 se retiró el 15/12)', async () => {
 	const toml = readFileSync(new URL('../worker/wrangler.toml', import.meta.url), 'utf8');
 	const variable = (nombre) => toml.match(new RegExp(`^${nombre}\\s*=\\s*"([^"]*)"`, 'm'))?.[1];
 	const orig = variable('ALLOWED_ORIGINS');
 	const hosts = variable('TURNSTILE_HOSTNAMES');
 	assert.ok(orig && hosts, 'faltan las variables en wrangler.toml');
-	const PREVIA = 'https://vista-previa-28-11.matiasormeno-web.pages.dev';
 	assert.ok(!orig.includes('*') && !hosts.includes('*'), 'sin comodines');
-	const m = mundo({
-		env: { ALLOWED_ORIGINS: orig, TURNSTILE_HOSTNAMES: hosts },
-		turnstile: () => new Response(JSON.stringify({ success: true, hostname: new URL(PREVIA).hostname, action: 'asistente' })),
-	});
-	const ok = await m.pedir('/v1/sesion', { cuerpo: { turnstile: 't', idioma: 'es' }, origen: PREVIA });
-	assert.equal(ok.status, 200, await ok.clone().text());
-	assert.equal(ok.headers.get('access-control-allow-origin'), PREVIA);
-	for (const origen of [
+	assert.deepEqual(orig.split(','), ['https://matiasormeno.com.ar', 'https://www.matiasormeno.com.ar']);
+	assert.deepEqual(hosts.split(','), ['matiasormeno.com.ar', 'www.matiasormeno.com.ar']);
+	assert.ok(!/pages\.dev/.test(orig + hosts), 'ningún pages.dev en las listas');
+	const ORIGENES_AJENOS = [
+		'https://vista-previa-28-11.matiasormeno-web.pages.dev',
 		'https://matiasormeno-web.pages.dev',
 		'https://otra-vista.matiasormeno-web.pages.dev',
 		'https://abc123.matiasormeno-web.pages.dev',
-		'https://vista-previa-28-11.otro-proyecto.pages.dev',
 		'https://malo.pages.dev',
-		'https://vista-previa-28-11.matiasormeno-web.pages.dev.malo.example',
-		'http://vista-previa-28-11.matiasormeno-web.pages.dev',
-	]) {
+		'http://matiasormeno.com.ar',
+	];
+	const turnstileOk = (hostname) => () => new Response(JSON.stringify({ success: true, hostname, action: 'asistente' }));
+	const m = mundo({ env: { ALLOWED_ORIGINS: orig, TURNSTILE_HOSTNAMES: hosts }, turnstile: turnstileOk('matiasormeno.com.ar') });
+	for (const origen of ORIGENES_AJENOS) {
 		const r = await m.pedir('/v1/sesion', { cuerpo: { turnstile: 't', idioma: 'es' }, origen });
 		assert.equal(r.status, 403, origen);
 		assert.equal(await codigo(r), 'origen_no_permitido');
 		assert.equal(r.headers.get('access-control-allow-origin'), null);
 	}
-	// Turnstile: el hostname de la vista previa pasa; el de otro *.pages.dev no.
-	const conHost = (hostname) => mundo({ env: { ALLOWED_ORIGINS: orig, TURNSTILE_HOSTNAMES: hosts }, turnstile: () => new Response(JSON.stringify({ success: true, hostname, action: 'asistente' })) });
-	assert.equal((await conHost('vista-previa-28-11.matiasormeno-web.pages.dev').pedir('/v1/sesion', { cuerpo: { turnstile: 't', idioma: 'es' }, origen: PREVIA })).status, 200);
-	for (const hostname of ['otra-vista.matiasormeno-web.pages.dev', 'matiasormeno-web.pages.dev', 'malo.pages.dev']) {
-		const r = await conHost(hostname).pedir('/v1/sesion', { cuerpo: { turnstile: 't', idioma: 'es' }, origen: PREVIA });
+	// El sitio real sigue andando con las listas del archivo.
+	const ok = await m.pedir('/v1/sesion', { cuerpo: { turnstile: 't', idioma: 'es' }, origen: 'https://matiasormeno.com.ar' });
+	assert.equal(ok.status, 200, await ok.clone().text());
+	// Turnstile: un token emitido para un hostname de pages.dev no pasa, aunque venga del origen real.
+	for (const hostname of ['vista-previa-28-11.matiasormeno-web.pages.dev', 'matiasormeno-web.pages.dev', 'malo.pages.dev']) {
+		const r = await mundo({ env: { ALLOWED_ORIGINS: orig, TURNSTILE_HOSTNAMES: hosts }, turnstile: turnstileOk(hostname) }).pedir('/v1/sesion', { cuerpo: { turnstile: 't', idioma: 'es' }, origen: 'https://matiasormeno.com.ar' });
 		assert.equal(r.status, 403, hostname);
 		assert.equal(await codigo(r), 'turnstile_fallido');
 	}

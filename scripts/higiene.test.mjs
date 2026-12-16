@@ -96,6 +96,11 @@ test('dist: detecta estilos y scripts en línea, otros orígenes y data:', () =>
 	assert.equal(problemasDeDist('a.html', '<link rel="preload" href="https://otro.example/f.woff2">').length, 1);
 	assert.deepEqual(problemasDeDist('a.html', '<a href="https://wa.me/x" rel="noopener">y</a><link rel="canonical" href="https://matiasormeno.com.ar/">'), []);
 	assert.equal(problemasDeDist('a.css', 'a{background:url(data:image/png;base64,AAA)}').length, 1);
+	// Datos estructurados: un bloque de datos (JSON válido, sin `<`) no es un script que se ejecute; cualquier otro script en línea sigue fallando.
+	assert.deepEqual(problemasDeDist('a.html', '<script type="application/ld+json">{"@type":"Person","name":"A"}</script>'), []);
+	assert.equal(problemasDeDist('a.html', '<script type="application/ld+json">no es json</script>').length > 0, true);
+	assert.equal(problemasDeDist('a.html', '<script type="application/ld+json">{"a":"</script><script>x()</script>"}</script>').length > 0, true);
+	assert.equal(problemasDeDist('a.html', '<script>alert(1)</script>').length > 0, true);
 });
 
 test('dist: un <script> solo se acepta si es externo y del mismo origen, sin contenido en línea', () => {

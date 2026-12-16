@@ -20,6 +20,8 @@ const casos = (sufijo: Sufijo) =>
 		loader: glob({ pattern: '**/*.md', base: carpeta('casos', sufijo) }),
 		schema: z.object({
 			titulo: z.string(),
+			// Título de la pestaña y de la vista previa cuando el título del caso no entra en 60 caracteres con « | Matías Ariel Ormeño».
+			tituloPagina: z.string().max(38).optional(),
 			// Página de caso (v5): cuántas palabras del título van en el cartel pesado de la tapa; el resto, en liviano.
 			// Sin dato, una (v5/interiores/caso.ts).
 			corte: z.number().int().min(1).optional(),

@@ -1,5 +1,7 @@
 ---
 titulo: "Partes diarios, flota y asistencia en un solo sistema"
+# Título de la pestaña y de la vista previa: con « | Matías Ariel Ormeño» tiene que quedar en 60 caracteres o menos.
+tituloPagina: "Partes diarios, flota y asistencia"
 resumen: "Una web administrativa y dos apps móviles, una de logística y otra de asistencia, para sacar la operación diaria de los correos y las planillas."
 caminos: [logistica, tecnico]
 corte: 5
@@ -8,7 +10,7 @@ estado: publicado
 resultadoCorto: "En uso diario desde el primer semestre de 2026: partes cargados en la app, en lugar de enviarse por correo."
 uso: "Diario, desde el primer semestre de 2026"
 contexto: "Empresa de seguridad privada de San Juan"
-rol: "Diseño, dirección y verificación"
+rol: "Diseño, desarrollo y verificación"
 lineaObra: "En uso diario desde el primer semestre de 2026, en una empresa de seguridad privada de San Juan."
 resultado:
   cifra: "Partes cargados en la app"
@@ -16,7 +18,6 @@ resultado:
   medicion: "Antes llegaban a la oficina con días de demora; hoy se cargan con lista de control, kilómetros y fotos. Comparación con el trabajo anterior, sin medición en números."
 autoria:
   yo: "Decidí qué módulos tenía el sistema, qué hace cada uno y cómo se usan. Propuse cómo se reparten los permisos y la gerencia lo aprobó."
-  ia: "Concebido, diseñado y dirigido por mí; desarrollado con IA, pruebas incluidas."
   verificacion: "Probé las apps en el celular y después las probaron quienes las iban a usar. Revisé qué casos cubrían las pruebas automáticas. Al asistente con IA lo probé con casos de acceso indebido, como un usuario que pide un dato que no le corresponde ver."
 ---
 
@@ -37,7 +38,7 @@ Un sistema con un único servidor y tres puntos de acceso: una web administrativ
 - **Asistencia** con verificación de ubicación desde el celular.
 - **Acceso y permisos:** ingreso con doble factor, permisos por rol y registro de quién hizo qué y cuándo.
 - **Asistente con IA** con consultas propias que filtran los datos según el rol de quien pregunta.
-- **Tecnologías:** React en la web, Flutter en las apps, y Node.js con PostgreSQL en el servidor.
+- **Tecnologías:** React en la web, apps móviles multiplataforma, y Node.js con PostgreSQL en el servidor.
 
 ## Estado y resultado
 

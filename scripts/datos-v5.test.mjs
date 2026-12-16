@@ -10,7 +10,7 @@ test('v5/datos: nombre, titular, bajada y minas conservan sus valores', () => {
 	assert.equal(v5.titular, 'Desarrollo de software y automatización con IA');
 	assert.equal(
 		v5.bajadaPortada,
-		'Diseño automatizaciones para el área administrativa, dirijo su desarrollo con IA y las verifico con pruebas automáticas.',
+		'Construyo herramientas internas, integraciones y automatizaciones, y las verifico con pruebas automáticas.',
 	);
 	assert.deepEqual([...v5.minas], ['Vicuña', 'Veladero', 'Pachón']);
 });

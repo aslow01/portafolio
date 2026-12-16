@@ -1,8 +1,10 @@
 ---
 // Camino técnico e IA, web v5.
-// Es la ficha 02 abierta y suelta («fija»): once páginas en horizontal, cada una a una pantalla.
-// 1 Tapa · 2 El caso · 3 Cómo trabajo · 4 Mi parte · 5 Cómo se verificó · 6 Circuito · 7 Prueba: el centavo ·
-// 8 Prueba: el día · 9 Método · 10 Laboratorio · 11 Traductor (las piezas propias, al final: las páginas 2 a 8 cuentan el caso en orden).
+// Es la ficha 02 abierta y suelta («fija»), y se lee en UNA página con desplazamiento (clase `una-pagina`, puesta por <Ficha apilada>):
+// las secciones van una debajo de la otra, sin paginador, y la tapa lleva un índice de anclas (<IndiceDePagina>).
+// Orden: Tapa · El caso · Mi parte · Cómo se verificó · Circuito · Prueba: el centavo · Prueba: el día · Cómo trabajo ·
+// Infraestructura y estudios · Método · Laboratorio · (Traductor, oculto) · Webs freelance. Cada sección lleva su `id`
+// (#el-caso, #que-hice-yo…): las direcciones y anclas de siempre siguen valiendo.
 // Los demás casos de estudio se alcanzan por una sola entrada, «Casos de estudio» (/casos/).
 // Los textos y las cifras salen de src/content y src/lib (nada se escribe acá si ya está allá);
 // lo que se arma a partir de ellos está en src/v5/fichas/tecnico-datos.ts. Cada página lleva su `id` (#el-caso…): con
@@ -11,6 +13,7 @@
 import BaseV5 from '../layouts/BaseV5.astro';
 import EnlaceArchivo from '../v5/EnlaceArchivo.astro';
 import Ficha from '../v5/Ficha.astro';
+import IndiceDePagina from '../v5/IndiceDePagina.astro';
 import Lomos from '../v5/Lomos.astro';
 import CartaAtras from '../v5/CartaAtras.astro';
 import Pagina from '../v5/Pagina.astro';
@@ -18,7 +21,7 @@ import '../styles/v5/cartas.css';
 import '../v5/fichas/tecnico-comun.css';
 import { circuitoDe } from '../lib/circuito.ts';
 import { esDeCamino, filasAutoria, obraPrincipal } from '../lib/contenido.ts';
-import { cvDe, cvEnEspanol } from '../lib/datos-pendientes.ts';
+import { cvDe, cvEnEspanol, cvInfraestructuraDe } from '../lib/datos-pendientes.ts';
 import { demoVisible, esPublicable, soloPublicable } from '../lib/estados.ts';
 import { demosParaInventario } from '../lib/demo-n8n.ts';
 import { inventarioPublicado, textoEstadoDemo } from '../lib/presentacion.ts';
@@ -37,7 +40,6 @@ import {
 	jornada,
 	lecturasRelojDe,
 	rotulosJornadaDe,
-	leyendaTira,
 	marcasReloj,
 	nombrePaso,
 } from '../v5/fichas/tecnico-datos';
@@ -45,8 +47,9 @@ import {
 const idioma = idiomaDe(Astro.currentLocale);
 const t = traductor(idioma);
 const cv = cvDe(idioma);
+const cvInfra = cvInfraestructuraDe(idioma);
 const circuitoLector = circuitoDe(idioma);
-const { comoTrabajo, enfasisComoTrabajo, estudiosActuales, bajadaPortada, busco } = textosSitio(idioma);
+const { comoTrabajo, enfasisComoTrabajo, estudiosActuales, bajadaPortada, busco, infraestructura, programaCyber } = textosSitio(idioma);
 const casosCentavo = casosCentavoDe(idioma);
 const lecturasReloj = lecturasRelojDe(idioma);
 const rotulosJornada = rotulosJornadaDe(idioma);
@@ -100,16 +103,28 @@ const demoVivaLector = demoLector?.data.estado === 'en-vivo' && demoLector.data.
 const repoLector = demoLector?.data.repo;
 const repoFlota = demoFlota?.data.repo;
 const ticks = marcasReloj();
+
+// El índice de la tapa: una solapa por bloque de la página, en el orden en que se leen (cada una lleva al id de su <Pagina>).
+// «Circuito y pruebas» abre el bloque del circuito; la prueba del centavo y la del día siguen debajo, con su propio ancla.
+const indice = [
+	obra && { id: 'el-caso', texto: t('El caso', 'The case') },
+	obra && filas.length > 0 && { id: 'que-hice-yo', texto: t('Mi parte', 'My part') },
+	obra && controles.length > 0 && { id: 'como-se-verifico', texto: t('Cómo se verificó', 'How it was verified') },
+	demoLector && { id: 'circuito', texto: t('Circuito y pruebas', 'Flow and tests') },
+	{ id: 'como-trabajo', texto: t('Cómo trabajo', 'How I work') },
+	piezas.length > 0 && { id: idDePieza(piezas[0]), texto: t('Herramientas propias', 'My own tools') },
+	independientes.length > 0 && { id: 'independiente', texto: t('Webs freelance', 'Freelance sites') },
+].filter(Boolean) as { id: string; texto: string }[];
 ---
 
 <BaseV5
 	titulo={t('Desarrollo e IA', 'Software and AI')}
 	imagenSocial="tecnico"
-	descripcion={`${t('Desarrollo de software y automatización con IA', 'Software development and AI automation')}${inventario ? `: ${inventario}` : ''}.`}
+	descripcion={`${t('Desarrollo de software y automatización con IA', 'Software development and automation with AI')}${inventario ? `: ${inventario}` : ''}.`}
 	saltar={{ href: '#t-tecnico', texto: t('Saltar al contenido', 'Skip to content') }}
 >
 	<main>
-		<Ficha id="tecnico" fija>
+		<Ficha id="tecnico" fija apilada>
 			<!-- 1 · Tapa -->
 			<Pagina id="tapa" titulo={t('Tapa', 'Cover')} tapa>
 				{
@@ -126,24 +141,21 @@ const ticks = marcasReloj();
 					{
 						cv.tecnico && (
 							<a class="boton baja" href={cv.tecnico.archivo} download>
-								{t('Descargar el CV de desarrollo', 'Download the software CV')}{cvEnEspanol('tecnico', idioma) && ' (Spanish)'}<span class="solo-lector">: {cv.tecnico.detalle}</span>
+								<span class="etq"><span class="largo">{t('Descargar el ', 'Download the ')}</span>{t('CV de desarrollo', 'software CV')}{cvEnEspanol('tecnico', idioma) && ' (Spanish)'}</span><span class="solo-lector">: {cv.tecnico.detalle}</span>
+							</a>
+						)
+					}
+					{
+						cvInfra && (
+							<a class="enlace baja cv-infra" href={cvInfra.archivo} download>
+								<span class="etq"><span class="largo">{t('Descargar el ', 'Download the ')}</span>{t('CV de infraestructura', 'infrastructure CV')}</span><span class="solo-lector">: {cvInfra.detalle}</span>
 							</a>
 						)
 					}
 					<EnlaceArchivo total={todos.length} />
 					<a class="enlace" href={mailto()}>{t('Escribir por correo', 'Send an email')}</a>
 				</div>
-				{
-					demoLector && (
-						<figure class="tira" aria-labelledby="cap-tira">
-							<span class="viaja" aria-hidden="true" />
-							<ol aria-hidden="true">
-								{circuitoLector.map((p, i) => <li class:list={['num', { cinco: p.acercamiento, persona: p.persona }]}>{i + 1}</li>)}
-							</ol>
-							<figcaption id="cap-tira">{leyendaTira(circuitoLector, idioma)}</figcaption>
-						</figure>
-					)
-				}
+				<IndiceDePagina items={indice} rotulo={t('En esta página', 'On this page')} />
 			</Pagina>
 
 			<!-- 2 · El caso -->
@@ -186,26 +198,12 @@ const ticks = marcasReloj();
 				)
 			}
 
-			<!-- 3 · Cómo trabajo -->
-			<Pagina id="como-trabajo" titulo={t('Cómo trabajo', 'How I work')}>
-				<h2 class="pg-sub">{t('Cómo trabajo', 'How I work')}</h2>
-				<p class="principio">{partesPrincipio.map((p) => (enfasis.includes(p) ? <em>{p}</em> : p))}</p>
-				<div class="parrafos der">
-					{resto.map((f) => <p>{f}</p>)}
-				</div>
-				<dl class="datos">
-					<div class="con-datos"><dt class="rotulo">{t('Con', 'With')}</dt><dd>{tecnologias.join(' · ')}</dd></div>
-					<div><dt class="rotulo">{t('Estudios', 'Studies')}</dt><dd>{estudiosActuales}</dd></div>
-				</dl>
-			</Pagina>
-
 			<!-- 4 · Mi parte -->
 			{
 				obra && filas.length > 0 && (
 					<Pagina id="que-hice-yo" titulo={t('Mi parte', 'My part')}>
-							<h2 class="pg-sub">{t('Mi parte', 'My part')} <span class="resto">{t('y autoría', 'and authorship')}</span></h2>
-							<div class="quien">
-								<p class="rotulo">{t('Mi parte', 'My part')}</p>
+						<h2 class="pg-sub">{t('Mi parte', 'My part')}</h2>
+						<div class="quien">
 							<p>{flujo ? flujo.antes : autoria?.yo}</p>
 						</div>
 						{
@@ -303,7 +301,7 @@ const ticks = marcasReloj();
 								))
 							}
 						</div>
-						<p class="autoria-p">{pruebaCentavo.autoria}</p>
+						{pruebaCentavo.autoria && <p class="autoria-p">{pruebaCentavo.autoria}</p>}
 						<div class="acciones pg-pie">
 							<button class="ver-codigo" type="button" data-hoja="hoja-centavo" hidden>{t('Ver la prueba completa', 'See the full test')}</button>
 							{
@@ -354,7 +352,7 @@ const ticks = marcasReloj();
 								{lecturasReloj.map((l) => <span><b>{l.hora}</b> {l.texto}</span>)}
 							</figcaption>
 						</figure>
-						<p class="autoria-p">{pruebaDia.autoria}</p>
+						{pruebaDia.autoria && <p class="autoria-p">{pruebaDia.autoria}</p>}
 						<div class="acciones pg-pie">
 							<button class="ver-codigo" type="button" data-hoja="hoja-dia" hidden>{t('Ver la prueba completa', 'See the full test')}</button>
 							{
@@ -377,12 +375,38 @@ const ticks = marcasReloj();
 				)
 			}
 
+			<!-- 3 · Cómo trabajo -->
+			<Pagina id="como-trabajo" titulo={t('Cómo trabajo', 'How I work')}>
+				<h2 class="pg-sub">{t('Cómo trabajo', 'How I work')}</h2>
+				<p class="principio">{partesPrincipio.map((p) => (enfasis.includes(p) ? <em>{p}</em> : p))}</p>
+				<div class="parrafos der">
+					{resto.map((f) => <p>{f}</p>)}
+				</div>
+				<dl class="datos">
+					<div class="con-datos"><dt class="rotulo">{t('Con', 'With')}</dt><dd>{tecnologias.join(' · ')}</dd></div>
+				</dl>
+			</Pagina>
+
+			<!-- 3 bis · Infraestructura y estudios (era el final de «Cómo trabajo»: con la línea de infraestructura y la verificación de Anthropic la página no entraba en el celular) -->
+			<Pagina id="infraestructura" titulo={t('Infraestructura', 'Infrastructure')}>
+				<h2 class="pg-sub">{t('Infraestructura y estudios', 'Infrastructure and studies')}</h2>
+				<dl class="datos der">
+					<div class="infra">
+						<dt class="rotulo">{t('Infraestructura', 'Infrastructure')}</dt>
+						<dd>{infraestructura}</dd>
+						<dd class="cyber">{programaCyber}</dd>
+					</div>
+					<div><dt class="rotulo">{t('Estudios', 'Studies')}</dt><dd>{estudiosActuales}</dd></div>
+				</dl>
+			</Pagina>
+
 			<!-- 9 a 11 · Las piezas propias: Método, Laboratorio y Traductor, una carta grande cada una, con su carta de atrás -->
 			{
 				piezas.map((p, i) => {
 					const estilo = estiloDePieza(i);
 					return (
 						<Pagina id={idDePieza(p)} titulo={p.pagina}>
+							{i === 0 && <p class="rotulo grupo-piezas">{t('Herramientas propias', 'My own tools')}</p>}
 							<div class:list={['carta-grande', estilo.grande, { 'con-tras': p.filas.length > 0 }, 'der']}>
 								<p class="rotulo">{t('Proyecto', 'Project')} · {textoEstadoDemo(p.estado, idioma)}</p>
 								<h2 class:list={['titulo-proyecto', p.tamanoTitulo]}>{p.titulo}</h2>
@@ -401,15 +425,16 @@ const ticks = marcasReloj();
 			<!-- 11 · Trabajo independiente: referencias anónimas (sin dirección ni captura) y, con permiso del cliente, sitios completos (sin ninguno visible, esta página no existe) -->
 			{
 				independientes.length > 0 && (
-					<Pagina id="independiente" titulo={t('Independiente', 'Independent')}>
-						<p class="rotulo">{vistaPrevia ? t('Vista previa · datos ficticios', 'Preview · fictitious data') : t('Sitios para clientes', 'Client websites')}</p>
-						<h2 class="pg-sub">{t('Trabajo independiente', 'Independent work')}</h2>
+					<Pagina id="independiente" titulo={t('Webs freelance', 'Freelance sites')}>
+						<p class="rotulo">{vistaPrevia ? t('Vista previa · datos ficticios', 'Preview · fictitious data') : t('Trabajo independiente · anonimizado', 'Freelance work · anonymized')}</p>
+						<h2 class="pg-sub">{t('Webs para clientes (freelance)', 'Client websites (freelance)')}</h2>
 						<p class="texto indep-nota">{introIndependiente(independientes, idioma)}</p>
 						<ul class="indep ancho">
 							{
 								resumen && (
 									<li class="indep-carta indep-resumen">
 										<h3 class="indep-titulo">{resumen.principal}</h3>
+										{resumen.detalle && <p class="indep-texto">{resumen.detalle}</p>}
 										{resumen.rubros.length > 0 && <p class="indep-rubros">{resumen.rubros.join(' · ')}</p>}
 									</li>
 								)
@@ -459,14 +484,12 @@ const ticks = marcasReloj();
 	/* ---------- Disposición: más ancha que la de la portada (tecnico.css) ---------- */
 	@media (min-width: 1024px), (orientation: landscape) and (max-height: 520px) and (min-width: 640px) {
 		.f-tecnico.fija .pg { column-gap: 40px; }
-		.f-tecnico.fija .tapa .tira { align-self: end; }
 		.f-tecnico.fija .pg > .der { grid-row: 1 / span 8; }
 		.f-tecnico.fija .pg-sub { font-size: min(5.6vw, 11svh); }
 		/* Tapa: título y bajada a la izquierda, las tres acciones (CV, «Casos de estudio» y correo) en columna a la derecha y
 		   el circuito abajo, a todo el ancho */
 		.f-tecnico.fija .tapa .pg > .acciones { grid-column: 8 / 13; grid-row: 2 / span 2; align-self: end; flex-direction: column; align-items: flex-start; gap: 6px; }
 		.f-tecnico.fija .tapa .pg > .con-tec { grid-column: 1 / 8; grid-row: 4; }
-		.f-tecnico.fija .tapa .pg > .tira { grid-column: 1 / 13; grid-row: 6; }
 		/* La invitación del asistente (consulta.css) tenía la fila 4, la misma de «Con:», y las dos se encimaban. Ahora cada una tiene
 		   la suya: «Con:» en la 4 y las preguntas arriba de la 5, que es la que absorbe el alto sobrante (la 1fr, que puede encogerse:
 		   si no entra, el script esconde la invitación y no hace desplazar la tapa). El circuito baja a la 6. */
@@ -484,10 +507,18 @@ const ticks = marcasReloj();
 	@media (orientation: landscape) and (max-height: 520px) and (min-width: 640px) {
 		.f-tecnico.fija .tapa .pg { grid-template-rows: auto auto auto auto auto; align-content: start; }
 		.f-tecnico.fija .tapa .pg > .acciones { grid-row: 1 / span 4; align-self: center; }
-		.f-tecnico.fija .tapa .pg > .tira { grid-row: 5; padding-top: 22px; }
 	}
-	/* Angosto (menos de 360 px): la bajada de la tapa baja un punto para que las tres acciones entren */
+	/* Celular en vertical: la tapa lleva una acción más (el CV de infraestructura). El título cabe en una línea («Desarrollo e IA»), los
+	   bloques se juntan un poco y las acciones no dejan aire entre filas (cada una ya mide 44 px) para que entre en la pantalla. */
+	@media (max-width: 767px) and (orientation: portrait) {
+		.f-tecnico.fija .tapa .h1-t .resto { display: inline; }
+		.f-tecnico.fija .tapa .pg { gap: 10px; }
+		.f-tecnico.fija .tapa .acciones { row-gap: 0; }
+	}
+	/* Angosto (menos de 360 px): la bajada de la tapa baja un punto para que las tres acciones entren. «Descargar el » sale de la vista de
+	   los dos botones de CV (como en la ficha de la portada) y queda en su nombre accesible («Descargar el CV de desarrollo: PDF · …»). */
 	@media (max-width: 359px) {
+		.f-tecnico.fija .tapa .acciones .largo { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 		.f-tecnico.fija .tapa .pg-lead { font-size: 17px; }
 		/* En inglés el titular y la bajada son más largos: más chicos para que la tapa entre a 320 px */
 		:lang(en) .f-tecnico.fija .tapa .pg-lead { font-size: 15.5px; line-height: 1.35; }
@@ -509,35 +540,6 @@ const ticks = marcasReloj();
 	.f-tecnico .h1-t { font-size: clamp(46px, 13.2vw, 150px); margin-left: -0.04em; }
 	.f-tecnico .h1-t .resto { display: block; font-weight: 300; letter-spacing: -0.02em; text-wrap: balance; font-size: 0.62em; line-height: 0.92; margin-top: 0.06em; }
 	.f-tecnico .h1-t:focus { outline: none; }
-
-	/* --- Tapa: el circuito de una factura, siete solapas; la ficha viaja de la 1 a la 7 --- */
-	.f-tecnico .tira { position: relative; margin-top: auto; padding-top: 34px; }
-	.f-tecnico .tira ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; border-bottom: 3px solid var(--claro); }
-	.f-tecnico .tira li { height: clamp(54px, 11svh, 110px); display: flex; align-items: center; padding: 0 0 8px 8px; background: var(--oscuro); color: var(--claro); clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 100%, 0 100%); font-size: 19px; }
-	.f-tecnico .tira li.cinco { background: var(--luz); }
-	.f-tecnico .tira li.persona { background: var(--claro); color: var(--azurita); }
-	.f-tecnico .viaja { position: absolute; left: 0; top: 0; width: calc((100% - 24px) / 7); height: 30px; display: flex; justify-content: center; transform: translateX(calc(600% + 24px)); }
-	.f-tecnico .viaja::before { content: ''; width: 22px; height: 28px; background: var(--claro); clip-path: polygon(0 0, 65% 0, 100% 28%, 100% 100%, 0 100%); }
-	.f-tecnico .viva .viaja { animation: tec-viaja 2400ms backwards 500ms; }
-	@keyframes tec-viaja {
-		0% { transform: translateX(0); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); }
-		14% { transform: translateX(calc(100% + 4px)); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); }
-		28% { transform: translateX(calc(200% + 8px)); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); }
-		42% { transform: translateX(calc(300% + 12px)); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); }
-		56% { transform: translateX(calc(400% + 16px)); }
-		62% { transform: translateX(calc(400% + 16px)) translateY(-5px); }
-		68% { transform: translateX(calc(400% + 16px)); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); }
-		82% { transform: translateX(calc(500% + 20px)); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); }
-		100% { transform: translateX(calc(600% + 24px)); }
-	}
-	.f-tecnico .tira li { --k: 0; }
-	.f-tecnico .tira li:nth-child(2) { --k: 1; } .f-tecnico .tira li:nth-child(3) { --k: 2; } .f-tecnico .tira li:nth-child(4) { --k: 3; }
-	.f-tecnico .tira li:nth-child(5) { --k: 4; } .f-tecnico .tira li:nth-child(6) { --k: 5; } .f-tecnico .tira li:nth-child(7) { --k: 6; }
-	.f-tecnico .viva .tira li { animation: tec-sube-solapa 600ms var(--rebote) backwards calc(var(--k) * 60ms); }
-	.f-tecnico .viva .tira li.persona { animation: tec-sube-solapa 600ms var(--rebote) backwards 360ms, tec-levanta 500ms var(--rebote) 2850ms; }
-	@keyframes tec-sube-solapa { from { transform: translateY(100%); } }
-	@keyframes tec-levanta { 50% { transform: translateY(-8px); } }
-	.f-tecnico .tira figcaption { margin-top: 10px; font-size: 14px; color: var(--texto-2); }
 
 	/* --- Mi parte: el flujo en escalera --- */
 	.f-tecnico .escalera { display: grid; gap: 4px; }
@@ -609,12 +611,15 @@ const ticks = marcasReloj();
 
 	/* --- Cómo trabajo --- */
 	.f-tecnico .principio { font-family: var(--f-cartel); font-stretch: 85%; font-weight: 600; font-size: clamp(27px, 7.4vw, 48px); line-height: 1.06; letter-spacing: -0.015em; max-width: 20ch; text-wrap: balance; }
-	.f-tecnico .principio em { font-style: normal; background: var(--claro); color: var(--azurita); padding: 0 0.12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+	.f-tecnico .principio em { font-style: normal; background: var(--claro); color: var(--azurita); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 	.f-tecnico .viva .principio em { animation: tec-subraya 700ms var(--sale) backwards 400ms; }
 	.f-tecnico .viva .principio em + em { animation-delay: 750ms; }
 	@keyframes tec-subraya { from { background: transparent; color: var(--claro); } }
 	.f-tecnico .parrafos { display: grid; gap: 10px; }
 	.f-tecnico .parrafos p { font-size: 16px; line-height: 1.45; max-width: 44ch; }
+	/* La página «Infraestructura y estudios»: la línea de infraestructura en cartel, y la verificación de Anthropic debajo, en texto corriente (es el dato menor) */
+	.f-tecnico .datos .infra { gap: 8px; }
+	.f-tecnico .datos .infra dd.cyber { font-family: var(--f-texto); font-stretch: 100%; font-weight: 400; font-size: 16px; line-height: 1.45; max-width: 52ch; color: var(--texto-2); text-wrap: pretty; }
 
 	/* --- Pruebas: los casos literales y el reloj del cambio de día; el código, a un toque, en una hoja --- */
 	.f-tecnico .casos { display: grid; grid-template-columns: auto auto 1fr; align-items: center; column-gap: 12px; container-type: inline-size; }
@@ -668,10 +673,6 @@ const ticks = marcasReloj();
 
 	@media (min-width: 1024px) {
 		.f-tecnico .h1-t { font-size: min(8vw, 15svh); grid-column: 1 / 11; }
-		.f-tecnico .tira { grid-column: 1 / 13; padding-top: 42px; }
-		.f-tecnico .tira li { height: 64px; font-size: 22px; padding-left: 18px; }
-		.f-tecnico .viaja { height: 34px; }
-		.f-tecnico .viaja::before { width: 26px; height: 32px; }
 		.f-tecnico .pg > .circuito { grid-column: 1 / 13; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: 48px; row-gap: 12px; }
 		.f-tecnico .circuito .pasos-lista { grid-column: 1 / -1; max-width: 760px; }
 		.f-tecnico .reloj { width: min(320px, 46svh); }
@@ -685,14 +686,11 @@ const ticks = marcasReloj();
 		.f-tecnico .parrafos p { font-size: 15px; }
 		.f-tecnico .escalera li { min-height: 36px; }
 		.f-tecnico .quien p { font-size: 15px; }
-		.f-tecnico .tira li { height: 46px; }
-		.f-tecnico .tira figcaption { margin-top: 6px; }
 		.f-tecnico .controles li { padding: 8px 0; }
 		.f-tecnico .controles p { font-size: 15px; }
 	}
 	/* 320 px de ancho (el texto de los controles es el del contenido, más largo que el del prototipo) */
 	@media (max-width: 359px) {
-		.f-tecnico .tira li { height: 40px; }
 		.f-tecnico .controles li { grid-template-columns: 34px 1fr; gap: 8px; }
 		.f-tecnico .controles li::before { font-size: 38px; }
 		.f-tecnico .regla-caso { font-size: 22px; }
@@ -700,8 +698,6 @@ const ticks = marcasReloj();
 	@media (orientation: landscape) and (max-height: 520px) {
 		.f-tecnico .reloj { width: min(200px, 52svh); }
 		.f-tecnico .h1-t { font-size: min(7vw, 13svh); }
-		.f-tecnico .tira { padding-top: 26px; }
-		.f-tecnico .tira li { height: 44px; font-size: 17px; }
 		.f-tecnico .sub-t { font-size: 26px; }
 		.f-tecnico .sub-vista { padding: 12px 14px; }
 		.f-tecnico .caso-p .imp { font-size: 24px; }
@@ -721,11 +717,91 @@ const ticks = marcasReloj();
 	.f-tecnico .indep-titulo { font-family: var(--f-cartel); font-stretch: 85%; font-weight: 700; font-size: 24px; line-height: 1.08; letter-spacing: -0.01em; text-wrap: balance; }
 	.f-tecnico .indep-texto { font-size: 16px; line-height: 1.42; }
 	.f-tecnico .indep-stack { font-family: var(--f-mono); font-size: 14px; color: var(--texto-2); }
+	/* Apaisado: la página «Infraestructura y estudios» (línea en cartel, verificación y estudios) entra con los datos un escalón más chicos */
+	@media (orientation: landscape) and (max-height: 520px) {
+		.f-tecnico .datos dd { font-size: 17px; }
+		.f-tecnico .datos .infra dd.cyber { font-size: 14px; line-height: 1.35; }
+		.f-tecnico .datos > div { padding: 6px 0 8px; }
+	}
+	/* 320 px: la carta del resumen (cuatro sitios) y la nota entran en la pantalla sin desplazar la página */
+	@media (max-width: 359px) {
+		.f-tecnico .indep-nota { font-size: 16px; line-height: 1.35; }
+		.f-tecnico .indep-carta { padding: 12px 14px; gap: 6px; }
+		.f-tecnico .indep-titulo { font-size: 20px; }
+		.f-tecnico .indep-texto { font-size: 15px; line-height: 1.38; }
+		.f-tecnico .indep-stack { font-size: 13px; }
+	}
 	/* Las referencias van en una sola tarjeta que ocupa todo el ancho: conteos arriba, rubros abajo */
 	.f-tecnico .indep-resumen { grid-column: 1 / -1; }
 	.f-tecnico .indep-resumen .indep-titulo { font-size: 28px; }
 	.f-tecnico .indep-rubros { font-family: var(--f-mono); font-size: 16px; line-height: 1.4; color: var(--texto-2); }
 	@media (min-width: 1024px) {
 		.f-tecnico .indep { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	}
+	/* ---------- Se lee en UNA página (`una-pagina`, sistema.css): las secciones van una debajo de la otra ---------- */
+	/* Menos aire entre secciones y títulos un escalón más chicos: son varias por pantalla, no una pantalla cada una. */
+	.f-tecnico.una-pagina .pagina { padding-top: 28px; padding-bottom: 32px; }
+	.f-tecnico.una-pagina .pagina.tapa { padding-top: 18px; }
+	.f-tecnico.una-pagina .pg-sub { font-size: clamp(36px, 10.4vw, 64px); }
+	@media (min-width: 1024px), (orientation: landscape) and (max-height: 520px) and (min-width: 640px) {
+		.f-tecnico.una-pagina .pagina { padding-top: 40px; padding-bottom: 44px; }
+		.f-tecnico.una-pagina .pagina.tapa { padding-top: 28px; }
+		.f-tecnico.una-pagina .pg { row-gap: 14px; }
+		.f-tecnico.una-pagina .pg-sub { font-size: min(5vw, 68px); }
+		/* La pieza de la derecha acompaña a las primeras filas del texto, no a ocho: las filas vacías sumaban su separación */
+		.f-tecnico.una-pagina .pagina:not(.tapa) .pg > .der { grid-row: 1 / span 3; align-self: start; }
+		.f-tecnico.una-pagina .pagina:not(.tapa) .pg > .acciones { grid-column: 1 / 7; }
+	}
+	/* El código de las pruebas y las acciones no necesitan alto de pantalla */
+	.f-tecnico.una-pagina .pg-pie { margin-top: 0; }
+	/* Los pasos del circuito: la sub-vista ya no se estira hasta el pie de la pantalla */
+	.f-tecnico.una-pagina .circuito { flex: none; }
+	.f-tecnico.una-pagina .sub-vista { flex: none; }
+
+	/* Herramientas propias: tres cartas, una por sección, a la mitad del alto que tenían (no a toda la pantalla) y con el rótulo del grupo
+	   ARRIBA de la primera. En escritorio la carta pasa a dos columnas (el título a la izquierda, los textos a la derecha); en celular
+	   baja el título y se aprieta el aire. */
+	.f-tecnico.una-pagina .grupo-piezas { margin-bottom: -4px; }
+	.f-tecnico.una-pagina .pagina .pg > .carta-grande { height: auto; min-height: 0; margin-top: 30px; padding: 14px 16px 16px; gap: 6px; }
+	.f-tecnico.una-pagina .pagina .pg > .carta-grande.con-tras { margin-top: 44px; }
+	.f-tecnico.una-pagina .titulo-proyecto, .f-tecnico.una-pagina .titulo-proyecto.largo, .f-tecnico.una-pagina .titulo-proyecto.mas-largo { margin-top: 0; font-size: clamp(32px, 10.5cqi, 60px); }
+	.f-tecnico.una-pagina .carta-grande.con-tras { display: flex; }
+	.f-tecnico.una-pagina .carta-grande .carta-textos { gap: 6px; }
+	.f-tecnico.una-pagina .carta-grande .carta-textos p { font-size: 15px; line-height: 1.35; }
+	@media (min-width: 1024px), (orientation: landscape) and (max-height: 520px) and (min-width: 640px) {
+		/* `.der` (la columna 8–13 de las piezas de las otras secciones) no vale acá: la carta va centrada y el rótulo, sobre ella */
+		.f-tecnico.una-pagina .pagina .pg > .carta-grande.der { grid-column: 2 / 12; grid-row: auto; align-self: start; padding: 20px 28px 22px; }
+		.f-tecnico.una-pagina .pagina .pg > .grupo-piezas { grid-column: 2 / 12; grid-row: 1; }
+		.f-tecnico.una-pagina .pagina .pg > .grupo-piezas + .carta-grande.der { grid-row: 2; }
+		.f-tecnico.una-pagina .carta-grande, .f-tecnico.una-pagina .carta-grande.con-tras {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+			grid-template-rows: auto 1fr;
+			column-gap: 32px;
+			row-gap: 8px;
+		}
+		.f-tecnico.una-pagina .carta-grande > .rotulo { grid-column: 1 / -1; }
+		.f-tecnico.una-pagina .carta-grande > .titulo-proyecto { grid-column: 1; align-self: end; font-size: clamp(34px, 6.4cqi, 76px); }
+		.f-tecnico.una-pagina .carta-grande > .carta-textos { grid-column: 2; align-self: end; margin-right: 0; }
+		.f-tecnico.una-pagina .carta-grande .carta-textos p { font-size: 17px; line-height: 1.4; max-width: 56ch; }
+		.f-tecnico.una-pagina .carta-grande > .tras[open] { grid-column: 1 / -1; }
+	}
+	/* La carta de atrás («Mi parte») abierta va en el flujo, debajo del frente, y la carta crece: no hay alto fijo que la contenga */
+	.f-tecnico.una-pagina .tras[open] { position: static; }
+	.f-tecnico.una-pagina .tras[open] > .tras-cara { position: static; min-height: 0; margin: 14px -20px -22px; }
+	.f-tecnico.una-pagina .carta-grande:has(> .tras[open]) .carta-textos .enlace { visibility: visible; }
+
+	/* «Cómo trabajo»: el resaltado de las dos frases no suma ancho (el relleno se cancela con el margen): sin huecos junto a la coma ni a la
+	   «y», y sin sangría al partirse en dos renglones. */
+	.f-tecnico .principio em { padding: 0 0.08em; margin: 0 -0.08em; }
+	/* Los rótulos de los botones de CV pueden partirse en renglones (zoom de 200 %, espaciado de texto 1.4.12, columna angosta): el botón
+	   crece en alto en vez de cortar el texto. `balance` reparte las dos líneas parejas, sin una palabra suelta. */
+	.f-tecnico.fija .tapa .acciones > a { max-width: 100%; }
+	.f-tecnico.fija .tapa .acciones .etq { text-wrap: balance; overflow-wrap: anywhere; }
+	.f-tecnico.fija .tapa .acciones .boton { padding-top: 6px; padding-bottom: 6px; }
+	@media (orientation: landscape) and (max-height: 520px) and (min-width: 640px) {
+		.f-tecnico.fija .tapa .pg { grid-template-rows: auto auto auto auto auto auto; }
+		.f-tecnico.fija .tapa .pg > .acciones { grid-column: 7 / 13; }
+		.f-tecnico.fija .tapa .pg > .indice-pg { grid-column: 1 / 13; grid-row: 5; }
 	}
 </style>

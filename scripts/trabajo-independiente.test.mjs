@@ -66,8 +66,7 @@ test('los textos de las referencias reales, exactos: no prometen nada que no se 
 		'Sitio web para un taller mecánico',
 		'Sitio web para un taller mecánico',
 		'Sitio web para un cliente del rubro de agricultura y riego',
-		'Sitio web para un cliente particular',
-	]);
+	]); // cuatro: la quinta (en curso) se sacó el 15/12/2026
 	// Nada de «productor» ni «agricultor»: Matías no puede sostener qué hace el cliente más allá del rubro.
 	for (const e of trabajosIndependientes) assert.doesNotMatch(JSON.stringify(e), /product|agricultor|farmer|grower/i, `${e.id}: afirma algo del cliente que no se sabe`);
 	for (const e of trabajosIndependientes) {
@@ -193,15 +192,20 @@ test('resumenReferencias: una sola línea con los conteos calculados y los rubro
 	assert.deepEqual(resumenReferencias(lista, 'es'), {
 		principal: 'Sitios web a medida para clientes particulares: 4 entregados y 1 en curso.',
 		rubros: ['Venta y logística', 'Taller mecánico (2)', 'Agricultura y riego'],
+		detalle:
+			'Hechos como trabajo independiente, 2023 – actualidad, con Astro y HTML y CSS propios. Me ocupé del diseño y el desarrollo, el dominio, el hosting y el correo, el mantenimiento y el SEO (Search Console).',
 	});
 	assert.deepEqual(resumenReferencias(lista, 'en'), {
 		principal: 'Custom websites for private clients: 4 delivered and 1 in progress.',
 		rubros: ['Sales and logistics', 'Auto repair shop (2)', 'Agriculture and irrigation'],
+		detalle:
+			'Built as freelance work, 2023 – present, with Astro and my own HTML and CSS. I handled the design and development, the domain, hosting and email, maintenance and SEO (Search Console).',
 	});
 	assert.equal(resumenReferencias([referencia()], 'es').principal, 'Sitios web a medida para clientes particulares: 1 entregado.');
 	const soloCurso = resumenReferencias([referencia({ estado: 'en-curso' })], 'es');
 	assert.equal(soloCurso.principal, 'Sitios web a medida para clientes particulares: 1 en curso.');
 	assert.deepEqual(soloCurso.rubros, [], '«en curso» no es un rubro');
+	assert.equal(soloCurso.detalle, '', 'sin sitios entregados no se dice qué se hizo');
 });
 
 test('resumenReferencias sobre los datos reales: cuenta lo que hay y no inventa rubros', () => {

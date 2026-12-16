@@ -25,8 +25,8 @@ export interface Telefono {
  *  `_publica` de cv/pdf/ van a public/cv/; las privadas nunca. Con `null` la página no muestra el botón de descarga.
  *  Si se cambia un PDF, el detalle se actualiza con sus páginas y su peso (scripts/cv.test.mjs lo comprueba). */
 export const cv: Record<'logistica' | 'tecnico', CvPdf | null> = {
-	logistica: { archivo: '/cv/matias-ormeno-cv-logistica.pdf', detalle: 'PDF · 2 páginas · 93 KB' },
-	tecnico: { archivo: '/cv/matias-ormeno-cv-tecnico.pdf', detalle: 'PDF · 1 página · 75 KB' },
+	logistica: { archivo: '/cv/matias-ormeno-cv-logistica.pdf', detalle: 'PDF · 2 páginas · 92 KB' },
+	tecnico: { archivo: '/cv/matias-ormeno-cv-tecnico.pdf', detalle: 'PDF · 1 página · 76 KB' },
 };
 
 /**
@@ -34,7 +34,7 @@ export const cv: Record<'logistica' | 'tecnico', CvPdf | null> = {
  * Si algún camino volviera a apuntar al PDF en español, `cvEnEspanol` lo detecta y la página lo avisa («Spanish»).
  */
 export const cvEn: Record<'logistica' | 'tecnico', CvPdf | null> = {
-	logistica: { archivo: '/cv/matias-ormeno-cv-logistics-en.pdf', detalle: 'PDF · 2 pages · 93 KB' },
+	logistica: { archivo: '/cv/matias-ormeno-cv-logistics-en.pdf', detalle: 'PDF · 2 pages · 92 KB' },
 	tecnico: { archivo: '/cv/matias-ormeno-cv-technical-en.pdf', detalle: 'PDF · 1 page · 77 KB' },
 };
 
@@ -44,6 +44,14 @@ export const cvDe = (idioma: Idioma): Record<'logistica' | 'tecnico', CvPdf | nu
 /** ¿El PDF de ese camino está en español aunque la página sea la inglesa? (Entonces el botón lo dice: «Spanish».) */
 export const cvEnEspanol = (camino: 'logistica' | 'tecnico', idioma: Idioma): boolean =>
 	idioma === 'en' && cvEn[camino]?.archivo === cv[camino]?.archivo;
+
+/**
+ * El tercer CV, el de infraestructura (servidores, redes, CCTV y soporte): se ofrece en /tecnico/, junto al de desarrollo. Va aparte
+ * de `cv` y `cvEn` (que son uno por camino de la web); el detalle sale del PDF (scripts/cv.test.mjs lo comprueba).
+ */
+export const cvInfraestructura: CvPdf | null = { archivo: '/cv/matias-ormeno-cv-infraestructura.pdf', detalle: 'PDF · 1 página · 69 KB' };
+export const cvInfraestructuraEn: CvPdf | null = { archivo: '/cv/matias-ormeno-cv-infrastructure-en.pdf', detalle: 'PDF · 1 page · 69 KB' };
+export const cvInfraestructuraDe = (idioma: Idioma): CvPdf | null => (idioma === 'en' ? cvInfraestructuraEn : cvInfraestructura);
 
 /** Teléfono. Con `null` no se muestra la fila de contacto ni los botones "Llamar" y "WhatsApp". */
 export const telefono: Telefono | null = {

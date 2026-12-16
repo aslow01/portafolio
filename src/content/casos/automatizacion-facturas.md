@@ -1,6 +1,6 @@
 ---
 titulo: "Automatización de la carga de facturas"
-resumen: "Un cargador hecho a medida para la empresa, que concilia las facturas contra ARCA, controla cada comprobante antes de guardarlo y se detiene ante cualquier diferencia."
+resumen: "Un cargador a medida que concilia las facturas contra ARCA, controla cada comprobante antes de guardarlo y se detiene ante cualquier diferencia."
 caminos: [tecnico, logistica]
 orden: 2
 estado: publicado
@@ -8,7 +8,7 @@ resultadoCorto: "En uso diario: más de 2.000 comprobantes por mes."
 regla: "Se detiene ante cualquier diferencia, por mínima que sea. Nada se guarda sin aprobación humana."
 uso: "Diario, más de 2.000 comprobantes por mes"
 contexto: "Empresa de seguridad privada de San Juan"
-rol: "Diseño, dirección y verificación"
+rol: "Diseño, desarrollo y verificación"
 lineaObra: "En uso diario: más de 2.000 comprobantes por mes, en una empresa de seguridad privada de San Juan."
 resultado:
   cifra: "40 → 300+"
@@ -18,7 +18,6 @@ demo: lector-facturas
 destacado: true
 autoria:
   yo: "Analicé el problema con la gerencia y la contaduría, diseñé el flujo (conciliación, propuesta, aprobación, carga y control) y definí las reglas de control: qué se controla, cuándo frenar y qué decide siempre una persona."
-  ia: "Concebido y dirigido por mí; desarrollado con IA."
   verificacion: "El programa compara cada dato cargado con el comprobante, incluido el total contra ARCA al centavo, y se detiene ante cualquier diferencia. Al terminar busca de nuevo cada factura para confirmar que quedó guardada una sola vez. Nada se carga sin aprobación humana. Los criterios de control los fui definiendo al ver los resultados. Durante las primeras semanas comparé a mano todos los comprobantes cargados contra los originales."
 ---
 

@@ -1,5 +1,5 @@
 // Tests de los datos del circuito de una factura (src/lib/circuito.ts) y de cómo los dibuja la página /tecnico/ de la v5
-// (la tira de la tapa, la página «Circuito» y su acercamiento). Los de dist/ se saltean sin build. Node puro: npm test
+// (la página «Circuito» y su acercamiento). Los de dist/ se saltean sin build. Node puro: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -52,15 +52,15 @@ const dist = hayDist ? cargarDist() : undefined;
 const pasos = circuitoLector.map((_, i) => `paso-${i + 1}`);
 const ver = (t) => sinNbsp(t);
 
-test('dist: /tecnico/ dibuja un panel por paso (paso-1…paso-N), un botón que lleva a cada uno y siete solapas en la tira', conDist, () => {
+test('dist: /tecnico/ dibuja un panel por paso (paso-1…paso-N), un botón que lleva a cada uno y ya no lleva la tira del circuito en la tapa', conDist, () => {
 	const p = dist.paginas.get('/tecnico/');
 	const paneles = p.etiquetas.filter((e) => e.attrs.class?.split(/\s+/).includes('sub-vista')).map((e) => e.attrs.id);
 	assert.deepEqual(paneles, pasos);
 	const botones = p.etiquetas.filter((e) => e.nombre === 'button' && e.attrs['data-para'] !== undefined).map((e) => e.attrs['data-para']);
 	assert.deepEqual(botones, pasos, 'cada botón del circuito debe llevar a su panel, en orden');
-	const solapas = p.etiquetas.filter((e) => e.nombre === 'li' && e.attrs.class?.split(/\s+/).includes('num'));
-	assert.equal(solapas.length, circuitoLector.length, 'la tira de la tapa tiene una solapa por paso');
-	assert.equal(solapas.filter((e) => e.attrs.class.split(/\s+/).includes('persona')).length, 1, 'una sola solapa es de una persona');
+	// La tira 1–7 de la tapa se quitó (16/12/2026): sin paginador, parecía uno. El circuito vive en su sección.
+	assert.equal(p.etiquetas.filter((e) => e.attrs.class?.split(/\s+/).includes('tira')).length, 0, 'la tapa no lleva la tira del circuito');
+	assert.equal(botones.filter((_, i) => circuitoLector[i]?.persona).length, 1, 'un solo paso es de una persona');
 });
 
 test('dist: el texto de cada paso es el de circuito.ts, sin cambiar una palabra, y el acercamiento marca solo el último dígito', conDist, () => {
@@ -77,7 +77,7 @@ test('dist: el texto de cada paso es el de circuito.ts, sin cambiar una palabra,
 	assert.deepEqual(marcas, [`<mark>${a.sistema[1]}</mark>`], 'solo el dígito distinto va marcado');
 });
 
-test('dist: la tira de la tapa y la página del circuito cuentan lo mismo (una leyenda con la cantidad de pasos)', conDist, () => {
+test('dist: la página del circuito cuenta los pasos (rótulo «Paso N de N»)', conDist, () => {
 	const texto = ver(textoVisible(dist.paginas.get('/tecnico/').html));
 	assert.ok(texto.includes(`Paso ${circuitoLector.length} de ${circuitoLector.length}`), 'el último rótulo no dice «Paso N de N»');
 	assert.ok(texto.includes('Paso 1 de ' + circuitoLector.length));

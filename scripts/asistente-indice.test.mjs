@@ -187,7 +187,7 @@ test('el contexto sigue siendo una sola fuente en español: no duplica los casos
 test('trabajo independiente: las referencias anónimas van en un solo bloque, sin nombres ni direcciones', () => {
 	assert.equal((texto.match(/<trabajo_independiente /g) ?? []).length, 1);
 	const bloque = texto.match(/<trabajo_independiente id="referencias"[\s\S]*?<\/trabajo_independiente>/)?.[0] ?? '';
-	assert.match(bloque, /4 entregados y 1 en curso/);
+	assert.match(bloque, /4 entregados\./);
 	assert.doesNotMatch(bloque, /https?:|@|\d{6}/);
 });
 

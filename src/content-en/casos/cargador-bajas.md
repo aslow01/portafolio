@@ -1,15 +1,16 @@
 ---
 titulo: "Automated uniform and equipment unassignment in a legacy system"
+# Título de la pestaña y de la vista previa: con « | Matías Ariel Ormeño» tiene que quedar en 60 caracteres o menos.
+tituloPagina: "Automated equipment unassignment"
 resumen: "Unassigning staff uniforms and equipment meant typing everything by hand into a legacy system with no API; a program now does it, and logistics caught up."
 caminos: [logistica]
-orden: 3
+orden: 4
 estado: publicado
 resultadoCorto: "The logistics team stopped typing the unassignments by hand and was able to catch up."
 contexto: "Private security company in San Juan, Argentina"
-rol: "Design, direction and verification"
+rol: "Design, development and verification"
 autoria:
   yo: "I saw the problem from the inside, because it was part of my work in logistics. I designed how the program had to work and verified what it entered."
-  ia: "Conceived and designed by me; developed with AI under my direction."
   verificacion: "I compared the unassignments entered by the program against the unassignment list in the system."
 ---
 

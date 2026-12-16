@@ -74,6 +74,7 @@ export function problemasDeDist(ruta, texto) {
 	const hallazgos = [];
 	const esHtml = ruta.endsWith('.html');
 	texto = texto.replace(BEACON, '');
+	if (esHtml) texto = sinJsonLd(texto);
 	if (esHtml) {
 		if (/\sstyle\s*=/i.test(texto)) hallazgos.push('atributo style=');
 		if (/<style[\s>]/i.test(texto)) hallazgos.push('etiqueta <style');
@@ -100,6 +101,20 @@ const SRC = /(?:^|\s)src\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>"']+))/i;
 // La única excepción: el beacon de Cloudflare Web Analytics (visitas sin cookies), con ese src exacto y sin contenido en línea.
 // public/_headers admite solo ese origen en script-src, y scripts/cabeceras.test.mjs lo prueba.
 const BEACON = /<script\b(?:\s+(?:is:inline|defer))*\s+src="https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js"(?:\s+data-cf-beacon=(?:'\{"token": "[0-9a-f]{32}"\}'|"\{&quot;token&quot;: &quot;[0-9a-f]{32}&quot;\}"))?\s*><\/script>/g;
+
+// Un bloque de datos estructurados (`<script type="application/ld+json">`) no se ejecuta, así que la política de contenido no lo alcanza:
+// se admite solo si su contenido es JSON válido y no puede abrir otra etiqueta (sin `<`). Cualquier otro caso se deja y falla como script en línea.
+const JSON_LD = /<script\s+type="application\/ld\+json"\s*>([^<]*)<\/script>/g;
+function sinJsonLd(html) {
+	return html.replace(JSON_LD, (bloque, cuerpo) => {
+		try {
+			JSON.parse(cuerpo);
+			return '';
+		} catch {
+			return bloque;
+		}
+	});
+}
 
 /** Un `<script>` vale solo si es externo, del mismo origen (ruta relativa o absoluta del sitio) y sin contenido. Salvo el beacon. */
 function problemasDeScripts(html) {

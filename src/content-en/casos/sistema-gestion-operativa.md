@@ -1,5 +1,7 @@
 ---
 titulo: "Daily reports, fleet and attendance in one system"
+# Título de la pestaña y de la vista previa: con « | Matías Ariel Ormeño» tiene que quedar en 60 caracteres o menos.
+tituloPagina: "Daily reports, fleet and attendance"
 resumen: "A web admin panel and two mobile apps, one for logistics and one for attendance, to take daily operations out of emails and spreadsheets."
 caminos: [logistica, tecnico]
 corte: 5
@@ -8,7 +10,7 @@ estado: publicado
 resultadoCorto: "In daily use since the first half of 2026: reports entered in the app instead of being sent by email."
 uso: "Daily, since the first half of 2026"
 contexto: "Private security company in San Juan, Argentina"
-rol: "Design, direction and verification"
+rol: "Design, development and verification"
 lineaObra: "In daily use since the first half of 2026, at a private security company in San Juan, Argentina."
 resultado:
   cifra: "Reports entered in the app"
@@ -16,7 +18,6 @@ resultado:
   medicion: "They used to reach the office days late; today they are entered with a checklist, mileage and photos. Comparison with the previous way of working, not measured in numbers."
 autoria:
   yo: "I decided which modules the system had, what each one does and how they are used. I proposed how permissions are divided and management approved it."
-  ia: "Conceived and designed by me; developed with AI under my direction, tests included."
   verificacion: "I tested the apps on a phone, and then the people who were going to use them tested them. I reviewed which cases the automated tests covered. I tested the AI assistant with improper-access cases, such as a user asking for data they are not allowed to see."
 ---
 
@@ -37,7 +38,7 @@ A system with a single server and three entry points: a web admin panel and two 
 - **Attendance** with location check from the phone.
 - **Access and permissions:** sign-in with two-factor authentication, role-based permissions and a log of who did what and when.
 - **AI assistant** with its own queries that filter the data according to the role of the person asking.
-- **Technologies:** React on the web, Flutter in the apps, and Node.js with PostgreSQL on the server.
+- **Technologies:** React on the web, cross-platform mobile apps, and Node.js with PostgreSQL on the server.
 
 ## Status and result
 

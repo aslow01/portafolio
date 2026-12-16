@@ -204,7 +204,16 @@ const tres = piezas.length > 2;
 	}
 
 	/* La línea «Busco: …» bajo el título (la misma que dice /tecnico/: lib/sitio.ts) */
-	.f-tecnico .tapa .busco { margin: 0; max-width: 46ch; }
+	.f-tecnico .tapa .busco { margin: 0; max-width: 60ch; text-wrap: balance; }
+	/* Celular y apaisado: la tapa no tiene alto para la lista de tecnologías (la misma que /tecnico/ guarda en «Cómo trabajo»; en la tapa de
+	   /tecnico/ tampoco va en celular). Desde 768 px en vertical sigue a la vista. */
+	@media (max-width: 767px), (orientation: landscape) and (max-height: 520px) {
+		.f-tecnico .como .con-tec { display: none; }
+	}
+	/* Tableta en vertical (768 a 1023 px): con «Busco» y la línea de tecnologías la figura del centavo cede unos píxeles de su mínimo */
+	@media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+		.f-tecnico .centavo-b { min-height: 150px; }
+	}
 
 	@media (min-width: 1024px), (orientation: landscape) and (max-height: 520px) and (min-width: 640px) {
 		.f-tecnico .centavo-b { min-height: 0; }
@@ -220,6 +229,10 @@ const tres = piezas.length > 2;
 		.f-tecnico .como .principio-c { font-size: 19px; }
 		.f-tecnico .tapa .busco { font-size: 11.5px; letter-spacing: 0.03em; line-height: 1.25; }
 		.f-tecnico .tapa .pg { row-gap: 6px; }
+		/* El título cabe en una línea («Desarrollo e IA») y «Cómo trabajo» baja un punto: la tapa entra con margen a 844 × 390 (razón 1,42 → por debajo de 1,4) */
+		.f-tecnico .tapa .pg-titulo { font-size: min(7vw, 14svh); }
+		.f-tecnico .tapa .pg-titulo .resto { display: inline; }
+		.f-tecnico .como .honesto { font-size: 13.5px; line-height: 1.28; margin-top: 2px; }
 	}
 	/* Herramientas propias, en el celular: «Ver resumen» de la carta de arriba sube un poco, para que la carta de abajo, que
 	   la cruza, no le tape el subrayado (con «Abrir» no llegaba a tocarla) */

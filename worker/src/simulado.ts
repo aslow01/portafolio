@@ -12,13 +12,13 @@ const CORREO = 'contacto@matiasormeno.com.ar';
 type Par = { es: string; en: string };
 const R: Record<string, Par & { derivar: boolean }> = {
 	perfil: {
-		es: 'Matías busca trabajo de desarrollo de software y automatización con IA, en forma remota y abierto a otros países. Diseña automatizaciones para áreas administrativas, dirige su desarrollo con IA y las verifica con pruebas automáticas. Más en [Desarrollo e IA](/#tecnico).',
-		en: 'Matías is looking for software development and AI-assisted automation work, remote and open to other countries. He designs automations for administrative areas, directs their development with AI and verifies them with automated tests. More in [Software & AI](/en/#tecnico).',
+		es: 'Matías busca trabajo de desarrollo de software y automatización con IA, en forma remota y abierto a otros países. Construye herramientas internas, integraciones y automatizaciones, y las verifica con pruebas automáticas. Más en [Desarrollo e IA](/#tecnico).',
+		en: 'Matías is looking for software development and AI-assisted automation work, remote and open to other countries. He builds internal tools, integrations and automations, and verifies them with automated tests. More in [Software & AI](/en/#tecnico).',
 		derivar: false,
 	},
 	autoria: {
-		es: 'Matías concibe, diseña, dirige y verifica sus sistemas; los desarrolla con IA, que escribe el código bajo su dirección. Cada caso detalla su parte, por ejemplo [la automatización de facturas](/casos/automatizacion-facturas/).',
-		en: 'Matías conceives, designs, directs and verifies his systems; he develops them with AI, which writes the code under his direction. Each case describes his part, for example [the invoice automation](/en/casos/automatizacion-facturas/).',
+		es: 'Matías concibe, diseña, dirige y verifica sus sistemas, y los desarrolla con IA (Claude Code). Programa desde 2014. Cada caso detalla su parte, por ejemplo [la automatización de facturas](/casos/automatizacion-facturas/).',
+		en: 'Matías conceives, designs, leads and verifies his systems, and develops them with AI (Claude Code). He has been programming since 2014. Each case describes his part, for example [the invoice automation](/en/casos/automatizacion-facturas/).',
 		derivar: false,
 	},
 	demos: {
@@ -88,7 +88,7 @@ const CLAVES: [RegExp, string][] = [
 	[/contact|correo|mail|escrib|write|linkedin|whatsapp|telefono|phone/, 'contacto'],
 	[/demo/, 'demos'],
 	[/autor|parte hace|ia hace|who built|does the ai|written by|hace la ia|what does he do/, 'autoria'],
-	[/caso|factura|invoice|case stud/, 'caso'],
+	[/caso|factura|invoice|case stud|produccion|production|verifica|verify/, 'caso'],
 	[/busca|puesto|trabajo|role|job|looking for|remot/, 'perfil'],
 ];
 

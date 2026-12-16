@@ -54,6 +54,14 @@ export function ficha(id: IdFicha, idioma: Idioma = 'es'): DatosFicha {
 	return f;
 }
 
+/**
+ * El nombre de una ficha partido en lo que viaja con la solapa y el resto: «Logística» + « y minería». En la solapa angosta de un
+ * celular (sistema.css) solo se ve la primera parte; el nombre completo sigue en el título de la ficha y en su nombre accesible.
+ */
+export function partirNombre(f: Pick<DatosFicha, 'nombre' | 'corto'>): { principal: string; resto: string } {
+	return f.nombre.startsWith(f.corto) && f.nombre !== f.corto ? { principal: f.corto, resto: f.nombre.slice(f.corto.length) } : { principal: f.nombre, resto: '' };
+}
+
 /** Duración del puesto de logística en alta montaña, desde `experiencia`: «1 año» o «N meses» («1 year», «N months»). */
 export function duracionAltaMontana(idioma: Idioma = 'es'): string {
 	const p = experiencia.find((x) => x.altaMontana);

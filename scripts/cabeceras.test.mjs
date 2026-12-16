@@ -55,3 +55,18 @@ test('los archivos con nombre por contenido o por versión se guardan para siemp
 	// Las imágenes para compartir llevan la huella de su contenido en el nombre (scripts/og/generar.mjs).
 	assert.match(texto, /^\/og\/\*\s*\n\s+Cache-Control:\s*public, max-age=31536000, immutable$/m);
 });
+
+// Las direcciones de Pages (matiasormeno-web.pages.dev y las de cada despliegue) no tienen que aparecer en los buscadores: el dominio real es matiasormeno.com.ar.
+// Cloudflare Pages admite en `_headers` una regla con la dirección completa y marcadores (:project, :version): solo vale para *.pages.dev, no para el dominio propio.
+test('public/_headers pide noindex para las direcciones *.pages.dev y no para el dominio propio', () => {
+	const bloques = [...texto.matchAll(/^(\S+)[ \t]*\r?\n((?:[ \t]+\S.*\r?\n?)+)/gm)].map((m) => ({ ruta: m[1], cuerpo: m[2] }));
+	const conRobots = bloques.filter((b) => /^\s*X-Robots-Tag:/im.test(b.cuerpo));
+	assert.deepEqual(
+		conRobots.map((b) => b.ruta).sort(),
+		['/o/*', 'https://:project.pages.dev/*', 'https://:version.:project.pages.dev/*'].sort(),
+		'X-Robots-Tag solo en /o/* y en las dos reglas de pages.dev',
+	);
+	for (const b of conRobots) assert.match(b.cuerpo, /^\s*X-Robots-Tag:\s*noindex\s*$/m, b.ruta);
+	// La regla de todo el sitio no lleva noindex: el dominio real tiene que indexarse.
+	assert.doesNotMatch(bloques.find((b) => b.ruta === '/*')?.cuerpo ?? '', /X-Robots-Tag/i);
+});

@@ -16,7 +16,6 @@ laminas:
     procedencia: "Screenshot of the demo, built from scratch with fictitious data."
 autoria:
   yo: "I defined the scope and rules of the dashboard: the cutoff date can only be a month-end, due dates are counted in calendar days with no holidays, and billing is shown without VAT while balances are shown with VAT, with the label on screen. I decided that the closing check stays in the tests and not on screen. I reviewed the amounts and found them plausible."
-  ia: "Conceived by me; specification, code and tests developed with AI under my direction."
   verificacion: "Each figure is calculated by two independent routes that must match, and the tests check it. An independent calculation repeats the measurements, and a mutation test plants 60 changes in the code that the tests must detect."
 ---
 

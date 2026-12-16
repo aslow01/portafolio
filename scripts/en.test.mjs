@@ -195,11 +195,13 @@ test('«Cómo trabajo» y «Estudios» en inglés tienen una sola fuente (lib/si
 
 test('los textos fijos del sitio en inglés dicen lo que se busca: desarrollo de software remoto y automatización con IA', () => {
 	const en = textosSitio('en');
-	assert.equal(en.titular, 'Software development and AI automation');
-	assert.match(en.descripcionSitio, /software development and AI automation/);
-	assert.match(en.bajadaPortada, /under my direction/, '«dirijo» se aclara: sin «direct» a secas, que se lee como dirigir un equipo');
+	assert.equal(en.titular, 'Software Development and Automation with AI');
+	assert.match(en.descripcionSitio, /software development and automation with AI/);
+	assert.match(en.bajadaPortada, /internal tools, integrations and automations/);
+	assert.match(en.comoTrabajo, /I develop them with AI \(Claude Code\)/, 'la autoría con IA se dice una vez, en «Cómo trabajo»');
+	assert.match(en.comoTrabajo, /\blead\b/, '«dirijo» es «lead» en inglés, no «designed»');
 	assert.equal(en.idiomas, 'Spanish: native · English: A2 (I write with translation tools)');
-	assert.equal(textosSitio('es').idiomas, '', 'en español no hay línea de idiomas');
+	assert.equal(textosSitio('es').idiomas, 'Español: nativo · Inglés: A2 (escribo con herramientas de traducción)', 'el español declara idiomas igual que el inglés');
 });
 
 test('el circuito en inglés: siete pasos, el 5 con el acercamiento y el 7 de una persona, con el mismo código literal', () => {
@@ -380,7 +382,8 @@ test('dist: el selector de idioma está en el encabezado de cada página y lleva
 	const problemas = [];
 	for (const ruta of [...esRutas(), ...enRutas()]) {
 		const html = dist.paginas.get(ruta).html;
-		const bloques = [...html.matchAll(/<nav class="idioma"[^>]*>([\s\S]*?)<\/nav>/g)].map((m) => m[1]);
+		// La portada lo lleva como <nav>; en la cabeza de cada ficha es un grupo (<div role="group">): no son seis landmarks con el mismo nombre.
+		const bloques = [...html.matchAll(/<(nav|div) class="idioma"[^>]*>([\s\S]*?)<\/\1>/g)].map((m) => m[2]);
 		if (bloques.length === 0) {
 			problemas.push(`${ruta}: no tiene selector de idioma`);
 			continue;
@@ -391,17 +394,25 @@ test('dist: el selector de idioma está en el encabezado de cada página y lleva
 			const enlaces = [...b.matchAll(/<a [^>]*href="([^"]+)"[^>]*>/g)].map((m) => m[1]);
 			if (JSON.stringify(enlaces) !== JSON.stringify([otro])) problemas.push(`${ruta}: el selector lleva a ${enlaces.join(', ')} y debería llevar a ${otro}`);
 			assert.match(b, enIngles ? /<span lang="en" aria-current="true">EN/ : /<span lang="es-AR" aria-current="true">ES/, `${ruta}: el idioma actual no está marcado`);
-			assert.match(b, enIngles ? /<a lang="es-AR" hreflang="es-AR"[^>]*aria-label="Español"/ : /<a lang="en" hreflang="en"[^>]*aria-label="English"/, `${ruta}: el enlace al otro idioma no dice su idioma`);
+			assert.match(b, enIngles ? /<a lang="es-AR" hreflang="es-AR"[^>]*>ES<span class="solo-lector"> \(Español\)<\/span>/ : /<a lang="en" hreflang="en"[^>]*>EN<span class="solo-lector"> \(English\)<\/span>/, `${ruta}: el enlace al otro idioma no dice su idioma`);
 		}
 	}
 	assert.deepEqual(problemas, []);
 });
 
 test('dist: la portada, /tecnico/ y /casos/ muestran el selector una vez por ficha o por encabezado (portada + 5 fichas; /tecnico/, el índice y cada caso: una)', conDist, () => {
-	const cuenta = (ruta) => (dist.paginas.get(ruta).html.match(/<nav class="idioma"/g) ?? []).length;
+	const cuenta = (ruta) => (dist.paginas.get(ruta).html.match(/<(?:nav|div) class="idioma"/g) ?? []).length;
 	assert.equal(cuenta('/'), 6);
 	assert.equal(cuenta('/en/'), 6);
 	for (const ruta of ['/tecnico/', '/casos/', '/en/tecnico/', '/en/casos/']) assert.equal(cuenta(ruta), 1, ruta);
+	// Sin landmarks repetidos: en la portada, una sola navegación de idioma; las cinco de las fichas son grupos con el nombre de su ficha.
+	for (const ruta of ['/', '/en/']) {
+		const html = dist.paginas.get(ruta).html;
+		assert.equal((html.match(/<nav class="idioma"/g) ?? []).length, 1, `${ruta}: más de una navegación de idioma`);
+		const nombres = [...html.matchAll(/<div class="idioma" role="group" aria-label="([^"]+)"/g)].map((m) => m[1]);
+		assert.equal(nombres.length, 5, `${ruta}: faltan grupos de idioma en las fichas`);
+		assert.equal(new Set(nombres).size, 5, `${ruta}: dos grupos de idioma con el mismo nombre`);
+	}
 });
 
 test('dist: las páginas en inglés enlazan por dentro solo a /en/…, a los PDF y a los archivos del sitio (nunca a una página en español, salvo el selector)', conDist, () => {
@@ -463,9 +474,9 @@ test('dist: ninguna página en inglés conserva títulos, botones o rótulos en 
 test('dist: la portada y /tecnico/ en inglés dicen qué busca (remoto, desarrollo de software y automatización con IA) y el idioma de los casos', conDist, () => {
 	const portada = sinNbsp(textoVisible(dist.paginas.get('/en/').html));
 	const tecnico = sinNbsp(textoVisible(dist.paginas.get('/en/tecnico/').html));
-	assert.match(portada, /Software development and AI automation/);
+	assert.match(portada, /Software Development and Automation with AI/);
 	assert.match(portada, /software development and automation · remote/);
-	assert.match(tecnico, /Looking for: remote software development · open to international employers/i);
+	assert.match(tecnico, /Looking for: software development and automation · remote · open to international employers/i);
 	for (const oracion of textosSitio('en').comoTrabajo.split(/(?<=\.) /)) assert.ok(tecnico.includes(sinNbsp(oracion)), `/en/tecnico/ no tiene: ${oracion.slice(0, 50)}…`);
 	assert.ok(tecnico.includes(sinNbsp(textosSitio('en').estudiosActuales)), '/en/tecnico/ no dice los estudios');
 });
@@ -482,30 +493,35 @@ test('dist: las dos tapas técnicas (la ficha de la portada y /tecnico/) tienen 
 	}
 });
 
-test('dist: cada caso tiene su botón «Leer el caso en una página» (en la tapa, con los dos textos y los avisos), en los dos idiomas', conDist, () => {
-	for (const [prefijo, una, paginas] of [['', 'Leer el caso en una página', 'Volver a leerlo por páginas'], ['/en', 'Read the case on one page', 'Go back to reading it by pages']]) {
+test('dist: cada caso se lee en una sola página (clase «una-pagina»), con un índice de anclas en la tapa y sin el botón de alternar, en los dos idiomas', conDist, () => {
+	for (const [prefijo, rotulo] of [['', 'En esta página'], ['/en', 'On this page']]) {
 		const casos = [...dist.paginas.keys()].filter((r) => new RegExp(`^${prefijo}/casos/[^/]+/$`).test(r));
 		assert.ok(casos.length >= 6, `${prefijo || '/'}: faltan casos`);
 		for (const ruta of casos) {
-			const html = dist.paginas.get(ruta).html;
-			assert.equal((html.match(/data-una-pagina/g) ?? []).length, 1, `${ruta}: tiene que haber un solo botón`);
-			assert.match(html, /<button[^>]*type="button"[^>]*data-una-pagina[^>]*>/, `${ruta}: el botón no es un <button type="button">`);
-			assert.ok(sinNbsp(textoVisible(html)).includes(una), `${ruta}: no dice «${una}»`);
-			assert.ok(html.includes(`data-texto-paginas="${paginas}"`), `${ruta}: no trae el texto de vuelta «${paginas}»`);
-			assert.match(html, /role="status"[^>]*data-una-aviso/, `${ruta}: falta la región de aviso`);
+			const { html, ids } = dist.paginas.get(ruta);
+			assert.ok(!html.includes('data-una-pagina'), `${ruta}: sigue el botón «Leer el caso en una página»`);
+			assert.match(html, /<section[^>]*class="[^"]*\buna-pagina\b/, `${ruta}: la ficha no es «una-pagina»`);
+			const indice = (html.match(/<nav class="indice-pg"[\s\S]*?<\/nav>/) ?? [''])[0];
+			assert.ok(indice.includes(`aria-label="${rotulo}"`), `${ruta}: el índice no se llama «${rotulo}»`);
+			const anclas = [...indice.matchAll(/href="#([^"]+)"[^>]*data-ancla/g)].map((m) => m[1]);
+			assert.ok(anclas.length >= 3, `${ruta}: el índice tiene menos de tres anclas`);
+			for (const a of anclas) assert.ok(ids.includes(a), `${ruta}: el índice enlaza a #${a}, que no existe`);
 		}
 	}
 });
 
-test('el caso en una página: la hoja de estilos apila las páginas con «una-pagina» y trae una vista de impresión; el script alterna la clase', () => {
-	const css = readFileSync(join(RAIZ, 'src', 'styles', 'v5', 'interiores.css'), 'utf8');
-	assert.match(css, /\.expediente\.una-pagina \.hojas\s*\{[^}]*display:\s*block/, 'sin las páginas apiladas');
-	assert.match(css, /\.expediente\.una-pagina \.paginador\s*\{\s*display:\s*none/, 'el paginador sigue a la vista con una sola página');
-	assert.match(css, /@media print\s*\{[\s\S]*@page/, 'falta la vista de impresión');
+test('el caso, /tecnico/ y Demos en una página: la hoja de estilos apila las secciones con «una-pagina», sin paginador, y trae una vista de impresión; pestanas.ts no las vuelve inertes ni usa las flechas', () => {
+	const css = readFileSync(join(RAIZ, 'src', 'styles', 'v5', 'sistema.css'), 'utf8');
+	assert.match(css, /\.ficha\.una-pagina \.hojas\s*\{[^}]*display:\s*block/, 'sin las páginas apiladas');
+	assert.match(css, /\.ficha\.una-pagina \.paginador\s*\{\s*display:\s*none/, 'el paginador sigue a la vista con una sola página');
+	assert.match(css, /\.indice-pg a\s*\{[^}]*min-height:\s*44px/, 'las anclas del índice no miden 44 px');
+	const interiores = readFileSync(join(RAIZ, 'src', 'styles', 'v5', 'interiores.css'), 'utf8');
+	assert.match(interiores, /@media print\s*\{[\s\S]*@page/, 'falta la vista de impresión');
 	const script = readFileSync(join(RAIZ, 'src', 'scripts', 'v5', 'caso.ts'), 'utf8');
-	assert.match(script, /classList\.toggle\('una-pagina'\)/);
+	assert.ok(!script.includes("toggle('una-pagina')"), 'caso.ts sigue alternando la clase: el caso ya va siempre en una página');
 	const pestanas = readFileSync(join(RAIZ, 'src', 'scripts', 'v5', 'pestanas.ts'), 'utf8');
 	assert.match(pestanas, /contains\('una-pagina'\)/, 'pestanas.ts tiene que dejar de volver inertes las páginas con una-pagina');
+	assert.match(pestanas, /data-ancla/, 'pestanas.ts no maneja las anclas del índice');
 });
 
 test('dist: cada caso en inglés trae su título, su resultado y su autoría en inglés', conDist, () => {

@@ -8,16 +8,18 @@ interface Props {
 	bloques: Bloque[];
 	/** Clase de cada párrafo (la página de la cifra pone la suya). */
 	claseParrafo?: string;
+	/** El `id` que lleva el primer bloque (el ancla de una continuación que se juntó con la hoja anterior). */
+	idPrimero?: string;
 }
-const { bloques, claseParrafo } = Astro.props;
+const { bloques, claseParrafo, idPrimero } = Astro.props;
 ---
 
 {
-	bloques.map((b) =>
+	bloques.map((b, i) =>
 		b.t === 'p' ? (
-			<p class={claseParrafo}><Inline nodos={b.hijos} /></p>
+			<p class={claseParrafo} id={i === 0 ? idPrimero : undefined}><Inline nodos={b.hijos} /></p>
 		) : (
-			<ul>
+			<ul id={i === 0 ? idPrimero : undefined}>
 				{b.items.map((it) => (
 					<li><Inline nodos={it} /></li>
 				))}

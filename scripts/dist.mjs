@@ -22,8 +22,8 @@ export const CASOS_PUBLICADOS = [
 	'sistema-gestion-operativa',
 	'tableros-gerencia',
 	'cargador-bajas',
+	'base-cv-recursos-humanos',
 	'capacitacion-ia-administracion',
-	'reemplazo-erp-facturacion',
 	'plataforma-multiempresa',
 ];
 /** Opciones de `test()` para lo que necesita dist/: se saltea sin build (salvo que se exija; ver `dist existe…`). */

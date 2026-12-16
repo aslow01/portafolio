@@ -46,6 +46,12 @@ const t = traductor(idioma);
 	.no-encontrada h1 { font-size: clamp(46px, 13.2vw, 120px); margin-left: -0.04em; max-width: 12ch; text-wrap: balance; }
 	.no-encontrada h1:focus { outline: none; }
 	.no-encontrada .texto { max-width: 34ch; }
+	/* Celular apaisado (844 × 390): el título baja un escalón y el aire se aprieta, para que el documento no pase de 1,4 pantallas */
+	@media (orientation: landscape) and (max-height: 520px) {
+		.no-encontrada { gap: 14px; }
+		.no-encontrada h1 { font-size: min(9vw, 17svh); }
+		.no-encontrada .aviso-404 { gap: 8px; }
+	}
 	.no-encontrada .aviso-404 .boton { margin-top: 6px; }
 	/* La pestaña vacía: solapa y cuerpo con el mismo corte que `.oreja`, solo contorno y a rayas */
 	.pestana-vacia { flex: 1 1 0; min-height: 120px; display: flex; flex-direction: column; }

@@ -134,7 +134,7 @@ test('clases por tono, color de la cortina por carpeta y «muchos» desde siete'
 	// la cortina es del color de la página a la que se va (la carpeta), no de la banda
 	assert.equal(colorDeCarpeta('tecnico'), 'var(--azurita)');
 	assert.equal(colorDeCarpeta('logistica'), 'var(--cobre)');
-	assert.deepEqual([6, 7, 8].map(hayMuchos), [false, true, true]);
+	assert.deepEqual([5, 6, 7, 8].map(hayMuchos), [false, true, true, true]);
 });
 
 test('la puerta al archivo («Casos de estudio») solo se dibuja con dos casos o más', () => {

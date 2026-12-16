@@ -90,8 +90,7 @@ try {
 		await escenario(`M1 doble clic en «Ver mi parte y la autoría» deja la hoja abierta (${como})`, opciones, async (p) => {
 			await p.goto(`${origen}/#demos`);
 			await p.waitForTimeout(600);
-			await p.locator('.ficha.abierta .pag-sig').click();
-			await p.waitForTimeout(900);
+			// Demos se lee en una sola página: el botón está en la primera demo, sin paginador
 			await p.locator('.ficha.abierta .ver-codigo:visible').first().dblclick();
 			await p.waitForTimeout(1200);
 			exigir(await p.evaluate(() => !!document.querySelector('dialog.hoja[open]')), 'la hoja quedó cerrada');
@@ -153,38 +152,42 @@ try {
 		exigir(p.url() === 'about:blank', `un «Atrás» después de cerrar dejó la dirección en ${p.url()}`);
 	});
 
-	// P1: «Atrás» desde un caso vuelve a la página de la ficha desde la que se salió (antes volvía siempre a la primera).
-	await escenario('P1 «Atrás» desde un caso vuelve a la página de la ficha de la portada desde la que se salió', { reducedMotion: 'reduce' }, async (p) => {
+	// P1: «Atrás» desde un caso vuelve a la altura de la ficha desde la que se salió (antes volvía siempre al principio). Logística, como Técnico,
+	// se lee en una sola página (16/12/2026): se vuelve a la sección, no a una página del carrusel.
+	const arriba = (p, sel) => p.evaluate((s) => Math.round(document.querySelector(s).getBoundingClientRect().top - document.querySelector('.ficha.abierta .hojas').getBoundingClientRect().top), sel);
+	await escenario('P1 «Atrás» desde un caso vuelve a la sección de la ficha Logística de la portada desde la que se salió', { reducedMotion: 'reduce' }, async (p) => {
 		await p.goto(`${origen}/`);
 		await p.locator('[data-banda="logistica"]').click();
 		await p.waitForTimeout(600);
-		await p.locator('.ficha.abierta .pag-indice').click();
-		await p.locator('.ficha.abierta .pag-lista button', { hasText: 'Casos y demo' }).click();
+		// «En el terreno» tiene debajo dos secciones: alcanza para subirla hasta el borde (la última no tiene alto para eso).
+		await p.locator('.ficha.abierta .indice-pg a[href="#logistica-terreno"]').click();
 		await p.waitForTimeout(900);
-		const antes = (await posicion(p)).trim();
-		exigir(!antes.startsWith('1 /'), `no pasó de la primera página (${antes})`);
-		await Promise.all([p.waitForURL(/\/casos\//), p.locator('.ficha.abierta .ver-casos a[data-salir]').first().click()]);
+		exigir(Math.abs(await arriba(p, '#logistica-terreno')) < 6, 'el índice no bajó a «En el terreno»');
+		await Promise.all([p.waitForURL(/\/casos\//), p.evaluate(() => document.querySelector('.ficha.abierta .ver-casos a[data-salir]').click())]);
 		await p.goBack();
 		await p.waitForSelector('.ficha.abierta');
 		await p.waitForTimeout(700);
-		exigir((await posicion(p)).trim() === antes, `al volver quedó en ${(await posicion(p)).trim()} y se había salido desde ${antes}`);
+		const t = await arriba(p, '#logistica-terreno');
+		exigir(Math.abs(t) < 6, `al volver, «En el terreno» quedó a ${t} px del borde de arriba`);
 		const f = await foco(p);
 		exigir(!f.startsWith('BODY') && !f.startsWith('ninguno'), `el foco quedó en ${f}`);
 	});
-	await escenario('P1 «Atrás» desde un caso vuelve a la página de /tecnico/ desde la que se salió', { reducedMotion: 'reduce' }, async (p) => {
+	// /tecnico/ se lee en una sola página: «Atrás» desde un caso vuelve a la altura (la sección) desde la que se salió.
+	await escenario('P1 «Atrás» desde un caso vuelve a la sección de /tecnico/ desde la que se salió', { reducedMotion: 'reduce' }, async (p) => {
 		await p.goto(`${origen}/tecnico/`);
 		await p.waitForTimeout(500);
-		await p.locator('.ficha.abierta .pag-sig').click();
-		await p.waitForTimeout(900);
-		exigir((await posicion(p)).trim().startsWith('2 /'), `no pasó a la página 2 (${(await posicion(p)).trim()})`);
+		await p.locator('.ficha.abierta .indice-pg a[href="#el-caso"]').click();
+		await p.waitForTimeout(600);
+		exigir(Math.abs(await arriba(p, '#el-caso')) < 6, 'el índice no bajó a «El caso»');
 		await Promise.all([p.waitForURL(/\/casos\//), p.locator('.ficha.abierta #el-caso a[data-salir]').first().click()]);
 		await p.goBack();
 		await p.waitForSelector('.ficha.abierta');
 		await p.waitForTimeout(700);
-		exigir((await posicion(p)).trim().startsWith('2 /'), `al volver quedó en ${(await posicion(p)).trim()}`);
+		const t = await arriba(p, '#el-caso');
+		exigir(Math.abs(t) < 6, `al volver, «El caso» quedó a ${t} px del borde de arriba`);
 	});
 
-	// T1: la tabulación sigue el orden visual: con la ficha Logística abierta, Tab no entra en las páginas que no se ven (antes
+	// T1: la tabulación sigue el orden visual: con una ficha paginada abierta (Proyectos), Tab no entra en las páginas que no se ven (antes
 	// saltaba 1 → 4 → 5 y arrastraba la ficha de una página a otra); de la última parada de la página se pasa al paginador.
 	const paginaDelFoco = (p) =>
 		p.evaluate(() => {
@@ -193,8 +196,8 @@ try {
 			const pg = a ? a.closest('.pagina') : null;
 			return pg ? paginas.indexOf(pg) + 1 : 0;
 		});
-	await escenario('T1 Tab recorre solo la página que se ve de la ficha Logística y sigue al paginador', { reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } }, async (p) => {
-		await p.goto(`${origen}/#logistica`);
+	await escenario('T1 Tab recorre solo la página que se ve de la ficha Proyectos y sigue al paginador', { reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } }, async (p) => {
+		await p.goto(`${origen}/#proyectos`);
 		await p.waitForTimeout(800);
 		let enPaginador = false;
 		for (let i = 0; i < 10 && !enPaginador; i++) {
@@ -207,58 +210,45 @@ try {
 		exigir((await posicion(p)).trim().startsWith('1 /'), `la ficha cambió de página con Tab: ${(await posicion(p)).trim()}`);
 	});
 	await escenario('T1 Mayús+Tab desde el paginador vuelve a la página que se ve, no a la última', { reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } }, async (p) => {
-		await p.goto(`${origen}/#logistica`);
+		await p.goto(`${origen}/#proyectos`);
 		await p.waitForTimeout(800);
-		await p.locator('.ficha.abierta .pag-lista button', { hasText: 'De dónde vengo' }).click();
+		await p.locator('.ficha.abierta .pag-lista button', { hasText: 'Novela' }).click();
 		await p.waitForTimeout(900);
 		const actual = (await posicion(p)).trim();
 		await p.locator('.ficha.abierta .pag-ant').focus();
 		await p.keyboard.press('Shift+Tab');
 		const pagina = await paginaDelFoco(p);
-		exigir(pagina === 4, `Mayús+Tab llevó el foco a la página ${pagina} y se veía la 4`);
+		exigir(pagina === 3, `Mayús+Tab llevó el foco a la página ${pagina} y se veía la 3`);
 		exigir((await posicion(p)).trim() === actual, `la ficha cambió de página: de ${actual} a ${(await posicion(p)).trim()}`);
 	});
 
-	// B2: las flechas ← → cambian de página con el foco recién cargado (sin haber tocado nada).
+	// B2: /tecnico/ y cada caso se leen en una sola página: las flechas ← → no paginan ni desplazan en horizontal, y no hay paginador a la vista.
 	for (const ruta of ['/tecnico/', '/casos/automatizacion-facturas/']) {
-		await escenario(`B2 ${ruta}: la flecha derecha pasa de página sin haber enfocado nada`, { reducedMotion: 'reduce' }, async (p) => {
+		await escenario(`B2 ${ruta}: sin paginador; las flechas ← → no pasan de página ni desplazan de lado`, { reducedMotion: 'reduce' }, async (p) => {
 			await p.goto(`${origen}${ruta}`);
 			await p.waitForTimeout(500);
-			exigir((await foco(p)).startsWith('BODY'), `el foco inicial no está en body: ${await foco(p)}`);
-			exigir((await posicion(p)).trim().startsWith('1 /'), 'no empieza en la página 1');
+			exigir(await p.evaluate(() => !document.querySelector('.ficha.abierta .paginador')?.checkVisibility()), 'el paginador está a la vista');
 			await p.keyboard.press('ArrowRight');
-			await p.waitForTimeout(900);
-			exigir((await posicion(p)).trim().startsWith('2 /'), `tras la flecha derecha quedó en ${(await posicion(p)).trim()}`);
-			await p.keyboard.press('ArrowLeft');
-			await p.waitForTimeout(900);
-			exigir((await posicion(p)).trim().startsWith('1 /'), `tras la flecha izquierda quedó en ${(await posicion(p)).trim()}`);
+			await p.waitForTimeout(500);
+			exigir(await p.evaluate(() => document.querySelector('.ficha.abierta .hojas').scrollLeft === 0), 'la flecha derecha desplazó de lado');
 		});
 	}
 
-	// F1: el botón del paginador que se apaga (primera o última página) no se lleva el foco a body: pasa al otro botón.
+	// F1: el índice de la página se maneja con el teclado: Tab llega a sus enlaces (con anillo de foco) y Enter baja a la sección y deja el foco en su título.
 	for (const ruta of ['/tecnico/', '/casos/automatizacion-facturas/']) {
-		await escenario(`F1 ${ruta}: al llegar a la primera o a la última página con el teclado, el foco no se pierde en body`, { reducedMotion: 'reduce' }, async (p) => {
+		await escenario(`F1 ${ruta}: el índice se recorre con Tab y Enter baja a la sección, con el foco en su título`, { reducedMotion: 'reduce' }, async (p) => {
 			await p.goto(`${origen}${ruta}`);
 			await p.waitForTimeout(500);
-			await p.locator('.ficha.abierta .pag-sig').focus();
+			const enlace = p.locator('.ficha.abierta .indice-pg a').nth(1);
+			await enlace.focus();
+			exigir(await enlace.evaluate((a) => a.matches(':focus-visible')), 'el enlace del índice no muestra el foco');
+			const id = (await enlace.getAttribute('href')).slice(1);
 			await p.keyboard.press('Enter');
-			await p.waitForTimeout(900);
-			exigir((await posicion(p)).trim().startsWith('2 /'), `no pasó a la página 2 (${(await posicion(p)).trim()})`);
-			await p.locator('.ficha.abierta .pag-ant').focus();
-			await p.keyboard.press('Enter');
-			await p.waitForTimeout(900);
-			exigir((await posicion(p)).trim().startsWith('1 /'), `no volvió a la página 1 (${(await posicion(p)).trim()})`);
-			exigir(await p.locator('.ficha.abierta .pag-ant').isDisabled(), '«Anterior» no quedó apagado en la página 1');
-			let f = await foco(p);
-			exigir(f.startsWith('BUTTON') && f.includes('pag-sig'), `en la primera página el foco quedó en ${f} (debía pasar a «Siguiente»)`);
-			// hasta la última: «Siguiente» se apaga con el foco puesto y el foco pasa a «Anterior»
-			for (let n = 0; n < 12 && !(await p.locator('.ficha.abierta .pag-sig').isDisabled()); n++) {
-				await p.keyboard.press('Enter');
-				await p.waitForTimeout(900);
-			}
-			exigir(await p.locator('.ficha.abierta .pag-sig').isDisabled(), '«Siguiente» no se apagó en la última página');
-			f = await foco(p);
-			exigir(f.startsWith('BUTTON') && f.includes('pag-ant'), `en la última página el foco quedó en ${f} (debía pasar a «Anterior»)`);
+			await p.waitForTimeout(700);
+			const t = await p.evaluate((i) => Math.round(document.getElementById(i).getBoundingClientRect().top - document.querySelector('.ficha .hojas').getBoundingClientRect().top), id);
+			exigir(Math.abs(t) < 6, `la sección #${id} quedó a ${t} px del borde de arriba`);
+			const f = await foco(p);
+			exigir(/^H[1-3]/.test(f), `el foco quedó en ${f} (debía estar en el título de la sección)`);
 		});
 	}
 
@@ -310,16 +300,20 @@ try {
 		exigir(m.contacto <= m.alto + 1, `«Contacto» termina en ${m.contacto} px`);
 	});
 
-	// B5: en la tapa de Logística, a 320 × 640 y 360 × 640, el paginador no tapa «Esquema, sin escala».
+	// B5: la tapa de Logística se lee en una sola página (sin paginador): a 320 × 640 y 360 × 640, «Esquema, sin escala» queda a la vista
+	// sobre los lomos de abajo al llegar a ella con el teclado o con un ancla (2.4.11: scroll-padding-bottom).
 	for (const [ancho, alto] of [[320, 640], [360, 640]]) {
-		await escenario(`B5 el paginador no tapa «Esquema, sin escala» en ${ancho} × ${alto}`, { reducedMotion: 'reduce', viewport: { width: ancho, height: alto } }, async (p) => {
+		await escenario(`B5 los lomos no tapan «Esquema, sin escala» en ${ancho} × ${alto} y no hay paginador`, { reducedMotion: 'reduce', viewport: { width: ancho, height: alto } }, async (p) => {
 			await p.goto(`${origen}/#logistica`);
 			await p.waitForTimeout(700);
+			exigir(await p.evaluate(() => !document.querySelector('.ficha.abierta .paginador')?.checkVisibility()), 'el paginador está a la vista');
+			await p.evaluate(() => document.querySelector('.ficha.abierta figcaption').scrollIntoView({ block: 'end' }));
+			await p.waitForTimeout(400);
 			const m = await p.evaluate(() => ({
 				leyenda: Math.round(document.querySelector('.ficha.abierta figcaption').getBoundingClientRect().bottom),
-				paginador: Math.round(document.querySelector('.ficha.abierta .paginador').getBoundingClientRect().top),
+				lomos: Math.round(document.querySelector('.lomos').getBoundingClientRect().top),
 			}));
-			exigir(m.leyenda <= m.paginador, `la leyenda termina en ${m.leyenda} px y el paginador empieza en ${m.paginador}`);
+			exigir(m.leyenda <= m.lomos, `la leyenda termina en ${m.leyenda} px y los lomos empiezan en ${m.lomos}`);
 		});
 	}
 

@@ -1,26 +1,33 @@
 ---
-titulo: "Multi-company back end with each company's data isolated"
-resumen: "A system for several companies and joint ventures: each one sees only its own data and management sees the whole."
+titulo: "Multi-company platform and its earlier attempt"
+# Page and preview title: with « | Matías Ariel Ormeño» it has to stay at 60 characters or fewer (same key as the Spanish file).
+tituloPagina: "Multi-company platform"
+resumen: "A first system to replace the management one was put on hold; then, a platform where each company sees only its own data and management sees the whole."
 caminos: [tecnico]
-orden: 6
+orden: 5
 estado: publicado
-resultadoCorto: "Nine modules in TypeScript and PostgreSQL, with tests that one company cannot see another's data. Not in production."
+resultadoCorto: "First attempt on hold, never used; platform with nine modules, not yet in production."
 contexto: "Private security company in San Juan, Argentina"
-rol: "Design, direction and verification"
+rol: "Design, development and verification"
 autoria:
-  yo: "I defined with management what it had to solve, designed the architecture and verify each delivery with tests."
-  ia: "Conceived and designed by me; developed with AI under my direction."
-  verificacion: "Automated tests, mutation tests (rules are broken on purpose to check that some test catches it), invariants and documented architecture decisions. Everything is developed with fictitious data."
+  yo: "I proposed the replacement and defined the feasibility tests and what had to be met to call them good. Then I defined with management what the platform had to solve, designed the architecture and verify each delivery with tests."
+  verificacion: "In the first attempt, the migration passed 275 of 275 reconciliation checks and CAEs (electronic invoice authorization codes) were obtained in ARCA’s (Argentina’s tax authority) test environment. The platform has automated tests, mutation tests (rules are broken on purpose to check that some test catches it), invariants and documented architecture decisions; it is developed with fictitious data."
 ---
 
 ## Problem
 
-Management was spread across several companies and joint ventures, each handled separately. General management asked for a way to bring them together in one place.
+The company manages several companies and joint ventures, each handled separately, with an old, limited and closed management system. I proposed replacing it on my own initiative: nobody asked me to. It was a big risk: if the new system did not keep the data, did not isolate each company from the others or did not issue invoices, it was useless. The work later continued on a multi-company platform, requested by general management to bring everything together in one place.
 
-## What was built
+## First attempt: replacing the system (on hold)
 
-- Technologies: strict TypeScript, Node.js with Fastify for the API, Next.js for the web app and PostgreSQL, with Row-Level Security so that each entity can read only its own data.
-- A multi-company platform: each entity sees only its own data and management sees the whole.
+- **First, three feasibility tests**, before writing the system: that the data migration would reconcile, that each company would be isolated from the others, and that electronic invoicing would work in ARCA's test environment (homologation). The three gave a favorable result.
+- **Then, a multi-company system** with a payroll engine, data migration from the previous system, electronic invoicing and local AI to query the data. Technologies: TypeScript and PostgreSQL; Python for the migration.
+- I started it in the first half of 2026 and it was put on hold without ever going into use.
+
+## The multi-company platform (no production)
+
+- Technologies: strict TypeScript, Node.js for the API, a web app and PostgreSQL, with Row-Level Security so that each entity can read only its own data.
+- Each entity sees only its own data and management sees the whole.
 - Nine modules: core, organization, accounting (general ledger), treasury, Argentine taxes, compliance, operations, sales and shared services. Plus an API and a web app.
 
 ## How it is verified
@@ -30,10 +37,14 @@ Management was spread across several companies and joint ventures, each handled 
 - Mutation tests: a rule is broken on purpose in a copy of the code and some test must fail. They run separately, at the close of each stage.
 - The API has a written contract (OpenAPI), a versioned baseline, and tests that check that every response complies with it and that a change does not break it.
 - The architecture decisions are documented: 33 so far.
-- Everything is developed with fictitious data.
+- The platform is developed with fictitious data.
 
 ## Status
 
-Under local development, with fictitious data. No production, no cloud and not yet used by the company. It follows the case "Replacing a legacy management system", which was put on hold.
+The first attempt is on hold and the platform is its continuation: under local development, with fictitious data. No production, no cloud and not yet used by the company.
 
 It is described as a reference: because it is a company system, no screenshots, links or data are shown.
+
+## What I learned
+
+Midway through the first attempt I noticed that most of the recent decisions were technical rather than product decisions: there was no plan for what to build and when to call something finished. I put together a master plan with versions and a definition of done for each.

@@ -1,5 +1,7 @@
 ---
 titulo: "Capacitación de IA para el área administrativa"
+# Título de la pestaña y de la vista previa: con « | Matías Ariel Ormeño» tiene que quedar en 60 caracteres o menos.
+tituloPagina: "Capacitación de IA para administración"
 resumen: "Un curso de 20 sesiones para que el área administrativa use IA en su trabajo diario. Ya dicté el primer bloque: IA en Excel, Word, PowerPoint y correo."
 caminos: [tecnico]
 orden: 7
@@ -8,8 +10,7 @@ resultadoCorto: "Ya dicté el primer bloque: IA en Excel, Word, PowerPoint y cor
 contexto: "Empresa de seguridad privada de San Juan"
 rol: "Diseño y dictado"
 autoria:
-  yo: "Definí el programa y el contenido, y lo dicto yo."
-  ia: "Material y kit de práctica elaborados con IA; los revisé yo."
+  yo: "Definí el programa y el contenido, y lo dicto yo. El material y el kit de práctica los elaboré con IA y los revisé."
   verificacion: "Reviso el curso con la devolución del equipo."
 ---
 

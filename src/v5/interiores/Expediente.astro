@@ -2,13 +2,15 @@
 // La página de caso «Expediente»: una ficha fija del color de la carpeta (Técnico e IA)
 // con una tapa-carátula y las hojas claras de lectura, la cifra, la autoría y el cierre. El script de la ficha
 // (pestanas.ts) le agrega el paginador. Todo el contenido sale del modelo (caso.ts); acá solo se dibuja.
-// Sin JavaScript, las páginas van una debajo de la otra y la última lleva «Volver». Con JavaScript, el botón de la tapa («Leer el
-// caso en una página») hace lo mismo a pedido (caso.ts le pone la clase `una-pagina`) y, al imprimir, el caso sale siempre entero.
+// El caso se lee en UNA página con desplazamiento (clase `una-pagina` desde el HTML): las hojas van una debajo de la otra, con un
+// índice de anclas en la tapa y sin paginador; la última lleva «Volver». Una sección que el modelo partió en varias páginas (para el
+// carrusel que ya no hay) se junta en una sola hoja, y la parte que seguía conserva su ancla. Al imprimir, el caso sale siempre entero.
 import Bloques from './Bloques.astro';
 import EnlaceArchivo from '../EnlaceArchivo.astro';
 import EnlacesDeContacto from '../EnlacesDeContacto.astro';
+import IndiceDePagina from '../IndiceDePagina.astro';
 import type { ModeloCaso } from './caso.ts';
-import type { DatosFicha } from '../datos';
+import { partirNombre, type DatosFicha } from '../datos';
 import Utiles from '../Utiles.astro';
 import { idiomaDe, traductor } from '../../i18n/idioma';
 
@@ -25,19 +27,31 @@ interface Props {
 	nombreCaso: string;
 }
 const { modelo, carpeta, volver, demo, borrador = false, nombreCaso } = Astro.props;
-const { titulo, caratula, paginas } = modelo;
+const { titulo, caratula } = modelo;
+// Las continuaciones («Contexto · 2») se juntan con su hoja: leídas de corrido no son otra página.
+type Hoja = Extract<(typeof modelo.paginas)[number], { tipo: 'hoja' }>;
+type PaginaVista = Exclude<(typeof modelo.paginas)[number], { tipo: 'hoja' }> | (Hoja & { partes: { id?: string; bloques: Hoja['bloques'] }[] });
+const paginas: PaginaVista[] = [];
+for (const p of modelo.paginas) {
+	const previa = paginas[paginas.length - 1];
+	if (p.tipo !== 'hoja') paginas.push(p);
+	else if (p.solapa.continuacion && previa && previa.tipo === 'hoja' && 'partes' in previa) previa.partes.push({ id: p.id, bloques: p.bloques });
+	else paginas.push({ ...p, partes: [{ bloques: p.bloques }] });
+}
+const indice = paginas.filter((p) => p.tipo !== 'mas').map((p) => ({ id: p.id, texto: p.titulo }));
+const solapa = partirNombre(carpeta);
 const t = traductor(idiomaDe(Astro.currentLocale));
 ---
 
 <section
-	class:list={['ficha', 'fija', `c-${carpeta.color}`, `p${carpeta.posicion}`, 'expediente']}
+	class:list={['ficha', 'fija', 'una-pagina', `c-${carpeta.color}`, `p${carpeta.posicion}`, 'expediente']}
 	id="caso"
 	data-nombre={`${t('Caso', 'Case')}: ${nombreCaso}`}
 	aria-labelledby="t-h1"
 >
 	<div class="ficha-cabeza">
-		<p class="oreja"><span class="num">{carpeta.numero}</span><b>{carpeta.nombre}</b></p>
-		<Utiles izquierda={carpeta.posicion >= 4}>
+		<p class="oreja"><span class="num">{carpeta.numero}</span><b>{solapa.principal}{solapa.resto && <span class="o-resto">{solapa.resto}</span>}</b></p>
+		<Utiles izquierda={carpeta.posicion >= 4} ficha={carpeta.nombre}>
 			<a slot="cerrar" class="cerrar" href={volver.href} data-salir><span>{t('Cerrar', 'Close')}</span><span class="solo-lector">{t(`: volver a ${carpeta.nombre}`, `: back to ${carpeta.nombre}`)}</span></a>
 		</Utiles>
 	</div>
@@ -74,16 +88,7 @@ const t = traductor(idiomaDe(Astro.currentLocale));
 							</dl>
 						)
 					}
-					<button
-						type="button"
-						class="enlace una-pagina-btn"
-						data-una-pagina
-						data-texto-una={t('Leer el caso en una página', 'Read the case on one page')}
-						data-texto-paginas={t('Volver a leerlo por páginas', 'Go back to reading it by pages')}
-						data-aviso-una={t('El caso se muestra completo, en una sola página.', 'The case is now shown in full, on a single page.')}
-						data-aviso-paginas={t('El caso se muestra por páginas.', 'The case is now shown by pages.')}
-					>{t('Leer el caso en una página', 'Read the case on one page')}</button>
-					<p class="solo-lector" role="status" data-una-aviso></p>
+					<IndiceDePagina items={indice} rotulo={t('En esta página', 'On this page')} />
 				</div>
 			</div>
 		</article>
@@ -93,14 +98,10 @@ const t = traductor(idiomaDe(Astro.currentLocale));
 				p.tipo === 'hoja' ? (
 					<article class="pagina de-hoja" id={p.id} data-titulo={p.titulo}>
 						<div class="pg c-pliego">
-							{p.solapa.continuacion ? (
-								<p class="solapa-h"><span class="num" aria-hidden="true">{p.solapa.numero}</span>{p.solapa.texto}<span class="sigue">{t(', continuación', ', continued')}</span></p>
-							) : (
-								<h2 class="solapa-h"><span class="num" aria-hidden="true">{p.solapa.numero}</span>{p.solapa.texto}</h2>
-							)}
+							<h2 class="solapa-h"><span class="num" aria-hidden="true">{p.solapa.numero}</span>{p.solapa.texto}</h2>
 							<div class="pliego">
 								<span class="folio" aria-hidden="true">{p.solapa.numero}</span>
-								<div class="lectura"><Bloques bloques={p.bloques} /></div>
+								<div class="lectura">{p.partes.map((parte) => <Bloques bloques={parte.bloques} idPrimero={parte.id} />)}</div>
 							</div>
 						</div>
 					</article>
@@ -133,10 +134,11 @@ const t = traductor(idiomaDe(Astro.currentLocale));
 				) : p.tipo === 'autoria' ? (
 					<article class="pagina" id={p.id} data-titulo={p.titulo}>
 						<div class="pg">
-							<h2 class="pg-sub">{t('Mi parte', 'My part')} <span class="resto">{t('y autoría', 'and authorship')}</span></h2>
+							<h2 class="pg-sub">{t('Mi parte', 'My part')}</h2>
 							{p.filas.map((f) => (
 								<div class={`quien ${f.clave}`}>
-									<p class="rotulo">{f.rotulo}</p>
+									{/* la primera fila ya lleva el título «Mi parte»: sin el rótulo repetido */}
+									{f.clave !== 'yo' && <p class="rotulo">{f.rotulo}</p>}
 									<p>{f.texto}</p>
 								</div>
 							))}

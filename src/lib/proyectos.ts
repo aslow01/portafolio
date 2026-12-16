@@ -56,7 +56,7 @@ export interface ProyectoVista {
 	/** `true` si el texto es el fijo de lib/opciones.ts y no el de una entrada. */
 	sinTitulo: boolean;
 	orden: number;
-	/** Las filas de «Quién hizo qué» con texto, en orden yo / ia / verif. Sin ninguna, no se dibuja la carta de atrás. */
+	/** Las filas de «Mi parte» con texto, en orden yo / ia / verif. Sin ninguna, no se dibuja la carta de atrás. */
 	filas: ReturnType<typeof filasAutoria>;
 	/** Enlaces externos de la pieza (vacío hasta que exista el repositorio). */
 	enlaces: EnlaceProyecto[];

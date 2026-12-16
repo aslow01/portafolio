@@ -67,7 +67,8 @@ if (typeof HTMLDialogElement === 'function') {
 		const flujo = d.getElementById(id);
 		if (!flujo) return;
 		const titulo = flujo.querySelector('.autoria-t');
-		const textoTitulo = titulo?.textContent?.trim() || tituloAutoria;
+		// Los nodos del título (con su «: nombre de la demo» solo para el lector, que da nombre propio a cada hoja) pasan al <h2>.
+		const nodosTitulo = titulo ? Array.from(titulo.childNodes) : [];
 		titulo?.remove(); // en la hoja, el título es el <h2> de su cabeza
 
 		const dlg = crear('dialog', 'hoja hoja-autoria');
@@ -76,11 +77,13 @@ if (typeof HTMLDialogElement === 'function') {
 		const oreja = crear('div', 'hoja-oreja');
 		oreja.setAttribute('aria-hidden', 'true');
 		const solapa = crear('span', 'oreja');
-		solapa.append(crear('span', 'num', '03'), crear('span', '', tr('Autoría', 'Authorship')));
+		solapa.append(crear('span', 'num', '03'), crear('span', '', tr('Mi parte', 'My part')));
 		oreja.append(solapa);
 		const cuerpo = crear('div', 'hoja-cuerpo');
 		const cabeza = crear('div', 'hoja-cabeza');
-		const h = crear('h2', '', textoTitulo);
+		const h = crear('h2');
+		if (nodosTitulo.length > 0) h.append(...nodosTitulo);
+		else h.textContent = tituloAutoria;
 		h.id = `${dlg.id}-t`;
 		h.tabIndex = -1;
 		const x = crear('button', 'cerrar-hoja', tr('Cerrar', 'Close'));

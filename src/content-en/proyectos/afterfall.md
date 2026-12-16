@@ -5,6 +5,6 @@ resumen: "Survival game against the infected, planned for Unreal Engine. It is c
 estado: en-desarrollo
 orden: 2
 autoria:
-  yo: "Conceived, designed and directed by me; I develop it with AI."
+  yo: "Conceived and designed by me."
 borrador: false
 ---

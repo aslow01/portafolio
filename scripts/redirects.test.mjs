@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { conDist, DIST } from './dist.mjs';
 
 const texto = readFileSync(new URL('../public/_redirects', import.meta.url), 'utf8');
-const reglas = texto
+const todas = texto
 	.split(/\r?\n/)
 	.map((l) => l.trim())
 	.filter((l) => l && !l.startsWith('#'))
@@ -14,12 +14,17 @@ const reglas = texto
 		const [origen, destino, estado, ...resto] = l.split(/\s+/);
 		return { origen, destino, estado, resto };
 	});
+// Dos familias: las rutas de medición /o/<canal>/ y las direcciones que dejaron de existir (casos fusionados).
+const reglas = todas.filter((r) => r.origen.startsWith('/o/'));
+const antiguas = todas.filter((r) => !r.origen.startsWith('/o/'));
 
 /** Canal -> página a la que lleva su ruta (con barra final). */
 const CANALES = {
 	'cv-tecnico': '/tecnico/',
+	'cv-infra': '/tecnico/',
 	'cv-logistica': '/logistica/',
 	'cv-en': '/en/',
+	'cv-infra-en': '/en/tecnico/',
 	linkedin: '/',
 	postulaciones: '/tecnico/',
 	portales: '/',
@@ -32,10 +37,10 @@ const existe = (ruta) => {
 };
 
 test('todas las reglas tienen origen, destino y estado, y solo apuntan a direcciones del mismo sitio', () => {
-	assert.ok(reglas.length > 0);
-	for (const r of reglas) {
+	assert.ok(todas.length > 0);
+	for (const r of todas) {
 		assert.deepEqual(r.resto, [], `sobra algo en la regla ${r.origen}`);
-		assert.match(r.origen, /^\/o\/[a-z-]+(\/(\*)?)?$/, `origen inesperado: ${r.origen}`);
+		assert.match(r.origen, /^(\/o\/[a-z-]+(\/(\*)?)?|\/(en\/)?casos\/[a-z-]+\/?)$/, `origen inesperado: ${r.origen}`);
 		assert.match(r.destino, /^\/(:splat|o\/[a-z-]+\/|[a-z/-]*\/)?$/, `destino inesperado: ${r.destino}`);
 		assert.doesNotMatch(r.destino, /\/\//, `destino con otro origen: ${r.destino}`);
 		assert.ok(['200', '301'].includes(r.estado), `estado inesperado en ${r.origen}: ${r.estado}`);
@@ -44,7 +49,7 @@ test('todas las reglas tienen origen, destino y estado, y solo apuntan a direcci
 
 test('cada canal tiene su ruta sin barra (301), su ruta exacta (200 a la página) y el comodín, en ese orden', () => {
 	for (const [canal, pagina] of Object.entries(CANALES)) {
-		const propias = reglas.filter((r) => r.origen.startsWith(`/o/${canal}`));
+		const propias = reglas.filter((r) => r.origen === `/o/${canal}` || r.origen.startsWith(`/o/${canal}/`));
 		assert.deepEqual(
 			propias.map((r) => [r.origen, r.destino, r.estado]),
 			[
@@ -95,4 +100,26 @@ test('public/_headers manda X-Robots-Tag: noindex para /o/* y no lo pone en el r
 
 test('el build lleva la regla noindex de /o/* en dist/_headers', conDist, () => {
 	assert.match(readFileSync(join(DIST, '_headers'), 'utf8'), /^\/o\/\*\s*\r?\n\s+X-Robots-Tag: noindex$/m);
+});
+
+test('el caso del reemplazo del sistema de gestión (fusionado el 16/12/2026) redirige con 301 al de la plataforma, en español y en inglés, con y sin barra final', () => {
+	assert.deepEqual(
+		antiguas.map((r) => [r.origen, r.destino, r.estado]),
+		[
+			['/casos/reemplazo-erp-facturacion', '/casos/plataforma-multiempresa/', '301'],
+			['/casos/reemplazo-erp-facturacion/', '/casos/plataforma-multiempresa/', '301'],
+			['/en/casos/reemplazo-erp-facturacion', '/en/casos/plataforma-multiempresa/', '301'],
+			['/en/casos/reemplazo-erp-facturacion/', '/en/casos/plataforma-multiempresa/', '301'],
+		],
+	);
+	for (const carpeta of ['content', 'content-en']) {
+		assert.ok(existsSync(new URL(`../src/${carpeta}/casos/plataforma-multiempresa.md`, import.meta.url)), `falta el caso fusionado en ${carpeta}`);
+		assert.ok(!existsSync(new URL(`../src/${carpeta}/casos/reemplazo-erp-facturacion.md`, import.meta.url)), `el caso viejo sigue en ${carpeta}`);
+	}
+});
+
+test('el build no tiene la página del caso viejo y sí la del fusionado (y la regla viaja en dist/_redirects)', conDist, () => {
+	for (const ruta of ['casos/reemplazo-erp-facturacion', 'en/casos/reemplazo-erp-facturacion']) assert.ok(!existsSync(join(DIST, ruta)), `dist tiene ${ruta}`);
+	for (const ruta of ['casos/plataforma-multiempresa', 'en/casos/plataforma-multiempresa']) assert.ok(existsSync(join(DIST, ruta, 'index.html')), `dist no tiene ${ruta}`);
+	assert.match(readFileSync(join(DIST, '_redirects'), 'utf8'), /^\/casos\/reemplazo-erp-facturacion\/ \/casos\/plataforma-multiempresa\/ 301$/m);
 });

@@ -1,15 +1,16 @@
 ---
 titulo: "Dashboards for management, with numbers that add up"
+# Título de la pestaña y de la vista previa: con « | Matías Ariel Ormeño» tiene que quedar en 60 caracteres o menos.
+tituloPagina: "Management dashboards that add up"
 resumen: "Billing, collections and overdue dashboards for management, in which every breakdown adds up to the total."
 caminos: [tecnico]
-orden: 5
+orden: 6
 estado: publicado
 resultadoCorto: "In use by management since the second half of 2026."
 contexto: "Private security company in San Juan, Argentina"
-rol: "Design, direction and verification"
+rol: "Design, development and verification"
 autoria:
   yo: "I defined what management needed to see and verified the numbers."
-  ia: "Conceived and designed by me; developed with AI under my direction."
   verificacion: "The automated tests and an automated walkthrough of the 25 pages check that every breakdown adds up to the total; I review the numbers before each delivery."
 ---
 
@@ -22,7 +23,7 @@ Management needed to see billing, collections and overdue balances without havin
 - A viewer that takes the files exported by the management system, recognizes what type each one is and cleans them with rules that can be audited.
 - 25 pages of billing, collections and overdue dashboards, to see the numbers without opening those files.
 - An AI assistant that only writes up numbers that have already been calculated: it calculates nothing.
-- Technologies: Python, pandas and Streamlit.
+- Technologies: Python, to clean the files and build the dashboards.
 
 ## Honesty rules
 

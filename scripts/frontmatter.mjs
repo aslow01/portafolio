@@ -51,9 +51,9 @@ export function esBorrador(datos) {
 
 /**
  * Lee el bloque `prueba:` de una demo (extracto de una prueba, 6.10): `archivo`, `desde`, `hasta`,
- * `codigo` (bloque literal `|`), `autoria` y, opcional, `commit`. Solo entiende esa forma; si falta algo o viene de
+ * `codigo` (bloque literal `|`) y, opcionales, `autoria` y `commit`. Solo entiende esa forma; si falta algo o viene de
  * otra manera, lo avisa en `problemas` en vez de suponer. Sin bloque `prueba:` no hay prueba.
- * @returns {{ prueba: undefined | { archivo: string, desde: number, hasta: number, codigo: string, autoria: string, commit?: string }, problemas: string[] }}
+ * @returns {{ prueba: undefined | { archivo: string, desde: number, hasta: number, codigo: string, autoria?: string, commit?: string }, problemas: string[] }}
  */
 export function leerPrueba(texto) {
 	const m = texto.match(/^---\r?\n([\s\S]*?)\r?\n---/);
@@ -105,7 +105,7 @@ export function leerPrueba(texto) {
 		}
 	}
 
-	for (const c of ['archivo', 'desde', 'hasta', 'codigo', 'autoria']) {
+	for (const c of ['archivo', 'desde', 'hasta', 'codigo']) {
 		if (!campos[c]) problemas.push(`prueba.${c} falta o está vacío`);
 	}
 	if (campos.commit !== undefined && !/^[0-9a-f]{7,40}$/.test(campos.commit)) {
@@ -116,7 +116,7 @@ export function leerPrueba(texto) {
 	if (campos.desde && !Number.isInteger(desde)) problemas.push(`prueba.desde no es un número entero: "${campos.desde}"`);
 	if (campos.hasta && !Number.isInteger(hasta)) problemas.push(`prueba.hasta no es un número entero: "${campos.hasta}"`);
 	if (problemas.length) return { prueba: undefined, problemas };
-	const prueba = { archivo: campos.archivo, desde, hasta, codigo: campos.codigo, autoria: campos.autoria };
+	const prueba = { archivo: campos.archivo, desde, hasta, codigo: campos.codigo, ...(campos.autoria ? { autoria: campos.autoria } : {}) };
 	return { prueba: campos.commit ? { ...prueba, commit: campos.commit } : prueba, problemas };
 }
 

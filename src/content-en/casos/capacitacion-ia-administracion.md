@@ -1,5 +1,7 @@
 ---
 titulo: "AI training for the administration team"
+# Título de la pestaña y de la vista previa: con « | Matías Ariel Ormeño» tiene que quedar en 60 caracteres o menos.
+tituloPagina: "AI training for administration"
 resumen: "A 20-session course for the administration team to use AI in their daily work. I have already taught the first block: AI in Excel, Word, PowerPoint and email."
 caminos: [tecnico]
 corte: 2
@@ -9,8 +11,7 @@ resultadoCorto: "I have already taught the first block: AI in Excel, Word, Power
 contexto: "Private security company in San Juan, Argentina"
 rol: "Design and teaching"
 autoria:
-  yo: "I defined the program and the content, and I teach it."
-  ia: "Material and practice kit prepared with AI; I reviewed them."
+  yo: "I defined the program and the content, and I teach it. I prepared the material and the practice kit with AI and reviewed them."
   verificacion: "I review the course with the team’s feedback."
 ---
 

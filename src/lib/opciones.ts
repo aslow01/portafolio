@@ -22,7 +22,7 @@ export const novela: {
 	texto: string;
 	/** Lo que sigue, en tono atenuado (sin la autoría: esa va en la carta de atrás). */
 	aparte: string;
-	/** Las tres filas de «Quién hizo qué» de la carta de atrás. */
+	/** Las tres filas de «Mi parte» de la carta de atrás. */
 	autoria: Autoria;
 } = {
 	tipo: 'novela',
@@ -33,7 +33,7 @@ export const novela: {
 	texto: 'Novela de terror por contagio, en dos libros.',
 	aparte: 'Trabajo en esta historia desde alrededor de 2018; en 2026 tomó impulso.',
 	autoria: {
-		yo: 'La escribo yo solo: la historia y cada capítulo.',
+		yo: 'Escribo la historia y cada capítulo.',
 		ia: '',
 		verificacion: '',
 	},
@@ -49,7 +49,7 @@ export const novelaEn: typeof novela = {
 	texto: 'A horror novel about contagion, in two books.',
 	aparte: 'I have been working on this story since around 2018; it gained momentum in 2026.',
 	autoria: {
-		yo: 'I write it alone: the story and every chapter.',
+		yo: 'I write the story and every chapter.',
 		ia: '',
 		verificacion: '',
 	},

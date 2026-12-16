@@ -370,6 +370,58 @@ html.con-ficha, html.con-ficha body { overflow: hidden; }
 	.pg-sub { font-size: min(6vw, 12svh); }
 }
 
+/* ---------- Una sola página («una-pagina») ----------
+   /tecnico/, cada caso y Demos se leen de corrido: las páginas de la ficha van una debajo de la otra, dentro de `.hojas`, que es
+   lo que se desplaza. Sin paginador ni flechas; cada página es una sección con su título y un filete entre una y otra. Las que
+   traen una pieza animada la arman al llegar a la pantalla (pestanas.ts). Es lo mismo que hace `.sin-js` con la ficha en el flujo. */
+.ficha.una-pagina .hojas {
+	display: block;
+	overflow-x: hidden;
+	overflow-y: auto;
+	scroll-snap-type: none;
+	scrollbar-width: thin;
+	/* los lomos de abajo (celular) no tapan el final */
+	padding-bottom: calc(var(--lomos) + env(safe-area-inset-bottom, 0px));
+	/* ni lo que recibe el foco con Tab, o con un ancla del índice: no queda debajo de los lomos fijos (2.4.11, 320 a 360 px) */
+	scroll-padding-bottom: calc(var(--lomos) + env(safe-area-inset-bottom, 0px) + 12px);
+}
+.ficha.una-pagina .hojas::-webkit-scrollbar { display: initial; }
+.ficha.una-pagina .paginador { display: none; }
+.ficha.una-pagina .pagina {
+	flex: none;
+	overflow: visible;
+	scroll-snap-align: none;
+	scroll-snap-stop: normal;
+	background: var(--fondo);
+}
+.ficha.una-pagina .pagina + .pagina { border-top: 1px solid var(--regla); }
+.ficha.una-pagina .pagina:last-child { padding-bottom: 40px; }
+.ficha.una-pagina .pg { align-content: start; }
+
+/* El índice de la página: solapas con el número y el nombre de la sección. Cada una es un enlace de 44 px o más. */
+.indice-pg { display: grid; gap: 6px; }
+.indice-pg ol { display: flex; flex-wrap: wrap; gap: 4px; }
+.indice-pg a {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 44px;
+	padding: 0 24px 0 12px;
+	background: var(--oscuro);
+	color: var(--texto);
+	clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 100%, 0 100%);
+	font-family: var(--f-cartel);
+	font-stretch: 85%;
+	font-weight: 700;
+	font-size: 17px;
+	line-height: 1.1;
+	text-decoration: none;
+}
+.indice-pg a .num { font-size: 14px; color: var(--texto-2); }
+.indice-pg a:hover { background: var(--luz); }
+/* Con foco el recorte de la esquina se quita: se comía el anillo */
+.indice-pg a:focus-visible { clip-path: none; outline: 3px solid var(--texto); outline-offset: 3px; box-shadow: none; }
+
 /* ---------- Paginador: anterior, posición «1 / 4» con solapas chicas, siguiente ---------- */
 .paginador {
 	position: relative;
@@ -385,6 +437,10 @@ html.con-ficha, html.con-ficha body { overflow: hidden; }
 	background: var(--fondo);
 }
 .sin-js .paginador { display: none; }
+/* En escritorio y apaisado los lomos van a la derecha y el paginador quedaba pegado al borde inferior (las solapas llegaban hasta el último
+   píxel): un respiro debajo, en el color de la ficha. En celular ya lo separan los lomos de abajo. */
+@media (min-width: 1024px) { .paginador { margin-bottom: 22px; } }
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) { .paginador { margin-bottom: 8px; } }
 .pag-ant, .pag-sig {
 	display: flex;
 	align-items: center;
@@ -565,8 +621,9 @@ html.con-ficha, html.con-ficha body { overflow: hidden; }
 .lomos a:active { transform: translateY(-5px); }
 .lomos a:focus-visible { outline-offset: -5px; box-shadow: none; }
 @media (hover: hover) { .lomos a:not([aria-current], [data-actual]):hover { transform: translateY(-6px); } }
-/* Angosto (320–379 px): rótulo de 13 px, inicio más angosto. El nombre completo es el texto del enlace. */
-@media (max-width: 379px) {
+/* Angosto (320–419 px): rótulo de 13 px, inicio más angosto. El nombre completo es el texto del enlace. Con 14 px, «Desarrollo»
+   (la solapa activa, la más angosta) se partía en «Desarroll / o» entre 380 y 410 px. */
+@media (max-width: 419px) {
 	.lomos li.inicio { flex-basis: 40px; }
 	.lomos a { padding: 7px 1px 0 5px; }
 	.lomos .corto { font-size: 13px; letter-spacing: -0.015em; }
@@ -677,8 +734,15 @@ html:lang(en) .pag-lista button[aria-current]::after { content: '·  here'; }
 @media (max-width: 420px) {
 	.ficha-cabeza .idioma [aria-current], .ficha-cabeza .idioma .sep { display: none; }
 }
+/* La solapa de Logística llevaba «Logística y minería» y, desde su posición (37 % del ancho), se pisaba con «EN» y «Cerrar»: hasta
+   599 px dice solo «Logística» (la palabra que viaja desde la pestaña). El nombre completo sigue en el título de la ficha. */
+@media (max-width: 599px) {
+	.ficha.p3 .ficha-cabeza .oreja .o-resto { display: none; }
+}
 /* Celular muy angosto (320 px): la solapa baja un escalón, para que no se pise con las utilidades. */
 @media (max-width: 340px) {
 	.ficha-cabeza .oreja b { font-size: 15px; }
 	.ficha-cabeza .oreja { padding-right: calc(var(--corte) + 10px); gap: 7px; }
+	/* «Cerrar» con menos aire a los lados (sigue midiendo más de 44 px): «EN» queda fuera de la solapa de Logística. */
+	.ficha-cabeza .cerrar { padding: 0 8px; }
 }

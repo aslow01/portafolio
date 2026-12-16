@@ -25,8 +25,8 @@ test('la frase de prueba: lo que hizo Matías, la cifra del caso y desde cuándo
 	);
 });
 
-test('las tecnologías son las que Matías confirmó (10/12/2026)', () => {
-	assert.deepEqual([...tecnologias], ['TypeScript', 'JavaScript', 'Python', 'SQL', 'Svelte', 'Astro', 'n8n', 'Vitest', 'Playwright', 'Claude Code']);
+test('las tecnologías son las que Matías puede sostener (10/12/2026; lista única del 15/12/2026)', () => {
+	assert.deepEqual([...tecnologias], ['TypeScript', 'JavaScript', 'Python', 'SQL', 'React', 'Django', 'Svelte', 'Astro', 'n8n', 'Docker', 'Playwright', 'Claude Code']);
 });
 
 for (const [prefijo, rotulo] of [['', 'es'], ['/en', 'en']]) {

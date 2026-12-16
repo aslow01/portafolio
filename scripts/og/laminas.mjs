@@ -30,8 +30,8 @@ const LITERALES = {
 		ROTULO_CASO: 'Caso de estudio · anonimizado', // interiores/Expediente.astro
 	},
 	en: {
-		// tecnico.astro: «Software development and AI automation»; la línea no repite «AI», que ya está en el título.
-		TECNICO: { palabra: 'Software', resto: 'development and AI automation', linea: 'Remote' },
+		// tecnico.astro: «Software development and automation with AI» (la fórmula del CV en inglés, 16/12/2026).
+		TECNICO: { palabra: 'Software', resto: 'development and automation with AI', linea: 'Remote' },
 		LOGISTICA: { palabra: 'Logistics', resto: 'and mining' },
 		CASOS: { rotulo: 'Archive · anonymized cases', palabra: 'Case', resto: 'studies' },
 		ROTULO_CASO: 'Case study · anonymized',
@@ -150,7 +150,7 @@ function laminasDe(idioma) {
 			tamano: TAMANO.tecnico,
 			...decimal,
 			alt: en
-				? `${nombre.completo}. ${tecnico.nombre}: remote software development and AI automation. A 0.01 difference highlighted.`
+				? `${nombre.completo}. ${tecnico.nombre}: remote software development and automation with AI. A 0.01 difference highlighted.`
 				: `${nombre.completo}. ${tecnico.nombre}: ${TECNICO.palabra.toLowerCase()} ${TECNICO.resto}, remoto. Una diferencia de 0,01 resaltada.`,
 		},
 		{

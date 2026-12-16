@@ -94,7 +94,7 @@ test('los literales de la plantilla siguen escritos en su página de src/ (si el
 test('lo mismo en inglés: los literales de las láminas `en/…` siguen escritos en su página (la versión en inglés va al lado de la española)', () => {
 	// [lo que dice la página, la página, lo que dibuja la lámina si no es la misma frase]
 	const fuentes = [
-		['development and AI automation', 'src/pages/tecnico.astro'],
+		['development and automation with AI', 'src/pages/tecnico.astro'],
 		['Software <span', 'src/pages/tecnico.astro', 'Software'],
 		["'and mining'", 'src/v5/fichas/Logistica.astro', 'and mining'],
 		["'Archive · anonymized cases'", 'src/pages/casos/index.astro', 'Archive · anonymized cases'],

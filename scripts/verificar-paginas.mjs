@@ -2,6 +2,8 @@
 // Sirve dist/ con un servidor propio y abre con Chromium (Playwright) la portada con cada una de sus cinco fichas
 // abiertas (por el hash, `/#logistica`…), `/tecnico/`, el índice `/casos/`, los casos y la 404, en los tamaños de pantalla que fija
 // scripts/criterios-pantalla.mjs. Comprueba, en cada una:
+//   · (las fichas que se leen en UNA página, `una-pagina`: /tecnico/, cada caso y Demos, no se miden contra la pantalla: se comprueba que
+//     no haya paginador a la vista, ni desplazamiento horizontal en la región que se desplaza, y que cada sección tenga alto);
 //   · que cada página de la ficha entre en su pantalla (razón alto de contenido ÷ alto visible, con los topes de
 //     scripts/criterios-pantalla.mjs); las páginas sin ficha (`/casos/` y la 404) se miden como un solo «(documento)»:
 //     `documentElement.scrollHeight / innerHeight`, con los mismos topes;
@@ -102,8 +104,14 @@ try {
 				const ficha = document.querySelector('.ficha.abierta') ?? document.querySelector('.ficha.fija');
 				const paginasDeLaFicha = ficha ? [...ficha.querySelectorAll('.pagina')] : [];
 				const de = document.documentElement;
+				const hojas = ficha?.querySelector('.hojas');
+				const paginador = ficha?.querySelector('.paginador');
 				return {
 					hayFicha: ficha !== null,
+					apilada: ficha?.classList.contains('una-pagina') ?? false,
+					paginadorVisible: paginador ? paginador.checkVisibility() : false,
+					desbordeHojas: hojas ? hojas.scrollWidth - hojas.clientWidth : 0,
+					secciones: paginasDeLaFicha.map((el) => ({ titulo: el.dataset.titulo ?? '(sin título)', alto: el.getBoundingClientRect().height })),
 					razones: paginasDeLaFicha.map((el) => ({ titulo: el.dataset.titulo ?? '(sin título)', razon: el.clientHeight > 0 ? el.scrollHeight / el.clientHeight : Infinity })),
 					documento: { alto: de.scrollHeight, visible: innerHeight },
 					desborde: de.scrollWidth - de.clientWidth,
@@ -113,7 +121,16 @@ try {
 			});
 			if (!sinFicha && !informe.hayFicha) fallos.push(`${donde}: no hay ninguna ficha abierta.`);
 			// Sin ficha (el índice y la 404) no hay páginas que medir: se mide el documento entero.
-			const razones = sinFicha ? [{ titulo: '(documento)', razon: razonDeDocumento(informe.documento.alto, informe.documento.visible) }] : informe.razones;
+			// Una ficha que se lee en una sola página no tiene «una pantalla por página»: no hay razón que medir.
+			const razones = sinFicha ? [{ titulo: '(documento)', razon: razonDeDocumento(informe.documento.alto, informe.documento.visible) }] : informe.apilada ? [] : informe.razones;
+			if (informe.apilada) {
+				for (const sec of informe.secciones) {
+					paginasMedidas++;
+					if (!(sec.alto > 0)) fallos.push(`${donde}: sección «${sec.titulo}» sin alto.`);
+				}
+				if (informe.paginadorVisible) fallos.push(`${donde}: la ficha se lee en una sola página y tiene el paginador a la vista.`);
+				if (informe.desbordeHojas > 0) fallos.push(`${donde}: la región que se desplaza desborda ${informe.desbordeHojas} px en horizontal.`);
+			}
 			for (const r of razones) {
 				paginasMedidas++;
 				if (!(maxima.get(tamano.nombre) >= r.razon)) maxima.set(tamano.nombre, r.razon);

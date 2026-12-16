@@ -25,11 +25,11 @@ export function cifraVisible(resultado: Resultado | undefined): Resultado | unde
 }
 
 /** Título de la sección de autoría y texto del botón que la abre (fichas Demos y hoja de autoría). */
-export const tituloAutoria = 'Mi parte y autoría';
-export const botonAutoria = 'Ver mi parte y la autoría';
+export const tituloAutoria = 'Mi parte';
+export const botonAutoria = 'Ver mi parte';
 /** Lo mismo, en el idioma pedido. */
-export const tituloAutoriaDe = (idioma: Idioma): string => (idioma === 'en' ? 'My part and authorship' : tituloAutoria);
-export const botonAutoriaDe = (idioma: Idioma): string => (idioma === 'en' ? 'See my part and authorship' : botonAutoria);
+export const tituloAutoriaDe = (idioma: Idioma): string => (idioma === 'en' ? 'My part' : tituloAutoria);
+export const botonAutoriaDe = (idioma: Idioma): string => (idioma === 'en' ? 'See my part' : botonAutoria);
 
 /** Filas del recuadro de autoría; una fila sin texto no va (nunca se muestra vacía). */
 export function filasAutoria(
