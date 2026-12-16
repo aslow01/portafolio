@@ -53,4 +53,4 @@ Además del cargador, puse al día la facturación de compras de enero a octubre
 
 ## Resultado
 
-Empecé el desarrollo en julio de 2026, antes de pasar a administración, y el programa está en uso diario desde agosto de 2026. Hoy carga más de 2.000 comprobantes por mes con sus órdenes de pago, y yo controlo el resultado. El promedio de 300 es por jornada, no un tope: el total del mes lo fija lo que llega y no todos los días son de carga. El equipo de administración lo usa todos los días, incluso cuando su autor no está.
+Empecé el desarrollo en julio de 2026, antes de pasar a administración en agosto, y el programa está en uso diario desde agosto de 2026. Hoy carga más de 2.000 comprobantes por mes con sus órdenes de pago, y yo controlo el resultado. El promedio de 300 es por jornada, no un tope: el total del mes lo fija lo que llega y no todos los días son de carga. El equipo de administración lo usa todos los días, incluso cuando su autor no está.

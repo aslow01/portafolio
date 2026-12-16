@@ -53,4 +53,4 @@ Besides the loader, I brought purchase invoicing up to date from January to Octo
 
 ## Result
 
-I started development in July 2026, before moving into administration, and the program has been in daily use since August 2026. Today it enters more than 2,000 documents per month with their payment orders, and I check the result. The average of 300 is per workday, not a cap: the month's total is set by what arrives, and not every day is an entry day. The administration team uses it every day, even when its author is not there.
+I started development in July 2026, before moving into administration in August, and the program has been in daily use since August 2026. Today it enters more than 2,000 documents per month with their payment orders, and I check the result. The average of 300 is per workday, not a cap: the month's total is set by what arrives, and not every day is an entry day. The administration team uses it every day, even when its author is not there.

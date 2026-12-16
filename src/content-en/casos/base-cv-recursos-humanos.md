@@ -7,7 +7,7 @@ estado: publicado
 resultadoCorto: "Used daily by human resources: a CV is found in seconds."
 uso: "Daily, by human resources"
 contexto: "Private security company in San Juan, Argentina"
-rol: "Design, development and verification"
+rol: "Design and development"
 autoria:
   yo: "I designed the database and its interface, and developed it with AI."
 ---

@@ -7,7 +7,7 @@ estado: publicado
 resultadoCorto: "En uso diario por recursos humanos: buscan un CV en segundos."
 uso: "Diario, por recursos humanos"
 contexto: "Empresa de seguridad privada de San Juan"
-rol: "Diseño, desarrollo y verificación"
+rol: "Diseño y desarrollo"
 autoria:
   yo: "Diseñé la base y su interfaz, y la desarrollé con IA."
 ---
