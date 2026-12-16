@@ -5,7 +5,7 @@ import { imagenesSociales } from './imagenes-sociales.ts';
 import type { Idioma } from '../i18n/idioma.ts';
 
 export const correo = 'contacto@matiasormeno.com.ar';
-export const linkedin = 'https://www.linkedin.com/in/mat%C3%ADas-orme%C3%B1o-98208a3b3';
+export const linkedin = 'https://www.linkedin.com/in/matiasormeno';
 /** Perfil público de GitHub (las demos viven en repositorios propios de esa cuenta). */
 export const github = 'https://github.com/aslow01';
 export const ubicacion = 'San Juan, Argentina';

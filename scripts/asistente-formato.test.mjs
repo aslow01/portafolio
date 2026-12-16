@@ -32,7 +32,7 @@ test('enlaces: el correo exacto, las tres demos, los repositorios públicos y el
 	}
 	assert.equal(permitido(`https://github.com/aslow01/demo-control-flota/`)?.href, 'https://github.com/aslow01/demo-control-flota');
 	assert.equal(permitido(linkedin)?.externo, true);
-	assert.equal(permitido('https://www.linkedin.com/in/matías-ormeño-98208a3b3')?.href, linkedin);
+	assert.equal(permitido('https://www.linkedin.com/in/matiasormeno')?.href, linkedin);
 });
 
 test('enlaces: todo lo demás se rechaza', () => {
