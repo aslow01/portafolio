@@ -14,7 +14,7 @@ routes = [
 #   Además del dominio real, la vista previa fija «vista-previa-28-11» de Pages (un solo subdominio, no todo *.pages.dev).
 ALLOWED_ORIGINS     = "https://matiasormeno.com.ar,https://www.matiasormeno.com.ar,https://vista-previa-28-11.matiasormeno-web.pages.dev"
 TURNSTILE_HOSTNAMES = "matiasormeno.com.ar,www.matiasormeno.com.ar,vista-previa-28-11.matiasormeno-web.pages.dev"
-MODELO              = "claude-haiku-5-5"   # [verificar] el identificador en la consola de Anthropic
+MODELO              = "claude-haiku-5-5"   # Solo informativo: el modelo está fijo en el código (MODELO_UNICO en src/handler.ts); otro valor se ignora y deja un aviso en el registro
 MAX_TOKENS_SALIDA   = "300"
 TOPE_DIA            = "40"                 # mensajes globales por día (UTC). Con 15 por visitante, tres IP lo agotan: es el techo de gasto, no una promesa de servicio
 TOPE_MES            = "500"                # mensajes globales por mes (gasto mínimo, pedido del 28/11/2026: peor caso en docs/43, sección 1)

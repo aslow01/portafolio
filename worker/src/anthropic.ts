@@ -35,6 +35,14 @@ export interface PedidoAnthropic {
 	tiempoMs: number;
 }
 
+/** Lo que la API informa de un pedido procesado: tokens (no es contenido del visitante) e identificador para reclamos. */
+export interface UsoAnthropic {
+	tokensEntrada: number;
+	tokensSalida: number;
+	tokensCache: number;
+	requestId: string | undefined;
+}
+
 export type ResultadoAnthropic =
 	| {
 			ok: true;
@@ -46,7 +54,8 @@ export type ResultadoAnthropic =
 			tokensCache: number;
 			requestId: string | undefined;
 	  }
-	| { ok: false; tipo: 'proveedor'; http: number | undefined }
+	/** `cobrado`: la API respondió 200 (procesó y cobró el pedido) pero no hay texto útil; en ese caso el cupo NO se devuelve. */
+	| ({ ok: false; tipo: 'proveedor'; http: number | undefined; cobrado: boolean } & Partial<UsoAnthropic>)
 	| { ok: false; tipo: 'tiempo' };
 
 const numero = (x: unknown): number => (typeof x === 'number' && Number.isFinite(x) ? x : 0);
@@ -68,34 +77,55 @@ export async function llamarAnthropic(p: PedidoAnthropic): Promise<ResultadoAnth
 		const res = await p.fetchFn(URL_ANTHROPIC, {
 			method: 'POST',
 			headers: { 'content-type': 'application/json', 'x-api-key': p.clave, 'anthropic-version': VERSION_API },
-			body: JSON.stringify({ model: p.modelo, max_tokens: p.maxTokens, system: sistema, messages: p.mensajes }),
+			body: JSON.stringify({
+				model: p.modelo,
+				max_tokens: p.maxTokens,
+				// Haiku 5.5 piensa por defecto (esfuerzo medio) y ese razonamiento se cobra como salida y come el tope de max_tokens.
+				// Responder sobre un contexto fijo no lo necesita; la documentación admite `disabled` con esfuerzo high o menor (el de fábrica es medium).
+				thinking: { type: 'disabled' },
+				system: sistema,
+				messages: p.mensajes,
+			}),
 			signal: control.signal,
 		});
-		if (!res.ok) return { ok: false, tipo: 'proveedor', http: res.status };
-		const datos: unknown = await res.json();
+		if (!res.ok) return { ok: false, tipo: 'proveedor', http: res.status, cobrado: false };
+		// Desde acá la API respondió 200: el pedido se procesó y se cobró, aunque no haya nada que mostrar.
+		const requestId = res.headers.get('request-id') ?? undefined;
+		const cobrado = (uso?: UsoAnthropic) => ({ ok: false, tipo: 'proveedor', http: res.status, cobrado: true, ...(uso ?? { requestId }) }) as const;
+		let datos: unknown;
+		try {
+			datos = await res.json();
+		} catch {
+			return vencio ? { ok: false, tipo: 'tiempo' } : cobrado();
+		}
+		const crudo = ((datos as { usage?: unknown } | null)?.usage ?? {}) as Record<string, unknown>;
+		const uso: UsoAnthropic = {
+			tokensEntrada: numero(crudo.input_tokens),
+			tokensSalida: numero(crudo.output_tokens),
+			tokensCache: numero(crudo.cache_read_input_tokens),
+			requestId,
+		};
+		if ((datos as { stop_reason?: unknown } | null)?.stop_reason === 'refusal') return cobrado(uso);
 		const contenido = (datos as { content?: unknown } | null)?.content;
-		if (!Array.isArray(contenido)) return { ok: false, tipo: 'proveedor', http: res.status };
+		if (!Array.isArray(contenido)) return cobrado(uso);
+		// Solo los bloques `text` cuyo texto es una cadena: un objeto o un número no se convierte en «[object Object]».
 		const texto = contenido
-			.map((b: unknown) =>
-				typeof b === 'object' && b !== null && (b as { type?: unknown }).type === 'text'
-					? String((b as { text?: unknown }).text ?? '')
-					: '',
-			)
+			.map((b: unknown) => {
+				if (typeof b !== 'object' || b === null || (b as { type?: unknown }).type !== 'text') return '';
+				const t = (b as { text?: unknown }).text;
+				return typeof t === 'string' ? t : '';
+			})
 			.join('')
 			.trim();
-		if (texto === '') return { ok: false, tipo: 'proveedor', http: res.status };
-		const uso = ((datos as { usage?: unknown }).usage ?? {}) as Record<string, unknown>;
+		if (texto === '') return cobrado(uso);
 		return {
 			ok: true,
 			texto,
 			truncado: (datos as { stop_reason?: unknown }).stop_reason === 'max_tokens',
-			tokensEntrada: numero(uso.input_tokens),
-			tokensSalida: numero(uso.output_tokens),
-			tokensCache: numero(uso.cache_read_input_tokens),
-			requestId: res.headers.get('request-id') ?? undefined,
+			...uso,
 		};
 	} catch {
-		return vencio ? { ok: false, tipo: 'tiempo' } : { ok: false, tipo: 'proveedor', http: undefined };
+		return vencio ? { ok: false, tipo: 'tiempo' } : { ok: false, tipo: 'proveedor', http: undefined, cobrado: false };
 	} finally {
 		clearTimeout(reloj);
 	}

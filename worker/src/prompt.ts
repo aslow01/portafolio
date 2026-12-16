@@ -86,10 +86,14 @@ export function recortarEnFrase(texto: string): string {
 	return `${t}…`;
 }
 
-/** Quita el marcador de contacto, avisa si estaba y limpia los blancos que deja. */
+/** Los mismos que rechaza `validarHistorial` (todos menos \t, \n y \r): si salieran firmados, la conversación quedaría trabada. */
+const CONTROL = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g;
+
+/** Quita caracteres de control y el marcador de contacto, avisa si estaba y limpia los blancos que deja. */
 export function procesarRespuesta(texto: string): { texto: string; derivar: boolean } {
-	const derivar = texto.includes(MARCADOR_CONTACTO);
-	const limpio = texto
+	const sinControl = texto.replace(CONTROL, '');
+	const derivar = sinControl.includes(MARCADOR_CONTACTO);
+	const limpio = sinControl
 		.split(MARCADOR_CONTACTO)
 		.join('')
 		.replace(/[ \t]+\n/g, '\n')

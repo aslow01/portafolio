@@ -466,7 +466,17 @@ const ticks = marcasReloj();
 		   el circuito abajo, a todo el ancho */
 		.f-tecnico.fija .tapa .pg > .acciones { grid-column: 8 / 13; grid-row: 2 / span 2; align-self: end; flex-direction: column; align-items: flex-start; gap: 6px; }
 		.f-tecnico.fija .tapa .pg > .con-tec { grid-column: 1 / 8; grid-row: 4; }
-		.f-tecnico.fija .tapa .pg > .tira { grid-column: 1 / 13; grid-row: 5; }
+		.f-tecnico.fija .tapa .pg > .tira { grid-column: 1 / 13; grid-row: 6; }
+		/* La invitación del asistente (consulta.css) tenía la fila 4, la misma de «Con:», y las dos se encimaban. Ahora cada una tiene
+		   la suya: «Con:» en la 4 y las preguntas arriba de la 5, que es la que absorbe el alto sobrante (la 1fr, que puede encogerse:
+		   si no entra, el script esconde la invitación y no hace desplazar la tapa). El circuito baja a la 6. */
+		.f-tecnico.fija .tapa .pg { grid-template-rows: auto auto auto auto minmax(0, 1fr) auto; }
+		.f-tecnico.fija .tapa .pg > .consulta-invita { grid-row: 5; margin-top: 0; display: none; }
+	}
+	/* Con la fila propia la invitación ocupa lugar de verdad: medido, la tapa entra sin desplazarse con 840 a 880 px de alto (según ancho e
+	   idioma). Con menos alto, las preguntas se quedan en el asistente de la cabeza en vez de alargar la tapa. */
+	@media (min-width: 1024px) and (min-height: 900px) {
+		.f-tecnico.fija .tapa .pg > .consulta-invita:not(.sin-lugar) { display: block; }
 	}
 	@media (orientation: landscape) and (max-height: 520px) {
 		.f-tecnico.fija .pg-sub { font-size: min(6vw, 12svh); }

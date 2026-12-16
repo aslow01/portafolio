@@ -26,7 +26,7 @@ export interface Telefono {
  *  Si se cambia un PDF, el detalle se actualiza con sus páginas y su peso (scripts/cv.test.mjs lo comprueba). */
 export const cv: Record<'logistica' | 'tecnico', CvPdf | null> = {
 	logistica: { archivo: '/cv/matias-ormeno-cv-logistica.pdf', detalle: 'PDF · 2 páginas · 93 KB' },
-	tecnico: { archivo: '/cv/matias-ormeno-cv-tecnico.pdf', detalle: 'PDF · 1 página · 72 KB' },
+	tecnico: { archivo: '/cv/matias-ormeno-cv-tecnico.pdf', detalle: 'PDF · 1 página · 75 KB' },
 };
 
 /**
@@ -35,7 +35,7 @@ export const cv: Record<'logistica' | 'tecnico', CvPdf | null> = {
  */
 export const cvEn: Record<'logistica' | 'tecnico', CvPdf | null> = {
 	logistica: { archivo: '/cv/matias-ormeno-cv-logistics-en.pdf', detalle: 'PDF · 2 pages · 93 KB' },
-	tecnico: { archivo: '/cv/matias-ormeno-cv-technical-en.pdf', detalle: 'PDF · 1 page · 75 KB' },
+	tecnico: { archivo: '/cv/matias-ormeno-cv-technical-en.pdf', detalle: 'PDF · 1 page · 77 KB' },
 };
 
 /** Los CV de un idioma. */

@@ -50,6 +50,9 @@ export const dependenciasBase = {
 };
 
 const TIEMPO_PROVEEDOR_MS = 25_000;
+
+/** El único modelo que usa el asistente (15/12/2026). Cambiarlo exige tocar el código y desplegar. */
+export const MODELO_UNICO = 'claude-haiku-5-5';
 /** Lo que cabe en un turno del historial: el widget devuelve la respuesta entera y firmada, sin recortarla. */
 const MAX_RESPUESTA = LIMITES.textoHistorial;
 const SECRETO_LOCAL = 'secreto-solo-para-pruebas-locales-0000';
@@ -63,6 +66,8 @@ interface Config {
 	claveAnthropic: string;
 	secretoTurnstile: string;
 	modelo: string;
+	/** `MODELO` trae un valor distinto del fijo: se ignora y se deja un aviso en el registro. */
+	modeloIgnorado: boolean;
 }
 
 function leerConfig(env: Entorno, simulado: boolean, local: boolean): Config | null {
@@ -70,11 +75,12 @@ function leerConfig(env: Entorno, simulado: boolean, local: boolean): Config | n
 	if (!secretoValido(secreto)) return null;
 	const claveAnthropic = env.ANTHROPIC_API_KEY ?? '';
 	const secretoTurnstile = env.TURNSTILE_SECRET ?? '';
-	const modelo = env.MODELO?.trim() ?? '';
+	// Solo Haiku 5.5, fijo en el código: la variable MODELO ya no elige el modelo (si difiere, se ignora y se avisa).
+	const pedido = env.MODELO?.trim() ?? '';
 	// Una secreta de prueba de Turnstile aceptaría cualquier token: fuera de localhost es una configuración rota, no un modo de uso.
 	if (!local && esSecretoDePrueba(secretoTurnstile)) return null;
-	if (!simulado && (claveAnthropic === '' || secretoTurnstile === '' || !/^[A-Za-z0-9._-]{1,80}$/.test(modelo))) return null;
-	return { secreto, claveAnthropic, secretoTurnstile, modelo };
+	if (!simulado && (claveAnthropic === '' || secretoTurnstile === '')) return null;
+	return { secreto, claveAnthropic, secretoTurnstile, modelo: MODELO_UNICO, modeloIgnorado: pedido !== '' && pedido !== MODELO_UNICO };
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -171,7 +177,7 @@ export async function manejar(req: Request, env: Entorno, deps: Dependencias): P
 	const origen = req.headers.get('origin');
 	const permitido = origenPermitido(origen, env, local);
 	const cors = permitido ? origen : null;
-	const registrarRechazo = (codigo: string) => deps.registrar({ evento: 'rechazo', codigo, indice: deps.contexto.indice });
+	const registrarRechazo = (codigo: string, extra: Record<string, unknown> = {}) => deps.registrar({ evento: 'rechazo', codigo, ...extra, indice: deps.contexto.indice });
 
 	try {
 		const metodoEsperado = RUTAS[ruta];
@@ -333,6 +339,7 @@ export async function manejar(req: Request, env: Entorno, deps: Dependencias): P
 			if (sim.demoraMs > 0) await deps.esperar(sim.demoraMs);
 			texto = sim.texto;
 		} else {
+			if (config.modeloIgnorado) deps.registrar({ evento: 'aviso', codigo: 'modelo_ignorado', indice: deps.contexto.indice });
 			const r = await llamarAnthropic({
 				clave: config.claveAnthropic,
 				modelo: config.modelo,
@@ -345,10 +352,13 @@ export async function manejar(req: Request, env: Entorno, deps: Dependencias): P
 				tiempoMs: TIEMPO_PROVEEDOR_MS,
 			});
 			if (!r.ok) {
-				// Un tiempo agotado no devuelve el cupo: la API puede haber procesado (y cobrado) el pedido igual.
-				if (r.tipo !== 'tiempo') await devolverCupo();
+				// No se devuelve el cupo si la API pudo haber cobrado: un tiempo agotado, o una respuesta 200 sin texto útil (vacía o refusal).
+				// Sí se devuelve ante un error de red o un 4xx/5xx, que ocurren antes del cobro.
+				if (r.tipo === 'proveedor' && !r.cobrado) await devolverCupo();
 				const codigo: CodigoError = r.tipo === 'tiempo' ? 'proveedor_tiempo' : 'proveedor_error';
-				deps.registrar({ evento: 'rechazo', codigo, http: r.tipo === 'proveedor' ? r.http : undefined, ms: deps.ahoraMs() - inicio, indice: deps.contexto.indice });
+				// En las ramas cobradas queda el uso (tokens y request-id) para conciliar el gasto; nunca texto.
+				const uso = r.tipo === 'proveedor' && r.cobrado ? { tokensEntrada: r.tokensEntrada, tokensSalida: r.tokensSalida, tokensCache: r.tokensCache, requestId: r.requestId } : {};
+				registrarRechazo(codigo, { http: r.tipo === 'proveedor' ? r.http : undefined, ms: deps.ahoraMs() - inicio, ...uso });
 				return fallo(codigo, cors);
 			}
 			texto = r.truncado ? recortarEnFrase(r.texto) : r.texto;
@@ -360,7 +370,7 @@ export async function manejar(req: Request, env: Entorno, deps: Dependencias): P
 		if (limpio === '') {
 			// Con el modelo real el pedido se pagó: solo en modo de prueba se devuelve el cupo.
 			if (simulado) await devolverCupo();
-			registrarRechazo('proveedor_error');
+			registrarRechazo('proveedor_error', { ...tokens, requestId });
 			return fallo('proveedor_error', cors);
 		}
 		deps.registrar({

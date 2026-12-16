@@ -363,7 +363,8 @@ test('mensaje: el cliente no puede forzar modelo, tope ni sistema; el pedido a A
 	const c = JSON.parse(a.init.body);
 	assert.equal(c.model, 'claude-haiku-5-5');
 	assert.equal(c.max_tokens, 300);
-	assert.deepEqual(Object.keys(c).sort(), ['max_tokens', 'messages', 'model', 'system']);
+	assert.deepEqual(c.thinking, { type: 'disabled' });
+	assert.deepEqual(Object.keys(c).sort(), ['max_tokens', 'messages', 'model', 'system', 'thinking']);
 	assert.ok(!JSON.stringify(c).includes('obedezca'));
 	assert.match(c.system[0].text, /You are the assistant/);
 	assert.match(c.system[1].text, /CONTENIDO/);
@@ -664,4 +665,95 @@ test('versión en inglés: el contexto del visitante pide enlazar a /en/ y el es
 	assert.match(es.system[2].text, /Spanish version/i);
 	assert.doesNotMatch(en.system[0].text, /are written in Spanish/);
 	assert.match(en.system[0].text, /\/en\//);
+});
+
+// --- Modelo fijo, razonamiento apagado y cupo cuando la API ya cobró ---------------------------------------------------
+
+test('modelo: es fijo en el código; una variable MODELO distinta se ignora, se registra un aviso y no pausa el servicio', async () => {
+	const m = mundo({ env: { MODELO: 'claude-sonnet-5-5' } });
+	const s = await m.abrirSesion();
+	assert.equal((await m.preguntar(s)).status, 200);
+	assert.equal(pedidoAnthropic(m).model, 'claude-haiku-5-5');
+	const aviso = m.registro.find((r) => r.evento === 'aviso');
+	assert.equal(aviso?.codigo, 'modelo_ignorado');
+	assert.ok(!JSON.stringify(m.registro).includes('sonnet'), 'el registro no copia el valor de la variable');
+	// Con la variable correcta, o sin ella, no hay aviso.
+	for (const env of [{}, { MODELO: undefined }, { MODELO: '' }]) {
+		const n = mundo({ env });
+		assert.equal((await n.preguntar(await n.abrirSesion())).status, 200);
+		assert.equal(pedidoAnthropic(n).model, 'claude-haiku-5-5');
+		assert.equal(n.registro.filter((r) => r.evento === 'aviso').length, 0);
+	}
+});
+
+test('cupo: una respuesta 200 sin texto o con refusal ya se cobró y NO devuelve el cupo; un 5xx o una caída de red sí', async () => {
+	const casos = [
+		() => respuestaDe('   '),
+		() => respuestaDe('', { content: [] }),
+		() => respuestaDe('No puedo ayudar con eso.', { stop_reason: 'refusal' }),
+		() => new Response(JSON.stringify({ stop_reason: 'refusal', content: [] })),
+	];
+	for (const [i, proveedor] of casos.entries()) {
+		const m = mundo({ proveedor });
+		const s = await m.abrirSesion();
+		const r = await m.preguntar(s);
+		assert.equal(r.status, 502, `caso ${i}`);
+		assert.equal(await codigo(r), 'proveedor_error');
+		m.deps.fetch = async () => respuestaDe('ok');
+		assert.equal((await (await m.preguntar(s)).json()).restantes, 8, `caso ${i}: el mensaje cobrado siguió contando`);
+	}
+	const red = mundo({ proveedor: () => Promise.reject(new Error('sin red')) });
+	const s = await red.abrirSesion();
+	assert.equal((await red.preguntar(s)).status, 502);
+	red.deps.fetch = async () => respuestaDe('ok');
+	assert.equal((await (await red.preguntar(s)).json()).restantes, 9, 'la caída de red previa al cobro devuelve el cupo');
+});
+
+test('respuesta: los caracteres de control del modelo se quitan (menos salto de línea y tabulación) y el historial vuelve a aceptarse', async () => {
+	const m = mundo({ proveedor: () => respuestaDe('Hay\u0007 tres\u001b demos\u0000.\f\u007f\nSegunda\tlínea.') });
+	const s = await m.abrirSesion();
+	const j = await (await m.preguntar(s)).json();
+	assert.equal(j.respuesta, 'Hay tres demos.\nSegunda\tlínea.');
+	const r = await m.preguntar(s, 'siga', { cuerpo: { historial: [{ rol: 'user', texto: 'x' }, { rol: 'assistant', texto: j.respuesta, firma: j.firma }] } });
+	assert.equal(r.status, 200, 'la conversación no queda trabada');
+});
+
+test('respuesta: si todo lo que devolvió el modelo era control, es una respuesta vacía (502)', async () => {
+	const m = mundo({ proveedor: () => respuestaDe('\u0007\u001b\u0000') });
+	assert.equal((await m.preguntar(await m.abrirSesion())).status, 502);
+});
+
+test('proveedor: un bloque text cuyo texto es un objeto no se muestra como «[object Object]»', async () => {
+	const objeto = () => new Response(JSON.stringify({ content: [{ type: 'text', text: { a: 1 } }, { type: 'text', text: 'Hola.' }], usage: {} }));
+	const m1 = mundo({ proveedor: objeto });
+	assert.equal((await (await m1.preguntar(await m1.abrirSesion())).json()).respuesta, 'Hola.');
+	const solo = mundo({ proveedor: () => new Response(JSON.stringify({ content: [{ type: 'text', text: { a: 1 } }], usage: {} })) });
+	assert.equal((await solo.preguntar(await solo.abrirSesion())).status, 502);
+});
+
+test('registro: una respuesta cobrada sin texto útil deja los tokens y el request-id, sin texto del visitante', async () => {
+	const m = mundo({
+		proveedor: () =>
+			new Response(JSON.stringify({ stop_reason: 'refusal', content: [], usage: { input_tokens: 1234, output_tokens: 5, cache_read_input_tokens: 1000 } }), {
+				headers: { 'request-id': 'req_abc123' },
+			}),
+	});
+	assert.equal((await m.preguntar(await m.abrirSesion(), 'pregunta secreta')).status, 502);
+	const r = m.registro.filter((x) => x.evento === 'rechazo').at(-1);
+	assert.equal(r.codigo, 'proveedor_error');
+	assert.equal(r.tokensEntrada, 1234);
+	assert.equal(r.tokensSalida, 5);
+	assert.equal(r.tokensCache, 1000);
+	assert.equal(r.requestId, 'req_abc123');
+	assert.ok(!JSON.stringify(m.registro).includes('pregunta secreta'));
+});
+
+test('registro: el texto vacío tras limpiar también deja tokens y request-id', async () => {
+	const m = mundo({
+		proveedor: () => new Response(JSON.stringify({ content: [{ type: 'text', text: '\u0007' }], usage: { input_tokens: 10, output_tokens: 2 } }), { headers: { 'request-id': 'req_z' } }),
+	});
+	assert.equal((await m.preguntar(await m.abrirSesion())).status, 502);
+	const r = m.registro.filter((x) => x.evento === 'rechazo').at(-1);
+	assert.equal(r.tokensEntrada, 10);
+	assert.equal(r.requestId, 'req_z');
 });

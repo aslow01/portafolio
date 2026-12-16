@@ -12,6 +12,9 @@ const ARCHIVOS = { logistica: '/cv/matias-ormeno-cv-logistica.pdf', tecnico: '/c
 // Los CV en inglés (los de /en/): uno por camino (el de logística, desde el 28/11/2026).
 const ARCHIVO_EN = '/cv/matias-ormeno-cv-technical-en.pdf';
 const ARCHIVO_EN_LOGISTICA = '/cv/matias-ormeno-cv-logistics-en.pdf';
+// Los CV de infraestructura (15/12/2026): publicados en public/cv/ para enlazarlos desde postulaciones y LinkedIn; la web todavía
+// no los ofrece en ninguna página (no hay lugar claro en la tapa ni en «CV y este sitio»), por eso no entran en `cv` ni en `cvEn`.
+const ARCHIVOS_INFRA = ['/cv/matias-ormeno-cv-infraestructura.pdf', '/cv/matias-ormeno-cv-infrastructure-en.pdf'];
 const leerPdf = (archivo) => readFileSync(join(RAIZ, 'public', ...archivo.split('/').filter(Boolean)));
 
 test('cada camino tiene su CV cargado, con la ruta pública de public/cv/', () => {
@@ -35,8 +38,18 @@ test('los PDF existen, son PDF de verdad y el detalle que se muestra dice sus p�
 test('en public/cv/ solo están los CV públicos (los dos en español y los dos en inglés): ningún CV privado viaja a la web', () => {
 	assert.deepEqual(
 		readdirSync(CARPETA).sort(),
-		[...Object.values(ARCHIVOS), ARCHIVO_EN, ARCHIVO_EN_LOGISTICA].map((a) => a.replace('/cv/', '')).sort(),
+		[...Object.values(ARCHIVOS), ARCHIVO_EN, ARCHIVO_EN_LOGISTICA, ...ARCHIVOS_INFRA].map((a) => a.replace('/cv/', '')).sort(),
 	);
+});
+
+test('los CV de infraestructura son PDF de verdad y no están enlazados desde la web', conDist, () => {
+	const dist = cargarDist();
+	for (const archivo of ARCHIVOS_INFRA) {
+		const bytes = leerPdf(archivo);
+		assert.equal(bytes.subarray(0, 5).toString('latin1'), '%PDF-', `${archivo}: no empieza con %PDF-`);
+		assert.ok(dist.archivos.has(archivo), `${archivo} no está en dist/`);
+		for (const [ruta, p] of dist.paginas) assert.ok(!p.enlaces.some((e) => e.href === archivo), `${ruta} enlaza a ${archivo}: si se ofrece, súmelo a la prueba de enlaces`);
+	}
 });
 
 test('la versión en inglés: los dos CV son PDF en inglés (con su detalle real) y ninguno se avisa como «Spanish»', () => {

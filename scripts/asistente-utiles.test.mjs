@@ -218,7 +218,8 @@ test('anthropic: arma el pedido (modelo, tope, sistema con caché) y lee texto, 
 		{ type: 'text', text: 'CONTEXTO', cache_control: { type: 'ephemeral' } },
 		{ type: 'text', text: 'PAGINA' },
 	]);
-	assert.deepEqual(Object.keys(visto.cuerpo).sort(), ['max_tokens', 'messages', 'model', 'system']);
+	assert.deepEqual(visto.cuerpo.thinking, { type: 'disabled' }, 'sin razonamiento: Haiku 5.5 piensa por defecto y se cobra como salida');
+	assert.deepEqual(Object.keys(visto.cuerpo).sort(), ['max_tokens', 'messages', 'model', 'system', 'thinking']);
 });
 
 test('anthropic: sin texto extra no manda un tercer bloque', async () => {
@@ -234,15 +235,20 @@ test('anthropic: sin texto extra no manda un tercer bloque', async () => {
 });
 
 test('anthropic: error del proveedor, cuerpo raro o respuesta vacía son «proveedor» y no devuelven su texto', async () => {
-	for (const f of [
-		async () => new Response(JSON.stringify({ error: { message: 'credit balance is too low sk-ant-123' } }), { status: 400 }),
-		async () => new Response('x', { status: 529 }),
-		async () => new Response('{"content":[]}', { status: 200 }),
-		async () => new Response('no json', { status: 200 }),
-		async () => { throw new Error('boom sk-ant-123'); },
+	// `cobrado`: la API respondió 200 (procesó el pedido) pero no hay texto útil; un error HTTP o de red no cobra.
+	for (const [f, cobrado] of [
+		[async () => new Response(JSON.stringify({ error: { message: 'credit balance is too low sk-ant-123' } }), { status: 400 }), false],
+		[async () => new Response('x', { status: 529 }), false],
+		[async () => new Response('{"content":[]}', { status: 200 }), true],
+		[async () => new Response('{"stop_reason":"refusal","content":[{"type":"text","text":"No."}]}', { status: 200 }), true],
+		[async () => new Response('no json', { status: 200 }), true],
+		[async () => { throw new Error('boom sk-ant-123'); }, false],
 	]) {
 		const r = await llamada(f);
-		assert.deepEqual(r, { ok: false, tipo: 'proveedor', http: r.http });
+		// Cobrado: puede llevar el uso para el registro (solo números y request-id); no cobrado, nada más.
+		const { tokensEntrada, tokensSalida, tokensCache, requestId, ...resto } = r;
+		assert.deepEqual(resto, { ok: false, tipo: 'proveedor', http: r.http, cobrado });
+		if (!cobrado) assert.deepEqual([tokensEntrada, tokensSalida, tokensCache, requestId], [undefined, undefined, undefined, undefined]);
 		assert.ok(!JSON.stringify(r).includes('sk-ant'));
 	}
 });
