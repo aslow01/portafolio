@@ -33,7 +33,7 @@ A Python program for the administration team that runs on an office server, is u
 - **Proposal from history.** For each invoice it proposes the expense, the cost center and the taxes based on how that supplier has always been entered. If the history is consistent, the invoice is ready; if not, it goes to review with its confidence level and an explanation of why that is proposed. If the supplier is new, a person fills it in and can save it as a rule for the next ones.
 - **Local AI as a second opinion.** When the proposal is doubtful, a local AI that runs in the office with Ollama, without sending data out, reads the document and suggests an allocation. It only fills in the form: it never approves or saves. It also answers team questions about suppliers and previous entries.
 - **Automatic entry in the ERP.** It enters each approved invoice on the ERP screen by simulating the keyboard and mouse, the way a person would.
-- **Beyond invoices.** Over time other expenses were added (receipts, travel allowances), payment orders with double-payment control and a shared payment log in a MySQL database that replaced the spreadsheet.
+- **Beyond invoices.** Over time other expenses were added (receipts, travel allowances), payment orders with double-payment control and a shared payment log in an SQLite database that replaced the spreadsheet.
 
 ## How it is controlled
 

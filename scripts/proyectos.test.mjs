@@ -226,8 +226,8 @@ const FICHAS = {
 		tipo: 'juego',
 		camino: undefined,
 		titulo: 'Afterfall',
-		texto: 'Juego de supervivencia contra infectados, pensado para Unreal Engine.',
-		aparte: 'Hoy está en etapa de diseño. Todavía no hay capturas.',
+		texto: 'Juego de supervivencia contra infectados, en desarrollo con Unreal Engine y C++.',
+		aparte: 'Hoy es un prototipo con personajes provisionales y pruebas automáticas. El nombre también es provisional.',
 		// La autoría con IA se dice una sola vez, en «Cómo trabajo» (decisión del 15/12/2026): sin filas ia ni verificacion.
 		autoria: { yo: 'Concebido y diseñado por mí.' },
 		topeAparte: 110,

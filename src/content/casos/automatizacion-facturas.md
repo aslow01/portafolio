@@ -33,7 +33,7 @@ Un programa en Python para el equipo de administración, que corre en un servido
 - **Propuesta por historial.** Para cada factura propone el gasto, el centro de costo y los impuestos según cómo se cargó siempre ese proveedor. Si el historial es parejo, la factura queda lista; si no, pasa a revisión con su nivel de confianza y la explicación de por qué se propone eso. Si el proveedor es nuevo, una persona la completa y puede dejarla como regla para las próximas.
 - **IA local como segunda opinión.** Cuando la propuesta es dudosa, una IA local que corre en la oficina con Ollama, sin enviar datos afuera, lee el comprobante y sugiere una imputación. Solo completa el formulario: nunca aprueba ni guarda. También responde consultas del equipo sobre proveedores y cargas anteriores.
 - **Carga automática en el ERP.** Carga cada factura aprobada en la pantalla del ERP simulando el teclado y el mouse, como lo haría una persona.
-- **Más allá de las facturas.** Con el tiempo se sumaron otros egresos (tiques, viáticos), las órdenes de pago con control de doble pago y un registro de pagos compartido en una base MySQL, que reemplazó a la planilla de cálculo.
+- **Más allá de las facturas.** Con el tiempo se sumaron otros egresos (tiques, viáticos), las órdenes de pago con control de doble pago y un registro de pagos compartido en una base SQLite, que reemplazó a la planilla de cálculo.
 
 ## Cómo se controla
 
