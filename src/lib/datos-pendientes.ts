@@ -26,7 +26,7 @@ export interface Telefono {
  *  Si se cambia un PDF, el detalle se actualiza con sus páginas y su peso (scripts/cv.test.mjs lo comprueba). */
 export const cv: Record<'logistica' | 'tecnico', CvPdf | null> = {
 	logistica: { archivo: '/cv/matias-ormeno-cv-logistica.pdf', detalle: 'PDF · 2 páginas · 92 KB' },
-	tecnico: { archivo: '/cv/matias-ormeno-cv-tecnico.pdf', detalle: 'PDF · 1 página · 79 KB' },
+	tecnico: { archivo: '/cv/matias-ormeno-cv-tecnico.pdf', detalle: 'PDF · 1 página · 78 KB' },
 };
 
 /**
