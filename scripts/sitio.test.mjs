@@ -42,7 +42,7 @@ test('"Cómo trabajo" y "Estudios" tienen una sola fuente (sitio.ts): ningún ar
 	assert.match(comoTrabajo, /Concibo, diseño, dirijo y verifico mis sistemas; los desarrollo con IA \(Claude Code\)/);
 	assert.match(comoTrabajo, /Programo desde 2014/);
 	assert.doesNotMatch(comoTrabajo, /la IA escribe el código/, 'no se escribe como si la IA hiciera todo');
-	assert.match(estudiosActuales, /UTN\), en curso desde 2025$/);
+	assert.match(estudiosActuales, /UTN\), ingreso aprobado, inicio en 2027$/);
 	assert.ok(fuentesDelTexto.some((r) => rel(r).startsWith('v5/')), 'la prueba no está mirando los archivos de la v5');
 	for (const ruta of fuentesDelTexto) {
 		const t = texto(ruta);

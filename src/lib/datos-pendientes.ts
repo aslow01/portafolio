@@ -26,7 +26,7 @@ export interface Telefono {
  *  Si se cambia un PDF, el detalle se actualiza con sus páginas y su peso (scripts/cv.test.mjs lo comprueba). */
 export const cv: Record<'logistica' | 'tecnico', CvPdf | null> = {
 	logistica: { archivo: '/cv/matias-ormeno-cv-logistica.pdf', detalle: 'PDF · 2 páginas · 92 KB' },
-	tecnico: { archivo: '/cv/matias-ormeno-cv-tecnico.pdf', detalle: 'PDF · 1 página · 76 KB' },
+	tecnico: { archivo: '/cv/matias-ormeno-cv-tecnico.pdf', detalle: 'PDF · 1 página · 79 KB' },
 };
 
 /**
@@ -35,7 +35,7 @@ export const cv: Record<'logistica' | 'tecnico', CvPdf | null> = {
  */
 export const cvEn: Record<'logistica' | 'tecnico', CvPdf | null> = {
 	logistica: { archivo: '/cv/matias-ormeno-cv-logistics-en.pdf', detalle: 'PDF · 2 pages · 92 KB' },
-	tecnico: { archivo: '/cv/matias-ormeno-cv-technical-en.pdf', detalle: 'PDF · 1 page · 78 KB' },
+	tecnico: { archivo: '/cv/matias-ormeno-cv-technical-en.pdf', detalle: 'PDF · 1 page · 80 KB' },
 };
 
 /** Los CV de un idioma. */
@@ -49,8 +49,8 @@ export const cvEnEspanol = (camino: 'logistica' | 'tecnico', idioma: Idioma): bo
  * El tercer CV, el de infraestructura (servidores, redes, CCTV y soporte): se ofrece en /tecnico/, junto al de desarrollo. Va aparte
  * de `cv` y `cvEn` (que son uno por camino de la web); el detalle sale del PDF (scripts/cv.test.mjs lo comprueba).
  */
-export const cvInfraestructura: CvPdf | null = { archivo: '/cv/matias-ormeno-cv-infraestructura.pdf', detalle: 'PDF · 1 página · 69 KB' };
-export const cvInfraestructuraEn: CvPdf | null = { archivo: '/cv/matias-ormeno-cv-infrastructure-en.pdf', detalle: 'PDF · 1 page · 69 KB' };
+export const cvInfraestructura: CvPdf | null = { archivo: '/cv/matias-ormeno-cv-infraestructura.pdf', detalle: 'PDF · 1 página · 71 KB' };
+export const cvInfraestructuraEn: CvPdf | null = { archivo: '/cv/matias-ormeno-cv-infrastructure-en.pdf', detalle: 'PDF · 1 page · 71 KB' };
 export const cvInfraestructuraDe = (idioma: Idioma): CvPdf | null => (idioma === 'en' ? cvInfraestructuraEn : cvInfraestructura);
 
 /** Teléfono. Con `null` no se muestra la fila de contacto ni los botones "Llamar" y "WhatsApp". */

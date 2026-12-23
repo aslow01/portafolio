@@ -84,7 +84,7 @@ export const comoTrabajo =
 export const enfasisComoTrabajo = ['defino las reglas', 'compruebo que funcione'] as const;
 
 /** Estudios en curso, para la ficha "Estudios" de logística y técnico (formación tiene el detalle con fechas). */
-export const estudiosActuales = 'Tecnicatura Universitaria en Programación a Distancia (UTN), en curso desde 2025';
+export const estudiosActuales = 'Tecnicatura Universitaria en Programación a Distancia (UTN), ingreso aprobado, inicio en 2027';
 
 /** Número de teléfono con espacios duros (U+00A0): no se parte en dos renglones. */
 export function telefonoVisible(visible: string): string {
@@ -111,7 +111,7 @@ const enIngles = {
 	enfasisComoTrabajo: ['define the rules', 'check that it works'] as readonly string[],
 	infraestructura: 'More than 2 years administering and hardening Windows and Linux servers, at work and on my own. Also Docker, networking, CCTV and electronics.',
 	programaCyber: 'Anthropic Cyber Verification Program — Defense Access (Dec 2026).',
-	estudiosActuales: 'Associate degree in Programming, distance learning (National Technological University, UTN, Argentina), in progress since 2025',
+	estudiosActuales: 'Associate degree in Programming, distance learning (National Technological University, UTN, Argentina), admission course passed, starting in 2027',
 	ubicacion: 'San Juan, Argentina',
 	idiomas: 'Spanish: native · English: A2 (I write with translation tools)',
 };

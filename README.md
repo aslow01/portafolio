@@ -67,7 +67,7 @@ El script usa Playwright como `verificar:paginas` (no es dependencia; ver más a
 
 Matías Ariel Ormeño concibió y diseñó el sitio, decidió qué se muestra y qué no, dirigió el trabajo y verificó el resultado; lo desarrolló con IA (Claude Code), con pruebas automáticas y revisión de seguridad. La autoría se dice **una sola vez y en positivo**, en el párrafo «Cómo trabajo» de la portada y del camino técnico (`comoTrabajo` en `src/lib/sitio.ts`): «Concibo, diseño, dirijo y verifico mis sistemas; los desarrollo con IA (Claude Code)». No se repite en cada demo, caso o pie, y tampoco se oculta: los commits llevan la coautoría. Las revisiones de código, de accesibilidad y las pruebas de uso las hicieron también agentes de IA; las decisiones de contenido y de diseño son de Matías.
 
-Matías cursa la Tecnicatura Universitaria en Programación a Distancia (UTN) y programa desde 2014.
+Matías aprobó el ingreso a la Tecnicatura Universitaria en Programación a Distancia (UTN), que empieza en 2027, y programa desde 2014.
 
 ## Stack
 
