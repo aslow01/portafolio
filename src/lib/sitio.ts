@@ -113,7 +113,7 @@ const enIngles = {
 	programaCyber: 'Anthropic Cyber Verification Program — Defense Access (Dec 2026).',
 	estudiosActuales: 'Associate degree in Programming, distance learning (National Technological University, UTN, Argentina), admission course passed, starting in 2027',
 	ubicacion: 'San Juan, Argentina',
-	idiomas: 'Spanish: native · English: A2 (I write with translation tools)',
+	idiomas: 'Spanish: native · English: intermediate, written and spoken',
 };
 
 const enEspanol = {
@@ -131,7 +131,7 @@ const enEspanol = {
 	estudiosActuales,
 	ubicacion,
 	/** Los idiomas se declaran en las dos versiones (pedido de Matías, 16/12/2026; antes solo en inglés). */
-	idiomas: 'Español: nativo · Inglés: A2 (escribo con herramientas de traducción)',
+	idiomas: 'Español: nativo · Inglés: intermedio, escrito y oral',
 };
 
 /** Los textos fijos del sitio en un idioma. */

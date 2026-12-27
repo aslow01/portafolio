@@ -107,10 +107,9 @@ test('lo que no está publicado no entra: sueldo, disponibilidad ni cierre del t
 	assert.match(faq, /no (?:est[áa]|figura)[^.]*publicad/i);
 });
 
-test('el nivel de inglés: solo lo que dice el CV técnico, de descarga pública, y nunca como conversación en vivo', () => {
-	assert.match(texto, /A2/);
-	// El CV publicado dice solo «inglés básico (A2)»: el asistente no agrega «escrita» ni otro matiz que Matías no haya publicado.
-	assert.doesNotMatch(texto, /comunicación escrita|written communication/i);
+test('el nivel de inglés: solo lo que declaran el sitio y el CV técnico, de descarga pública', () => {
+	assert.match(texto, /intermedio, escrito y oral/i);
+	assert.doesNotMatch(texto, /\bA2\b|inglés básico/i);
 	assert.ok(!/fluido|fluent|bilingüe|bilingual/i.test(texto));
 });
 

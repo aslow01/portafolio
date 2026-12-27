@@ -5,7 +5,7 @@ tituloPagina: "Partes diarios, flota y asistencia"
 resumen: "Una web administrativa y dos apps móviles, una de logística y otra de asistencia, para sacar la operación diaria de los correos y las planillas."
 caminos: [logistica, tecnico]
 corte: 5
-orden: 1
+orden: 2
 estado: publicado
 resultadoCorto: "En uso diario desde el primer semestre de 2026: partes cargados en la app, en lugar de enviarse por correo."
 uso: "Diario, desde el primer semestre de 2026"

@@ -72,7 +72,10 @@ const tres = piezas.length > 2;
 			)
 		}
 		<section class="como" aria-labelledby="t-como">
-			<h3 class="rotulo" id="t-como">{t('Cómo trabajo', 'How I work')}</h3>
+			<div class="como-cabeza">
+				<h3 class="rotulo" id="t-como">{t('Cómo trabajo', 'How I work')}</h3>
+				<a class="enlace como-qa" href={rutaDe(idioma, '/qa/')} data-salir>{t('Cómo pruebo', 'How I test')}</a>
+			</div>
 			<p class="principio-c">{principio}</p>
 			{resto.length > 0 && <p class="honesto">{resto[0]}</p>}
 			<p class="con-tec"><span class="con-rot">{t('Con', 'With')}:</span> {tecnologias.join(' · ')}</p>
@@ -187,6 +190,9 @@ const tres = piezas.length > 2;
 
 	/* --- Tapa: Cómo trabajo --- */
 	.f-tecnico .como { padding-top: 12px; border-top: 1px solid var(--regla); }
+	/* «Cómo pruebo», en la misma línea del rótulo: 44 px de toque sin sumar alto a la tapa */
+	.f-tecnico .como-cabeza { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; }
+	.f-tecnico .como .como-qa { margin-block: -13px; min-height: 44px; font-size: 14px; }
 	.f-tecnico .como .principio-c { margin-top: 4px; font-family: var(--f-cartel); font-stretch: 85%; font-weight: 600; font-size: clamp(21px, 5.9vw, 38px); line-height: 1.08; letter-spacing: -0.012em; text-wrap: balance; }
 	.f-tecnico .como .honesto { margin-top: 6px; font-size: 15px; line-height: 1.4; color: var(--texto-2); max-width: 44ch; }
 	/* Las tecnologías (lib/sitio.ts): una línea de texto, sin etiquetas ni logos; el rótulo en negrita y la lista en gris */

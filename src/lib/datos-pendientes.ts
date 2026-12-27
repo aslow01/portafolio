@@ -49,8 +49,8 @@ export const cvEnEspanol = (camino: 'logistica' | 'tecnico', idioma: Idioma): bo
  * El tercer CV, el de infraestructura (servidores, redes, CCTV y soporte): se ofrece en /tecnico/, junto al de desarrollo. Va aparte
  * de `cv` y `cvEn` (que son uno por camino de la web); el detalle sale del PDF (scripts/cv.test.mjs lo comprueba).
  */
-export const cvInfraestructura: CvPdf | null = { archivo: '/cv/matias-ormeno-cv-infraestructura.pdf', detalle: 'PDF · 1 página · 71 KB' };
-export const cvInfraestructuraEn: CvPdf | null = { archivo: '/cv/matias-ormeno-cv-infrastructure-en.pdf', detalle: 'PDF · 1 page · 71 KB' };
+export const cvInfraestructura: CvPdf | null = { archivo: '/cv/matias-ormeno-cv-infraestructura.pdf', detalle: 'PDF · 1 página · 72 KB' };
+export const cvInfraestructuraEn: CvPdf | null = { archivo: '/cv/matias-ormeno-cv-infrastructure-en.pdf', detalle: 'PDF · 1 page · 72 KB' };
 export const cvInfraestructuraDe = (idioma: Idioma): CvPdf | null => (idioma === 'en' ? cvInfraestructuraEn : cvInfraestructura);
 
 /** Teléfono. Con `null` no se muestra la fila de contacto ni los botones "Llamar" y "WhatsApp". */

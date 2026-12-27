@@ -29,8 +29,8 @@ test('el caso de facturas: cinco secciones, y las que no entran en una página s
 		['Problema', 'Qué se construyó', 'Cómo se controla', 'Puesta al día de la facturación', 'Resultado'],
 	);
 	assert.deepEqual(forma(paginasDeSeccion(s[0])), ['p']);
-	assert.deepEqual(forma(paginasDeSeccion(s[1])), ['p+ul2', 'ul3']);
-	assert.deepEqual(forma(paginasDeSeccion(s[2])), ['p+ul3', 'ul4']);
+	assert.deepEqual(forma(paginasDeSeccion(s[1])), ['p+ul2', 'ul2+p']);
+	assert.deepEqual(forma(paginasDeSeccion(s[2])), ['p+ul2', 'ul3']);
 	assert.deepEqual(forma(paginasDeSeccion(s[3])), ['p']);
 	assert.deepEqual(forma(paginasDeSeccion(s[4])), ['p']);
 });

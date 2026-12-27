@@ -28,7 +28,7 @@ const R: Record<string, Par & { derivar: boolean }> = {
 	},
 	caso: {
 		es: 'El caso principal es un cargador de facturas hecho a medida: concilia las facturas contra ARCA, controla cada comprobante antes de guardarlo y se detiene ante cualquier diferencia. Está en uso diario. Detalle en [Automatización de la carga de facturas](/casos/automatizacion-facturas/).',
-		en: 'The main case is a custom invoice loader: it reconciles invoices against ARCA data, checks each document before saving it and stops at any difference. It is in daily use. Details in [Automating invoice entry](/en/casos/automatizacion-facturas/).',
+		en: 'The main case is a custom invoice entry tool: it reconciles invoices against ARCA data, checks each document before saving it and stops at any difference. It is in daily use. Details in [Automating invoice entry](/en/casos/automatizacion-facturas/).',
 		derivar: false,
 	},
 	contacto: {

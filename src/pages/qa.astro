@@ -1,0 +1,140 @@
+---
+// /qa/ (y /en/qa/): cómo pruebo, en una página. Una ficha fija de la carpeta de desarrollo, con la tapa y las hojas claras
+// de la página de caso (interiores.css, por la clase `expediente`); lo propio está en styles/v5/qa.css y los textos en
+// v5/interiores/qa.ts. Orden: tapa (método) · tres errores · cinco casos · repositorios.
+import BaseV5 from '../layouts/BaseV5.astro';
+import IndiceDePagina from '../v5/IndiceDePagina.astro';
+import Lomos from '../v5/Lomos.astro';
+import Utiles from '../v5/Utiles.astro';
+import { ficha, partirNombre } from '../v5/datos';
+import { enlaceDePrueba, qaDe } from '../v5/interiores/qa.ts';
+import { idiomaDe, rutaDe, traductor } from '../i18n/idioma';
+import '../styles/v5/interiores.css';
+import '../styles/v5/qa.css';
+
+const idioma = idiomaDe(Astro.currentLocale);
+const t = traductor(idioma);
+const carpeta = ficha('tecnico', idioma);
+const solapa = partirNombre(carpeta);
+const volver = rutaDe(idioma, '/tecnico/');
+const { errores, casos, metodo, repos } = qaDe(idioma);
+const indice = [
+	{ id: 'errores', texto: t('Tres errores', 'Three bugs') },
+	{ id: 'casos-criticos', texto: t('Cinco casos críticos', 'Five critical cases') },
+	{ id: 'repositorios', texto: t('Repositorios', 'Repositories') },
+];
+---
+
+<BaseV5
+	titulo={t('Cómo pruebo (QA)', 'How I test (QA)')}
+	imagenSocial="tecnico"
+	descripcion={t('Tres errores reales de mis demos, con los pasos para repetirlos y la prueba que hoy los cubre.', 'Three real bugs from my demos, with steps to repeat them and the test that now covers each one.')}
+	saltar={{ href: '#t-h1', texto: t('Saltar al contenido', 'Skip to content') }}
+>
+	<main>
+		<section class={`ficha fija una-pagina c-${carpeta.color} p${carpeta.posicion} expediente qa`} id="qa" data-nombre={t('Cómo pruebo', 'How I test')} aria-labelledby="t-h1">
+			<div class="ficha-cabeza">
+				<p class="oreja"><span class="num">{carpeta.numero}</span><b>{solapa.principal}{solapa.resto && <span class="o-resto">{solapa.resto}</span>}</b></p>
+				<Utiles ficha={carpeta.nombre}>
+					<a slot="cerrar" class="cerrar" href={volver} data-salir><span>{t('Cerrar', 'Close')}</span><span class="solo-lector">{t(`: volver a ${carpeta.nombre}`, `: back to ${carpeta.nombre}`)}</span></a>
+				</Utiles>
+			</div>
+			<div class="hojas">
+				<article class="pagina tapa" id="tapa" data-titulo={t('Tapa', 'Cover')}>
+					<div class="pg">
+						<p class="rotulo">{t('QA · demos propias, con datos ficticios', 'QA · my own demos, with sample data')}</p>
+						<h1 class="h1-t cartel" id="t-h1" tabindex="-1">{t('Cómo', 'How I')} <span class="resto">{t('pruebo', 'test')}</span></h1>
+						<p class="pg-lead">{t('Tres errores reales, con los pasos para repetirlos y la prueba que hoy los cubre. La regla que protege cada prueba la definí yo.', 'Three real bugs, with steps to repeat them and the test that now covers each one. I defined the rule each test protects.')}</p>
+						{idioma === 'en' && <p class="nota">The demos’ interface and test names are in Spanish.</p>}
+						<IndiceDePagina items={indice} rotulo={t('En esta página', 'On this page')} />
+						<div class="der qa-metodo">
+							<dl class="datos">
+								{metodo.map((m) => (
+									<div>
+										<dt class="rotulo">{m.que}</dt>
+										<dd>{m.como}</dd>
+									</div>
+								))}
+							</dl>
+						</div>
+					</div>
+				</article>
+
+				<article class="pagina de-hoja" id="errores" data-titulo={t('Tres errores', 'Three bugs')}>
+					<div class="pg c-pliego">
+						<h2 class="solapa-h">{t('Tres errores reales', 'Three real bugs')}</h2>
+						<div class="pliego">
+							<div class="qa-errores">
+								{errores.map((e) => (
+									<section class="qa-error" id={e.id} aria-labelledby={`t-${e.id}`}>
+										<p class="rotulo">{e.proyecto}</p>
+										<h3 id={`t-${e.id}`}>{e.titulo}</h3>
+										<div>
+											<p class="rotulo">{t('Pasos', 'Steps')}</p>
+											<ol class="qa-pasos">{e.pasos.map((p) => <li>{p}</li>)}</ol>
+										</div>
+										<dl class="qa-par">
+											<dt class="rotulo">{t('Esperado', 'Expected')}</dt>
+											<dd>{e.esperado}</dd>
+										</dl>
+										<dl class="qa-par qa-mal">
+											<dt class="rotulo">{t('Obtenido', 'Actual')}</dt>
+											<dd>{e.obtenido}</dd>
+										</dl>
+										<dl class="qa-par">
+											<dt class="rotulo">{t('Arreglo', 'Fix')}</dt>
+											<dd>{e.arreglo}</dd>
+										</dl>
+										<ul class="qa-pruebas">
+											{e.pruebas.map((p) => (
+												<li>
+													<a class="qa-prueba" href={enlaceDePrueba(p)} rel="noopener"><span class="solo-lector">{t('Prueba en GitHub: ', 'Test on GitHub: ')}</span><code>{p.archivo}:{p.linea}</code></a>
+												</li>
+											))}
+										</ul>
+									</section>
+								))}
+							</div>
+						</div>
+					</div>
+				</article>
+
+				<article class="pagina de-hoja" id="casos-criticos" data-titulo={t('Cinco casos críticos', 'Five critical cases')}>
+					<div class="pg c-pliego">
+						<h2 class="solapa-h">{t('Cinco casos que no pueden fallar', 'Five cases that must not fail')}</h2>
+						<div class="pliego">
+							<ul class="qa-casos">
+								{casos.map((c) => (
+									<li>
+										<p class="qa-caso">{c.caso}</p>
+										<p class="qa-porque">{c.porque}</p>
+										<a class="qa-prueba" href={enlaceDePrueba(c.prueba)} rel="noopener"><span class="solo-lector">{t('Prueba en GitHub: ', 'Test on GitHub: ')}</span><span class="qa-proyecto">{c.proyecto}</span><code>{c.prueba.archivo}:{c.prueba.linea}</code></a>
+									</li>
+								))}
+							</ul>
+						</div>
+					</div>
+				</article>
+
+				<article class="pagina de-hoja" id="repositorios" data-titulo={t('Repositorios', 'Repositories')}>
+					<div class="pg c-pliego">
+						<h2 class="solapa-h">{t('Repositorios', 'Repositories')}</h2>
+						<div class="pliego">
+							<p class="qa-correr">{t('Son públicos. Las pruebas se corren con ', 'They are public. Run the tests with ')}<code>npm test</code>{t('; las de punta a punta, con ', '; the end-to-end ones with ')}<code>npm run e2e</code>.</p>
+							<ul class="qa-repos">
+								{repos.map((r) => (
+									<li><a class="enlace ext" href={`https://github.com/aslow01/${r.repo}`} rel="noopener">{r.nombre}</a></li>
+								))}
+							</ul>
+							<div class="salidas">
+								<a class="enlace volver" href={volver} data-salir><span aria-hidden="true">←</span> {t('Volver a', 'Back to')} {carpeta.nombre}</a>
+							</div>
+						</div>
+					</div>
+				</article>
+			</div>
+		</section>
+	</main>
+	<Lomos salida actual="tecnico" cortina />
+	<script src="../scripts/v5/caso.ts"></script>
+</BaseV5>

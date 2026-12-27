@@ -5,7 +5,7 @@ tituloPagina: "Daily reports, fleet and attendance"
 resumen: "A web admin panel and two mobile apps, one for logistics and one for attendance, to take daily operations out of emails and spreadsheets."
 caminos: [logistica, tecnico]
 corte: 5
-orden: 1
+orden: 2
 estado: publicado
 resultadoCorto: "In daily use since the first half of 2026: reports entered in the app instead of being sent by email."
 uso: "Daily, since the first half of 2026"

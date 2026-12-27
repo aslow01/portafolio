@@ -136,15 +136,15 @@ test('todo caso publicado recibe al menos un enlace desde /casos/, y /casos/ se 
 	for (const ruta of rutasDeCasos()) assert.ok(enlazan(paginaDe(dist.paginas.get(ruta).html, { id: 'mas-casos' })), `${ruta}: «Más casos» sin la fila hacia /casos/`);
 });
 
-test('la tapa de /tecnico/ ya no lista títulos de casos sueltos: CV de desarrollo, CV de infraestructura, «Casos de estudio» y correo, en ese orden de foco', conDist, () => {
+test('la tapa de /tecnico/ ya no lista títulos de casos sueltos: CV de desarrollo, CV de infraestructura, «Casos de estudio», correo y «Cómo pruebo», en ese orden de foco', conDist, () => {
 	for (const [ruta, p] of dist.paginas) {
 		assert.ok(!p.etiquetas.some((e) => clasesDe(e).includes('otros-casos')), `${ruta}: sigue la lista «Otros casos de estudio»`);
 	}
 	const tapa = paginaDe(dist.paginas.get('/tecnico/').html, { id: 'tapa' });
 	assert.ok(!tapa.enlaces.some((e) => /^\/casos\/[^/]+\/$/.test(e.href)), 'la tapa enlaza a un caso suelto: la puerta es una sola, /casos/');
 	const hrefs = tapa.enlaces.map((e) => (e.href.startsWith('mailto:') ? 'mailto' : e.href));
-	// Después de las cuatro acciones va el índice de la página: solo anclas a sus secciones (`#id`)
-	const acciones = [...(cv.tecnico ? [cv.tecnico.archivo] : []), ...(cvInfraestructura ? [cvInfraestructura.archivo] : []), '/casos/', 'mailto'];
+	// Después de las cinco acciones va el índice de la página: solo anclas a sus secciones (`#id`)
+	const acciones = [...(cv.tecnico ? [cv.tecnico.archivo] : []), ...(cvInfraestructura ? [cvInfraestructura.archivo] : []), '/casos/', 'mailto', '/qa/'];
 	assert.deepEqual(hrefs.slice(0, acciones.length), acciones);
 	assert.ok(hrefs.slice(acciones.length).every((h) => h.startsWith('#')), 'después de las acciones, la tapa solo enlaza al índice de anclas');
 	const puerta = tapa.enlaces.find((e) => e.href === '/casos/');

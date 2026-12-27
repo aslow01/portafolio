@@ -189,7 +189,7 @@ test('«Cómo trabajo» y «Estudios» en inglés tienen una sola fuente (lib/si
 		assert.doesNotMatch(t, /I design the systems and develop them with AI/, ruta);
 		assert.doesNotMatch(t, /I understand the problem, define the rules/, ruta);
 		assert.doesNotMatch(t, /Associate degree in Programming/, ruta);
-		assert.doesNotMatch(t, /Spanish: native · English: A2/, ruta);
+		assert.doesNotMatch(t, /Spanish: native · English:/, ruta);
 	}
 });
 
@@ -200,8 +200,8 @@ test('los textos fijos del sitio en inglés dicen lo que se busca: desarrollo de
 	assert.match(en.bajadaPortada, /internal tools, integrations and automations/);
 	assert.match(en.comoTrabajo, /I develop them with AI \(Claude Code\)/, 'la autoría con IA se dice una vez, en «Cómo trabajo»');
 	assert.match(en.comoTrabajo, /\blead\b/, '«dirijo» es «lead» en inglés, no «designed»');
-	assert.equal(en.idiomas, 'Spanish: native · English: A2 (I write with translation tools)');
-	assert.equal(textosSitio('es').idiomas, 'Español: nativo · Inglés: A2 (escribo con herramientas de traducción)', 'el español declara idiomas igual que el inglés');
+	assert.equal(en.idiomas, 'Spanish: native · English: intermediate, written and spoken');
+	assert.equal(textosSitio('es').idiomas, 'Español: nativo · Inglés: intermedio, escrito y oral', 'el español declara idiomas igual que el inglés');
 });
 
 test('el circuito en inglés: siete pasos, el 5 con el acercamiento y el 7 de una persona, con el mismo código literal', () => {
@@ -246,7 +246,7 @@ test('flujoDeAutoria en inglés: el párrafo del caso se parte en tres sin cambi
 	const texto = leer('src', 'content-en', 'casos', 'automatizacion-facturas.md').match(/^ {2}yo: "(.*)"$/m)?.[1];
 	const flujo = flujoDeAutoria(texto, 'en');
 	assert.ok(flujo, 'el párrafo en inglés no tiene la forma «… (a, b and c) …»');
-	assert.deepEqual(flujo.pasos, ['Reconciliation', 'Proposal', 'Approval', 'Loading', 'Control']);
+	assert.deepEqual(flujo.pasos, ['Reconciliation', 'Proposal', 'Approval', 'Entry', 'Control']);
 	assert.equal(flujo.pasos[2], 'Approval');
 	assert.match(flujo.antes, /designed the workflow:$/);
 	assert.match(flujo.despues, /^I defined the control rules/);
@@ -442,10 +442,10 @@ test('dist: en /en/ los dos CV son PDF en inglés (ninguno avisa «(Spanish)»);
 	assert.match(portada, /Software and AI CV/);
 	assert.doesNotMatch(portada, /Software CV \(Spanish\)|Download CV \(Spanish\)/);
 	assert.match(portada, /Except for truck routing, the demos’ interface is in Spanish\./);
-	assert.match(portada, /Spanish: native · English: A2 \(I write with translation tools\)/);
+	assert.match(portada, /Spanish: native · English: intermediate, written and spoken/);
 	// En español no aparece nada de eso.
 	const es = sinNbsp(textoVisible(dist.paginas.get('/').html));
-	assert.doesNotMatch(es, /interface is in Spanish|English: A2|\(Spanish\)/);
+	assert.doesNotMatch(es, /interface is in Spanish|English: intermediate|\(Spanish\)/);
 });
 
 // Frases típicas del español que no deberían quedar en las páginas inglesas. Se excluyen a propósito: los rótulos de la demo

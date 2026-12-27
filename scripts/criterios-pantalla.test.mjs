@@ -72,12 +72,12 @@ test('razonDeDocumento: alto del documento ÷ alto visible, con los mismos topes
 });
 
 test('paginasAMedirEn y rutasDeCasos con prefijo: lo mismo bajo /en/, con su 404 al final', () => {
-	assert.deepEqual(paginasAMedirEn(['/en/casos/uno/']), ['/en/#logistica', '/en/#tecnico', '/en/#demos', '/en/#proyectos', '/en/#contacto', '/en/tecnico/', '/en/casos/', '/en/casos/uno/', '/en/404.html']);
+	assert.deepEqual(paginasAMedirEn(['/en/casos/uno/']), ['/en/#logistica', '/en/#tecnico', '/en/#demos', '/en/#proyectos', '/en/#contacto', '/en/tecnico/', '/en/qa/', '/en/casos/', '/en/casos/uno/', '/en/404.html']);
 	const dir = (nombre, esDir) => ({ name: nombre, isDirectory: () => esDir });
 	assert.deepEqual(rutasDeCasos([dir('uno', true), dir('index.html', false)], '/en'), ['/en/casos/uno/']);
 });
 
 test('paginasAMedir: el índice /casos/ va entre las ya conocidas, antes de los casos; la 404 al final', () => {
 	const lista = paginasAMedir(['/casos/uno/', '/casos/dos/']);
-	assert.deepEqual(lista, ['/#logistica', '/#tecnico', '/#demos', '/#proyectos', '/#contacto', '/tecnico/', '/casos/', '/casos/uno/', '/casos/dos/', '/404.html']);
+	assert.deepEqual(lista, ['/#logistica', '/#tecnico', '/#demos', '/#proyectos', '/#contacto', '/tecnico/', '/qa/', '/casos/', '/casos/uno/', '/casos/dos/', '/404.html']);
 });
