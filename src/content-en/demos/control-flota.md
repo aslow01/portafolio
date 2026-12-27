@@ -13,8 +13,8 @@ laminas:
     clara: ../../assets/capturas/flota-alertas-movil-clara.png
     movil:
       clara: ../../assets/capturas/flota-alertas-movil-clara.png
-    alt: "The demo’s alert center: 4 critical alerts and 4 vehicles that cannot leave today, each with its reason. Available: 19 of 23."
-    pie: "The demo’s alert center, with the example of 23 vehicles."
+    alt: "The demo’s home screen on a phone: 19 of 23 vehicles available and 4 that cannot leave, with their license plates. The first one, because of expired insurance."
+    pie: "The demo’s home screen, with the example of 23 vehicles."
     procedencia: "Fictitious data."
 # El código del extracto es literal (no se traduce): `npm test` lo compara contra el repositorio de la demo.
 prueba:

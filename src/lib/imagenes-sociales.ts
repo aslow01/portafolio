@@ -17,9 +17,9 @@ export const imagenesSociales = {
 	'en/caso-tableros-gerencia': { archivo: '/og/en-caso-tableros-gerencia-fc889bf96a.png', alt: 'Matías Ariel Ormeño. Anonymized case study: Dashboards for management, with numbers that add up.' },
 	'en/casos': { archivo: '/og/en-casos-8231cfd3df.png', alt: 'Matías Ariel Ormeño. Anonymized case studies, stacked like colored case files.' },
 	'en/logistica': { archivo: '/og/en-logistica-60c2cd1047.png', alt: 'Matías Ariel Ormeño. Logistics and mining: Vicuña, Veladero and Pachón, over a drawing of a mountain range.' },
-	'en/portada': { archivo: '/og/en-portada-014f38c3c9.png', alt: 'Matías Ariel Ormeño. Software Development and Automation with AI. Five colored tabs: Software, Demos, Logistics, Projects and Contact.' },
-	'en/tecnico': { archivo: '/og/en-tecnico-badc6e3889.png', alt: 'Matías Ariel Ormeño. Software and AI: remote software development and automation with AI. A 0.01 difference highlighted.' },
+	'en/portada': { archivo: '/og/en-portada-876434dc21.png', alt: 'Matías Ariel Ormeño. Mid-level (semi-senior) Developer and QA, with automation and AI. Five colored tabs: Software, Demos, Logistics, Projects and Contact.' },
+	'en/tecnico': { archivo: '/og/en-tecnico-2957f467f7.png', alt: 'Matías Ariel Ormeño. Software and AI: remote software development, QA and automation with AI. A 0.01 difference highlighted.' },
 	logistica: { archivo: '/og/logistica-f4494d51d3.png', alt: 'Matías Ariel Ormeño. Logística y minería: Vicuña, Veladero y Pachón, sobre el dibujo de una cordillera.' },
-	portada: { archivo: '/og/portada-6fa9eaaa82.png', alt: 'Matías Ariel Ormeño. Desarrollo de software y automatización con IA. Cinco pestañas de colores: Desarrollo, Demos, Logística, Proyectos y Contacto.' },
-	tecnico: { archivo: '/og/tecnico-e0e31c4d76.png', alt: 'Matías Ariel Ormeño. Desarrollo e IA: desarrollo de software y automatización, remoto. Una diferencia de 0,01 resaltada.' },
+	portada: { archivo: '/og/portada-c049925502.png', alt: 'Matías Ariel Ormeño. Desarrollador y QA semi-senior, con automatización e IA. Cinco pestañas de colores: Desarrollo, Demos, Logística, Proyectos y Contacto.' },
+	tecnico: { archivo: '/og/tecnico-13f3d5c05c.png', alt: 'Matías Ariel Ormeño. Desarrollo e IA: desarrollo de software, QA y automatización, remoto. Una diferencia de 0,01 resaltada.' },
 } as const satisfies Record<string, { archivo: string; alt: string }>;

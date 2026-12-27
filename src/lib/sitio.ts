@@ -13,8 +13,8 @@ export const ubicacion = 'San Juan, Argentina';
 /** El nombre del autor, en partes y completo (scripts/datos-v5.test.mjs comprueba que coincidan). */
 export const nombre = { primero: 'Matías', segundo: 'Ariel', apellido: 'Ormeño', completo: 'Matías Ariel Ormeño' } as const;
 
-/** Titular y bajada de la portada v5 (la bajada repite la afirmación del camino técnico). */
-export const titular = 'Desarrollo de software y automatización con IA';
+/** El titular es el mismo del CV técnico (27/12/2026). Titular y bajada de la portada v5 (la bajada repite la afirmación del camino técnico). */
+export const titular = 'Desarrollador y QA semi-senior, con automatización e IA';
 export const bajadaPortada =
 	'Construyo herramientas internas, integraciones y automatizaciones, y las verifico con pruebas automáticas.';
 
@@ -30,7 +30,7 @@ export const disponibilidad = 'Disponibilidad inmediata para trabajo remoto, tam
  * CV técnico y de la propuesta de LinkedIn (busqueda/48, 15/12/2026): solo lo que Matías puede mostrar en una demo y explicar en una
  * entrevista. Python, SQL y TypeScript/JavaScript confirmados por Matías el 10/12/2026.
  */
-export const tecnologias = ['TypeScript', 'JavaScript', 'Python', 'SQL', 'React', 'Django', 'Svelte', 'Astro', 'n8n', 'Docker', 'Playwright', 'Claude Code'] as const;
+export const tecnologias = ['TypeScript', 'JavaScript', 'Python', 'SQL', 'React', 'Django', 'Svelte', 'Astro', 'n8n', 'Docker', 'Playwright', 'Vitest', 'pytest', 'Claude Code'] as const;
 
 /** Infraestructura y seguridad, en genérico (decisión del 15/12/2026): sin servidores, redes ni sistemas de la empresa. */
 export const infraestructura =
@@ -40,7 +40,7 @@ export const programaCyber =
 	'Cyber Verification Program de Anthropic (Defense Access), aprobado en diciembre de 2026.';
 
 /** Qué busca, escrito una sola vez: lo dicen la tapa de la ficha Técnico (portada) y la de /tecnico/ (9/12/2026). */
-export const busco = 'Busco: desarrollo de software y automatización · remoto · abierto a otros países';
+export const busco = 'Busco: QA y desarrollo de software · semi-senior · remoto · abierto a otros países';
 
 /** Las tres minas donde Matías hizo las inducciones. */
 export const minas = ['Vicuña', 'Veladero', 'Pachón'] as const;
@@ -97,12 +97,12 @@ export function telefonoVisible(visible: string): string {
  * `frases()` (v5/fichas/tecnico-datos.ts) parte por oraciones y la página resalta `enfasisComoTrabajo`.
  */
 const enIngles = {
-	titular: 'Software Development and Automation with AI',
+	titular: 'Mid-level (semi-senior) Developer and QA, with automation and AI',
 	bajadaPortada: 'I build internal tools, integrations and automations, and verify them with automated tests.',
-	descripcionSitio: `Portfolio of ${nombre.completo}: software development and automation with AI, plus mining logistics.`,
+	descripcionSitio: `Portfolio of ${nombre.completo}: software development, QA and automation with AI, plus mining logistics.`,
 	pruebaPortada: 'I automated purchase-invoice entry for a company: from 40 to 300+ per processing day, in daily use since August 2026.',
 	disponibilidad: 'Available immediately for remote work, including outside Argentina.',
-	busco: 'Looking for: software development and automation · remote · open to international employers',
+	busco: 'Looking for: QA and software development · mid-level · remote · open to international employers',
 	comprobantesPorMes: 'more than 2,000 documents per month',
 	comoTrabajo:
 		'I understand the problem, define the rules and check that it works, with automated tests. ' +

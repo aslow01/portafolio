@@ -54,6 +54,8 @@ const con = ficha('contacto', idioma);
 <header class="portada c-hueso">
 	<div class="cabeza">
 		<p class="lugar">{ubicacion}</p>
+		{/* Celular de menos de 880 px de alto: los enlaces rápidos no entran y el correo va aquí, a la vista */}
+		<a class="enlace correo-mini" href={`mailto:${correo}`}>{t('Correo', 'Email')}</a>
 		<nav class="cabecera" aria-label={t('Enlaces rápidos', 'Quick links')}>
 			<a class="enlace ext" href={linkedin} rel="noopener">LinkedIn</a>
 			<a class="enlace ext" href={github} rel="noopener">GitHub</a>
@@ -66,7 +68,7 @@ const con = ficha('contacto', idioma);
 		<span class="n n1">{nombre.primero}</span>
 		<span class="n n2">{nombre.segundo}</span>
 		<span class="n n3">{nombre.apellido}</span><span class="solo-lector">:</span>
-		<span class="titular">{titular}</span>
+		<span class="titular">{titular.split(/(semi-senior)/).map((x) => (x === 'semi-senior' ? <span class="junto">{x}</span> : x))}</span>
 	</h1>
 	<div class="base-portada">
 		<p class="prueba-portada">{obra ? <a href={rutaDe(idioma, `/casos/${obra.id}/`)}>{pruebaPortada}</a> : pruebaPortada}</p>

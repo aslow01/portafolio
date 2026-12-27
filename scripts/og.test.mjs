@@ -75,7 +75,7 @@ test('el texto de las láminas (lo que se dibuja y los alt) no trae datos privad
 test('los literales de la plantilla siguen escritos en su página de src/ (si el sitio cambia, la imagen no queda diciendo otra cosa)', () => {
 	// [lo que dice la página, la página, lo que dibuja la lámina si no es la misma frase]
 	const fuentes = [
-		['de software y automatización', 'src/pages/tecnico.astro'],
+		['de software, QA y automatización', 'src/pages/tecnico.astro'],
 		// «Con IA · remoto» resume la etiqueta de la pestaña («e IA · … · remoto»): si cambia cualquiera de las dos puntas, hay que mirar la lámina
 		["t('e IA', 'and AI')", 'src/v5/Portada.astro', 'Con IA'],
 		["t('remoto', 'remote')", 'src/v5/Portada.astro', '· remoto'],
@@ -94,7 +94,7 @@ test('los literales de la plantilla siguen escritos en su página de src/ (si el
 test('lo mismo en inglés: los literales de las láminas `en/…` siguen escritos en su página (la versión en inglés va al lado de la española)', () => {
 	// [lo que dice la página, la página, lo que dibuja la lámina si no es la misma frase]
 	const fuentes = [
-		['development and automation with AI', 'src/pages/tecnico.astro'],
+		['development, QA and automation with AI', 'src/pages/tecnico.astro'],
 		['Software <span', 'src/pages/tecnico.astro', 'Software'],
 		["'and mining'", 'src/v5/fichas/Logistica.astro', 'and mining'],
 		["'Archive · anonymized cases'", 'src/pages/casos/index.astro', 'Archive · anonymized cases'],

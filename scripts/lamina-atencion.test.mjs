@@ -25,7 +25,7 @@ test('la lámina atencion tiene sus imágenes, alt, pie y procedencia', () => {
 	const bloque = encabezado.split(/^ {2}- id: atencion$/m)[1].split(/^\S/m)[0];
 	assert.match(bloque, /clara: \.\.\/\.\.\/assets\/capturas\/lector-atencion-clara\.png/);
 	assert.doesNotMatch(bloque, /oscura:/);
-	assert.match(bloque, /alt: "Captura de la demo, lista Requieren atención: 3 para revisar, 2 mal cargadas, 1 duplicada en la planilla, 1 cargada dos veces en el sistema y 2 cargadas en el sistema y no recibidas\."/);
+	assert.match(bloque, /alt: "Captura de la demo, cruce del lote de ejemplo: 11 de 21 facturas cierran con el sistema y 10 no: 2 falta cargar, 2 duplicadas, 2 mal cargadas, 3 para revisar y 1 sin QR\."/);
 	assert.match(bloque, /pie: "Lo que la demo pide revisar\."/);
 	assert.match(bloque, /procedencia: "Captura de la demo, escrita desde cero con datos inventados\."/);
 });

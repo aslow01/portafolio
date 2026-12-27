@@ -4,7 +4,7 @@ Reglas: solo lo que ya está publicado en la web (o en el CV público); nada de 
 BORRADOR del 27/11/2026: Matías tiene que confirmar cada respuesta, en especial la del idioma (lo dice el CV de desarrollo, que se descarga).
 Estos comentarios no llegan al modelo (el generador los quita).
 -->
-- ¿Qué tipo de trabajo busca Matías? Desarrollo de software y automatización con IA, en forma remota y abierto a otros países (así lo dice la página «Desarrollo e IA»: /#tecnico).
+- ¿Qué tipo de trabajo busca Matías? Desarrollo de software, QA y automatización con IA, nivel semi-senior, en forma remota y abierto a otros países (así lo dice la página «Desarrollo e IA»: /#tecnico).
 - ¿Cómo trabaja con IA y cómo verifica lo que construye? Concibe, diseña, dirige y verifica sus sistemas y los desarrolla con IA (Claude Code); programa desde 2014. Cada caso y cada demo detalla su parte y cómo lo verificó (por ejemplo /casos/automatizacion-facturas/).
 - ¿Dónde se descarga el CV? En la sección Contacto (/#contacto) hay dos CV en PDF, de descarga gratuita: el de logística y minería y el de desarrollo e IA.
 - ¿Qué nivel de inglés tiene? El CV de desarrollo, de descarga pública, declara inglés básico (A2). Para una conversación en vivo conviene escribirle antes y acordar el formato.

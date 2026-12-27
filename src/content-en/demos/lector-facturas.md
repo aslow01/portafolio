@@ -12,12 +12,12 @@ caso: automatizacion-facturas
 laminas:
   - id: celular
     clara: ../../assets/capturas/lector-r3-clara.png
-    alt: "Phone screen: the Result window (“Resultado”) with the invoices to enter, a button to see them in the spreadsheet, and the list of items needing attention in one column."
+    alt: "Phone screen: the batch matching view (“Cruce del lote”), with 11 of 21 invoices matching and 10 not, the reasons why, and the task of the day: entering 2 invoices."
     pie: "The demo on a phone 360 pixels wide."
     procedencia: "Fictitious data."
   - id: atencion
     clara: ../../assets/capturas/lector-atencion-clara.png
-    alt: "Screenshot of the demo, “Requieren atención” list (needs attention): 3 to review, 2 entered incorrectly, 1 duplicated in the spreadsheet, 1 entered twice in the system and 2 entered in the system but not received."
+    alt: "Matching of the sample batch: 11 of 21 invoices match and 10 do not: 2 to be entered, 2 duplicated, 2 entered incorrectly, 3 to review and 1 without a QR code."
     pie: "What the demo asks you to review."
     procedencia: "Screenshot of the demo, built from scratch with fictitious data."
 # El código del extracto es literal (no se traduce): `npm test` lo compara contra el repositorio de la demo.

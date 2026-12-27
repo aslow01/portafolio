@@ -9,8 +9,8 @@ demo: https://flota.matiasormeno.com.ar
 orden: 2
 subdominio: flota
 stack: ["TypeScript", "Svelte", "Vite"]
-# Captura real de la demo, en tema claro, con los datos ficticios que trae. Se sacó el 25/11/2026
-# de la demo en vivo (repositorio de la demo en el commit 957c214), a 360 px de ancho, sin retoques. La ficha solo muestra esta captura
+# Captura real de la demo, en tema claro, con los datos ficticios que trae. Se sacó el 27/12/2026
+# de la demo en vivo, a 360 px de ancho y sin el grano de fondo de la página (pesaba el triple). La ficha solo muestra esta captura
 # (la demo se ve en el teléfono), así que la de escritorio no se guarda: clara y movil apuntan al mismo archivo.
 laminas:
   - id: alertas
@@ -18,8 +18,8 @@ laminas:
     # Recorte para pantallas angostas: la demo vista a 360 px de ancho (a 1025 px el texto no se lee reducido).
     movil:
       clara: ../../assets/capturas/flota-alertas-movil-clara.png
-    alt: "Centro de alertas de la demo: 4 alertas críticas y 4 unidades que no pueden salir hoy, cada una con su motivo. Disponibles: 19 de 23."
-    pie: "El centro de alertas de la demo, con el ejemplo de 23 unidades."
+    alt: "Inicio de la demo en un teléfono: 19 de 23 unidades disponibles y 4 que no pueden salir, con sus patentes. La primera, por un seguro vencido."
+    pie: "La pantalla de inicio de la demo, con el ejemplo de 23 unidades."
     procedencia: "Datos inventados."
 # Extracto de una prueba real de la demo: texto literal de tests/fechas.test.ts. `npm test` lo compara contra los repositorios de la demo (trabajo y público; ver el README) y falla si difiere.
 # Sin `commit`: el historial del repositorio se reescribe antes de publicarlo y el hash cambiaría; se compara con la carpeta.

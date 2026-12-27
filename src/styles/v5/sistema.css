@@ -739,6 +739,10 @@ html:lang(en) .pag-lista button[aria-current]::after { content: '·  here'; }
 @media (max-width: 599px) {
 	.ficha.p3 .ficha-cabeza .oreja .o-resto { display: none; }
 }
+/* Hasta 420 px la solapa de Logística todavía tocaba «EN»: se corre a la izquierda (27/12/2026). */
+@media (max-width: 420px) {
+	.ficha.p3 .ficha-cabeza .oreja { margin-left: -24px; }
+}
 /* Celular muy angosto (320 px): la solapa baja un escalón, para que no se pise con las utilidades. */
 @media (max-width: 340px) {
 	.ficha-cabeza .oreja b { font-size: 15px; }

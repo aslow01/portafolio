@@ -7,7 +7,7 @@ import * as sitio from '../src/lib/sitio.ts';
 
 test('v5/datos: nombre, titular, bajada y minas conservan sus valores', () => {
 	assert.deepEqual(v5.nombre, { primero: 'Matías', segundo: 'Ariel', apellido: 'Ormeño', completo: 'Matías Ariel Ormeño' });
-	assert.equal(v5.titular, 'Desarrollo de software y automatización con IA');
+	assert.equal(v5.titular, 'Desarrollador y QA semi-senior, con automatización e IA');
 	assert.equal(
 		v5.bajadaPortada,
 		'Construyo herramientas internas, integraciones y automatizaciones, y las verifico con pruebas automáticas.',

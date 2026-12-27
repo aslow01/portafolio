@@ -38,8 +38,8 @@ const persona = {
 <BaseV5
 	imagenSocial="portada"
 	datosEstructurados={persona}
-	titulo={`${nombre.completo} · ${t('Desarrollo de software y automatización con IA', 'Software Development and Automation with AI')}`}
-	descripcion={`${t('Desarrollo de software y automatización con IA, y logística minera.', 'Software development and automation with AI, and mining logistics.')}${inventario ? ` ${capitalizar(inventario)}.` : ''}`}
+	titulo={`${nombre.completo} · ${textosSitio(idioma).titular}`}
+	descripcion={`${t('Desarrollo de software, QA y automatización con IA, y logística minera.', 'Software development, QA and automation with AI, and mining logistics.')}${inventario ? ` ${capitalizar(inventario)}.` : ''}`}
 >
 	<Portada />
 	<main>

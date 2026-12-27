@@ -12,8 +12,8 @@ const CORREO = 'contacto@matiasormeno.com.ar';
 type Par = { es: string; en: string };
 const R: Record<string, Par & { derivar: boolean }> = {
 	perfil: {
-		es: 'Matías busca trabajo de desarrollo de software y automatización con IA, en forma remota y abierto a otros países. Construye herramientas internas, integraciones y automatizaciones, y las verifica con pruebas automáticas. Más en [Desarrollo e IA](/#tecnico).',
-		en: 'Matías is looking for software development and AI-assisted automation work, remote and open to other countries. He builds internal tools, integrations and automations, and verifies them with automated tests. More in [Software & AI](/en/#tecnico).',
+		es: 'Matías busca trabajo de desarrollo de software, QA y automatización con IA, nivel semi-senior, en forma remota y abierto a otros países. Construye herramientas internas, integraciones y automatizaciones, y las verifica con pruebas automáticas. Más en [Desarrollo e IA](/#tecnico).',
+		en: 'Matías is looking for mid-level software development, QA and AI-assisted automation work, remote and open to other countries. He builds internal tools, integrations and automations, and verifies them with automated tests. More in [Software & AI](/en/#tecnico).',
 		derivar: false,
 	},
 	autoria: {

@@ -195,8 +195,8 @@ test('«Cómo trabajo» y «Estudios» en inglés tienen una sola fuente (lib/si
 
 test('los textos fijos del sitio en inglés dicen lo que se busca: desarrollo de software remoto y automatización con IA', () => {
 	const en = textosSitio('en');
-	assert.equal(en.titular, 'Software Development and Automation with AI');
-	assert.match(en.descripcionSitio, /software development and automation with AI/);
+	assert.equal(en.titular, 'Mid-level (semi-senior) Developer and QA, with automation and AI');
+	assert.match(en.descripcionSitio, /software development, QA and automation with AI/);
 	assert.match(en.bajadaPortada, /internal tools, integrations and automations/);
 	assert.match(en.comoTrabajo, /I develop them with AI \(Claude Code\)/, 'la autoría con IA se dice una vez, en «Cómo trabajo»');
 	assert.match(en.comoTrabajo, /\blead\b/, '«dirijo» es «lead» en inglés, no «designed»');
@@ -474,9 +474,9 @@ test('dist: ninguna página en inglés conserva títulos, botones o rótulos en 
 test('dist: la portada y /tecnico/ en inglés dicen qué busca (remoto, desarrollo de software y automatización con IA) y el idioma de los casos', conDist, () => {
 	const portada = sinNbsp(textoVisible(dist.paginas.get('/en/').html));
 	const tecnico = sinNbsp(textoVisible(dist.paginas.get('/en/tecnico/').html));
-	assert.match(portada, /Software Development and Automation with AI/);
+	assert.match(portada, /Mid-level \(semi-senior\) Developer and QA, with automation and AI/);
 	assert.match(portada, /software development and automation · remote/);
-	assert.match(tecnico, /Looking for: software development and automation · remote · open to international employers/i);
+	assert.match(tecnico, /Looking for: QA and software development · mid-level · remote · open to international employers/i);
 	for (const oracion of textosSitio('en').comoTrabajo.split(/(?<=\.) /)) assert.ok(tecnico.includes(sinNbsp(oracion)), `/en/tecnico/ no tiene: ${oracion.slice(0, 50)}…`);
 	assert.ok(tecnico.includes(sinNbsp(textosSitio('en').estudiosActuales)), '/en/tecnico/ no dice los estudios');
 });

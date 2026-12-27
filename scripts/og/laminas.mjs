@@ -24,14 +24,14 @@ const RAIZ = fileURLToPath(new URL('../..', import.meta.url));
 const LITERALES = {
 	es: {
 		// tecnico.astro, Portada.astro (la etiqueta de la pestaña dice «e IA · desarrollo de software y automatización · remoto»: lo primero y lo último; el título ya dice lo del medio)
-		TECNICO: { palabra: 'Desarrollo', resto: 'de software y automatización', linea: 'Con IA · remoto' },
+		TECNICO: { palabra: 'Desarrollo', resto: 'de software, QA y automatización', linea: 'Con IA · remoto' },
 		LOGISTICA: { palabra: 'Logística', resto: 'y minería' }, // fichas/Logistica.astro
 		CASOS: { rotulo: 'Archivo · casos anonimizados', palabra: 'Casos', resto: 'de estudio' }, // casos/index.astro
 		ROTULO_CASO: 'Caso de estudio · anonimizado', // interiores/Expediente.astro
 	},
 	en: {
-		// tecnico.astro: «Software development and automation with AI» (la fórmula del CV en inglés, 16/12/2026).
-		TECNICO: { palabra: 'Software', resto: 'development and automation with AI', linea: 'Remote' },
+		// tecnico.astro: «Software development, QA and automation with AI» (27/12/2026).
+		TECNICO: { palabra: 'Software', resto: 'development, QA and automation with AI', linea: 'Remote' },
 		LOGISTICA: { palabra: 'Logistics', resto: 'and mining' },
 		CASOS: { rotulo: 'Archive · anonymized cases', palabra: 'Case', resto: 'studies' },
 		ROTULO_CASO: 'Case study · anonymized',
@@ -150,7 +150,7 @@ function laminasDe(idioma) {
 			tamano: TAMANO.tecnico,
 			...decimal,
 			alt: en
-				? `${nombre.completo}. ${tecnico.nombre}: remote software development and automation with AI. A 0.01 difference highlighted.`
+				? `${nombre.completo}. ${tecnico.nombre}: remote software development, QA and automation with AI. A 0.01 difference highlighted.`
 				: `${nombre.completo}. ${tecnico.nombre}: ${TECNICO.palabra.toLowerCase()} ${TECNICO.resto}, remoto. Una diferencia de 0,01 resaltada.`,
 		},
 		{

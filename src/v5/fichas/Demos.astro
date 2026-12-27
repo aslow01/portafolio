@@ -119,7 +119,7 @@ const hechoCon = (d: Demo): string => (d.data.stack.length > 0 ? `${t('Hecho con
 					</div>
 					{lam && (
 						<div class:list={['lamina', 'der', { telefono: v.telefono, entera: v.entera, contenida: v.contenida, vertical: v.vertical }]}>
-							<Image src={imagenDe(lam)} width={v.telefono ? 480 : v.vertical ? 470 : v.entera || v.contenida ? 900 : 768} alt={lam.alt} loading="lazy" decoding="async" />
+							<Image src={imagenDe(lam)} width={v.telefono ? 480 : v.vertical ? 720 : v.entera || v.contenida ? 900 : 768} alt={lam.alt} loading="lazy" decoding="async" />
 						</div>
 					)}
 					<p class="texto">{d.data.resumen}</p>
@@ -171,8 +171,8 @@ const hechoCon = (d: Demo): string => (d.data.stack.length > 0 ? `${t('Hecho con
 					<h3 class="pg-sub">{n8n.titulo}</h3>
 					<span class="estado"><span class="lampara prendida" aria-hidden="true"></span>{t('En vivo', 'Live')}</span>
 				</div>
-				<div class="lamina der contenida">
-					<Image src={capturaN8n} width={900} alt={n8n.capturaAlt} loading="lazy" decoding="async" />
+				<div class="lamina der contenida vertical">
+					<Image src={capturaN8n} width={656} alt={n8n.capturaAlt} loading="lazy" decoding="async" />
 				</div>
 				<p class="texto">{n8n.bajada}</p>
 				<p class="hecho">{`${t('Hecho con', 'Built with')} ${listaConY([...n8n.stack], idioma)}.`}</p>
@@ -409,7 +409,7 @@ const hechoCon = (d: Demo): string => (d.data.stack.length > 0 ? `${t('Hecho con
 	/* La captura apaisada con todo su contenido se muestra con su proporción: sin franjas crema arriba y abajo */
 	.f-demos.una-pagina .lamina.contenida { height: auto; }
 	.f-demos.una-pagina .lamina.contenida img { position: static; height: auto; object-fit: initial; }
-	/* La captura vertical del Lector (la lista «Requieren atención» con sus estados) va entera, a su proporción y con tope de ancho: sin recorte ni letra gigante */
+	/* Las capturas verticales (cruce del Lector y flujo de n8n) van enteras, a su proporción y con tope de ancho: sin recorte ni letra gigante */
 	.f-demos.una-pagina .lamina.vertical { width: min(100%, 380px); align-self: flex-start; justify-self: center; }
 	.f-demos.una-pagina .pg-pie { margin-top: 0; }
 	.f-demos.una-pagina .en-desarrollo article { min-height: 0; }

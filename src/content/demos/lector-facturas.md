@@ -14,12 +14,12 @@ caso: automatizacion-facturas
 laminas:
   - id: celular
     clara: ../../assets/capturas/lector-r3-clara.png
-    alt: "Pantalla de un teléfono: la ventana Resultado con las facturas por cargar, un botón para verlas en la planilla y la lista de atención en una columna."
+    alt: "Pantalla de un teléfono: el cruce del lote, con 11 de 21 facturas que cierran y 10 que no, los motivos y la acción del día, que es cargar 2 facturas."
     pie: "La demo en un teléfono de 360 píxeles de ancho."
     procedencia: "Datos inventados."
   - id: atencion
     clara: ../../assets/capturas/lector-atencion-clara.png
-    alt: "Captura de la demo, lista Requieren atención: 3 para revisar, 2 mal cargadas, 1 duplicada en la planilla, 1 cargada dos veces en el sistema y 2 cargadas en el sistema y no recibidas."
+    alt: "Captura de la demo, cruce del lote de ejemplo: 11 de 21 facturas cierran con el sistema y 10 no: 2 falta cargar, 2 duplicadas, 2 mal cargadas, 3 para revisar y 1 sin QR."
     pie: "Lo que la demo pide revisar."
     procedencia: "Captura de la demo, escrita desde cero con datos inventados."
 # Extracto de una prueba real de la demo: texto literal de tests/conciliacion.test.ts. `npm test` lo compara contra los repositorios de la demo (trabajo y público; ver el README) y falla si difiere.

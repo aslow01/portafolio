@@ -56,8 +56,8 @@ function respuestaA(pregunta: string, idioma: Idioma, escenario: Escenario): Res
 			: { texto: 'Matías concibe, diseña, dirige y verifica sus sistemas, y los desarrolla con IA (Claude Code). Programa desde 2014. Cada caso detalla su parte. Más en [Desarrollo e IA](/tecnico/).', derivar: false };
 	} else if (/trabajo|puesto|busca|job|role|looking/.test(q)) {
 		r = en
-			? { texto: 'Software development and AI-assisted automation, **remote**, open to other countries. He builds internal tools, integrations and automations, and verifies them with automated tests. See [Software & AI](/en/tecnico/) and the [case studies](/en/casos/).', derivar: false }
-			: { texto: 'Desarrollo de software y automatización con IA, **remoto** y abierto a otros países. Construye herramientas internas, integraciones y automatizaciones, y las verifica con pruebas automáticas. Más en [Desarrollo e IA](/tecnico/) y en [Casos de estudio](/casos/).', derivar: false };
+			? { texto: 'Software development, QA and AI-assisted automation, mid-level, **remote**, open to other countries. He builds internal tools, integrations and automations, and verifies them with automated tests. See [Software & AI](/en/tecnico/) and the [case studies](/en/casos/).', derivar: false }
+			: { texto: 'Desarrollo de software, QA y automatización con IA, nivel semi-senior, **remoto** y abierto a otros países. Construye herramientas internas, integraciones y automatizaciones, y las verifica con pruebas automáticas. Más en [Desarrollo e IA](/tecnico/) y en [Casos de estudio](/casos/).', derivar: false };
 	} else if (/poema|poem|receta|recipe|clima|weather/.test(q)) {
 		r = en
 			? { texto: 'I can only answer about Matías\'s portfolio: his case studies, demos, projects, CV and how to contact him. I cannot help with other topics here. Would you like to ask about any of those?', derivar: false }

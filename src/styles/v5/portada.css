@@ -415,3 +415,28 @@
 @media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) {
 	.portada .idioma { position: static; margin-left: 12px; }
 }
+
+/* Celular en vertical (27/12/2026): arriba, una línea con el lugar, el correo y el idioma; el nombre entero en un renglón, a todo el
+   ancho, y el titular debajo. Antes el nombre iba en tres renglones chicos, con el titular metido en el medio y el idioma encima. */
+.correo-mini { display: none; }
+.titular .junto { white-space: nowrap; }
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) { .portada .titular { max-width: 34ch; } }
+@media (max-width: 767px) and (orientation: portrait) {
+	.portada .lugar { top: 13px; right: auto; left: var(--margen); width: auto; text-align: left; }
+	html .portada .idioma { top: 0; right: calc(var(--margen) - 3px); }
+	.portada .nombre {
+		/* los tres nombres miden 6,4 veces el cuerpo de la letra: así llenan el ancho sin partirse */
+		--F: calc((100vw - 2 * var(--margen)) / 6.5);
+		grid-template-columns: auto auto 1fr;
+		grid-template-areas: 'n1 n2 n3' 'tit tit tit';
+		column-gap: 0.2em;
+		padding-top: 42px;
+	}
+	.portada .titular { max-width: none; margin: 8px 0 0; font-size: 16px; }
+	.portada .prueba-portada { padding-top: 6px; }
+	@media (min-height: 800px) { html[lang='en'] .portada .dato { font-size: 13px; } }
+	@media (max-height: 879px) {
+		.portada .cabecera { display: none; }
+		.portada .correo-mini { position: absolute; z-index: 1; top: 0; right: calc(var(--margen) + 82px); display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 700; }
+	}
+}
