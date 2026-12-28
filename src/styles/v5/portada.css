@@ -199,7 +199,6 @@
 .asoma-pro .carta-mini { position: absolute; left: 4%; right: 6%; top: 22%; bottom: -12%; display: flex; align-items: flex-start; padding: 7cqh 0 0 7cqi; background: color-mix(in srgb, var(--grafito) 86%, var(--claro)); color: var(--claro); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--claro) 60%, transparent), var(--sombra-captura); transform: rotate(-3deg); transform-origin: 0 100%; }
 /* la solapa, un tono más claro que la carta y con su filete arriba: se distingue como solapa de carpeta */
 .asoma-pro .carta-mini::before { content: ''; position: absolute; bottom: calc(100% - 1px); left: 0; width: 36%; height: 11cqh; background: color-mix(in srgb, var(--grafito) 66%, var(--claro)); border-top: 2px solid color-mix(in srgb, var(--claro) 60%, transparent); box-sizing: border-box; clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 100%, 0 100%); }
-.asoma-pro .carta-mini::after { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: min(15%, 26px); background: var(--negro); clip-path: polygon(40% 0, 100% 0, 100% 100%, 0 100%, 0 76%, 22% 76%, 22% 52%, 10% 52%, 10% 28%, 40% 28%); }
 .asoma-pro .carta-mini span { font-size: min(42cqh, 17cqi); line-height: 0.86; letter-spacing: -0.025em; }
 /* 05 · la arroba del correo */
 .asoma-con { display: flex; align-items: center; justify-content: flex-end; overflow: hidden; }
@@ -232,7 +231,6 @@
 	.asoma-dem .marco-mini { animation: entra-captura 800ms var(--sale) 1150ms backwards; }
 	.asoma-dem .marco-mini img { animation: corre-pantalla 900ms var(--peso) 1250ms backwards; }
 	.asoma-pro .carta-mini { animation: entra-carta 800ms var(--sale) 1150ms backwards; }
-	.asoma-pro .carta-mini::after { animation: toma-canto 560ms steps(5, end) 1700ms backwards; }
 	.asoma-con i { animation: entra-canal 800ms var(--peso) 1300ms backwards; }
 }
 @keyframes aterriza {
@@ -266,7 +264,6 @@
 @keyframes entra-captura { from { transform: translateY(110%) rotate(4deg); } }
 @keyframes corre-pantalla { from { transform: translateY(0); } }
 @keyframes entra-carta { from { transform: translateY(110%) rotate(4deg); } }
-@keyframes toma-canto { from { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%, 100% 76%, 100% 76%, 100% 52%, 100% 52%, 100% 28%, 100% 28%); } }
 @keyframes entra-canal { from { transform: translateX(60%) rotate(-90deg); opacity: 0; } }
 
 /* Angosto (menos de 380 px): el fragmento queda solo en la fila de la palabra, y el dato usa todo el ancho */
