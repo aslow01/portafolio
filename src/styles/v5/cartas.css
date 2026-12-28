@@ -7,7 +7,7 @@
  *   · .carta-grande, .titulo-proyecto y .carta-textos: un proyecto a toda la página.
  *   · .tras: la segunda carta que asoma por arriba con su solapa «+ Quién hizo qué» (un <details>, sin JavaScript).
  * El color de cada carta sale de su clase `.c-*` (--fondo / --texto), nunca de `.a` o `.b`. Colores, sombras y curvas: solo
- * los de tokens.css. Lo que es solo de una ficha (el canto negro de Afterfall) queda en el archivo de esa ficha.
+ * los de tokens.css. Lo que es solo de una ficha (el canto negro del juego) queda en el archivo de esa ficha.
  */
 
 /* El anillo de foco es el color de texto y el fondo de la FICHA, no los de la carta (la carta cambia --texto y --fondo):
@@ -104,7 +104,7 @@
 .carta-grande:has(> .tras[open]) .carta-textos .enlace { visibility: hidden; }
 
 /* ---------- La carta de atrás ---------- */
-/* Sin z-index: el canto negro de Afterfall (`.g::after`) queda encima: es la silueta de la carta. */
+/* Sin z-index: el canto negro del juego (`.g::after`) queda encima: es la silueta de la carta. */
 .tras { position: absolute; inset: 0; pointer-events: none; }
 .tras > summary {
 	position: absolute;

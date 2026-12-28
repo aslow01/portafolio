@@ -1,6 +1,6 @@
 // Generado por scripts/og/generar.mjs: no editar a mano. Para cambiarlo, cambiar el contenido y volver a generar.
 export const imagenesSociales = {
-	'caso-automatizacion-facturas': { archivo: '/og/caso-automatizacion-facturas-70a4c37283.png', alt: 'Matías Ariel Ormeño. Caso de estudio anonimizado: Automatización de la carga de facturas. 40 → 300+ facturas por jornada.' },
+	'caso-automatizacion-facturas': { archivo: '/og/caso-automatizacion-facturas-7cba5b308a.png', alt: 'Matías Ariel Ormeño. Caso de estudio anonimizado: Automatización de la carga de facturas. 40 → 300+ facturas por jornada de carga.' },
 	'caso-base-cv-recursos-humanos': { archivo: '/og/caso-base-cv-recursos-humanos-afd1abdcf9.png', alt: 'Matías Ariel Ormeño. Caso de estudio anonimizado: Base de CV para recursos humanos.' },
 	'caso-capacitacion-ia-administracion': { archivo: '/og/caso-capacitacion-ia-administracion-ed403e589a.png', alt: 'Matías Ariel Ormeño. Caso de estudio anonimizado: Capacitación de IA para el área administrativa.' },
 	'caso-cargador-bajas': { archivo: '/og/caso-cargador-bajas-f0217bcfec.png', alt: 'Matías Ariel Ormeño. Caso de estudio anonimizado: Baja automática de indumentaria y equipos en un sistema antiguo.' },
@@ -8,7 +8,7 @@ export const imagenesSociales = {
 	'caso-sistema-gestion-operativa': { archivo: '/og/caso-sistema-gestion-operativa-4710a4d81e.png', alt: 'Matías Ariel Ormeño. Caso de estudio anonimizado: Partes diarios, flota y asistencia en un solo sistema.' },
 	'caso-tableros-gerencia': { archivo: '/og/caso-tableros-gerencia-bfc8e73a29.png', alt: 'Matías Ariel Ormeño. Caso de estudio anonimizado: Tableros de gestión para la gerencia, con números que cierran.' },
 	casos: { archivo: '/og/casos-8a343ddef0.png', alt: 'Matías Ariel Ormeño. Casos de estudio anonimizados, apilados como expedientes de colores.' },
-	'en/caso-automatizacion-facturas': { archivo: '/og/en-caso-automatizacion-facturas-b78a4c6c00.png', alt: 'Matías Ariel Ormeño. Anonymized case study: Automating invoice entry. 40 → 300+ invoices per workday.' },
+	'en/caso-automatizacion-facturas': { archivo: '/og/en-caso-automatizacion-facturas-f6264e7186.png', alt: 'Matías Ariel Ormeño. Anonymized case study: Automating invoice entry. 40 → 300+ invoices per processing day.' },
 	'en/caso-base-cv-recursos-humanos': { archivo: '/og/en-caso-base-cv-recursos-humanos-ec576ae1e3.png', alt: 'Matías Ariel Ormeño. Anonymized case study: CV database for HR.' },
 	'en/caso-capacitacion-ia-administracion': { archivo: '/og/en-caso-capacitacion-ia-administracion-814f05eec5.png', alt: 'Matías Ariel Ormeño. Anonymized case study: AI training for the administration team.' },
 	'en/caso-cargador-bajas': { archivo: '/og/en-caso-cargador-bajas-13452798d0.png', alt: 'Matías Ariel Ormeño. Anonymized case study: Automated clearing of uniform and equipment records in a legacy system.' },
@@ -17,7 +17,7 @@ export const imagenesSociales = {
 	'en/caso-tableros-gerencia': { archivo: '/og/en-caso-tableros-gerencia-fc889bf96a.png', alt: 'Matías Ariel Ormeño. Anonymized case study: Dashboards for management, with numbers that add up.' },
 	'en/casos': { archivo: '/og/en-casos-69ba156536.png', alt: 'Matías Ariel Ormeño. Anonymized case studies, stacked like colored case files.' },
 	'en/logistica': { archivo: '/og/en-logistica-60c2cd1047.png', alt: 'Matías Ariel Ormeño. Logistics and mining: Vicuña, Veladero and Pachón, over a drawing of a mountain range.' },
-	'en/portada': { archivo: '/og/en-portada-876434dc21.png', alt: 'Matías Ariel Ormeño. Mid-level (semi-senior) Developer and QA, with automation and AI. Five colored tabs: Software, Demos, Logistics, Projects and Contact.' },
+	'en/portada': { archivo: '/og/en-portada-e24dd7d671.png', alt: 'Matías Ariel Ormeño. Mid-level Software Developer & QA, with automation and AI. Five colored tabs: Software, Demos, Logistics, Projects and Contact.' },
 	'en/tecnico': { archivo: '/og/en-tecnico-2957f467f7.png', alt: 'Matías Ariel Ormeño. Software and AI: remote software development, QA and automation with AI. A 0.01 difference highlighted.' },
 	logistica: { archivo: '/og/logistica-f4494d51d3.png', alt: 'Matías Ariel Ormeño. Logística y minería: Vicuña, Veladero y Pachón, sobre el dibujo de una cordillera.' },
 	portada: { archivo: '/og/portada-c049925502.png', alt: 'Matías Ariel Ormeño. Desarrollador y QA semi-senior, con automatización e IA. Cinco pestañas de colores: Desarrollo, Demos, Logística, Proyectos y Contacto.' },

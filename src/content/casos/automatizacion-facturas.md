@@ -12,8 +12,8 @@ rol: "Diseño, desarrollo y verificación"
 lineaObra: "En uso diario: más de 2.000 comprobantes por mes, en una empresa de seguridad privada de San Juan."
 resultado:
   cifra: "40 → 300+"
-  unidad: "facturas por jornada"
-  medicion: "Promedios por jornada, octubre de 2026. Las de 300+ comparten el día con las órdenes de pago."
+  unidad: "facturas por jornada de carga"
+  medicion: "Promedios por jornada de carga, octubre de 2026; no todos los días hay carga. Las de 300+ comparten el día con las órdenes de pago."
 demo: lector-facturas
 destacado: true
 autoria:
@@ -52,4 +52,4 @@ También puse al día las compras de enero a octubre de 2026, en alrededor de un
 
 ## Resultado
 
-El programa está en uso diario desde agosto de 2026 y carga más de 2.000 comprobantes por mes, con sus órdenes de pago. El promedio de 300 es por jornada de carga; el total del mes depende de lo que llega. El equipo de administración lo usa todos los días, incluso cuando su autor no está.
+El programa está en uso diario desde agosto de 2026 y carga más de 2.000 comprobantes por mes, con sus órdenes de pago. El promedio de 300 es por jornada de carga; el total del mes depende de lo que llega. El equipo de administración lo usa todos los días, incluso cuando yo no estoy.

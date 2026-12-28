@@ -41,7 +41,7 @@ test('descripción de proyectos: solo lo que hay publicado', () => {
 	assert.equal(descripcionProyectos([]), '');
 	assert.equal(descripcionProyectos(['juego']), 'un juego');
 	assert.equal(descripcionProyectos(['juego', 'novela']), 'una novela y un juego');
-	assert.equal(descripcionProyectos(['novela', 'juego', 'otro']), 'una novela, un juego y un proyecto');
+	assert.equal(descripcionProyectos(['novela', 'juego', 'otro']), 'una novela, un juego y un programa');
 	assert.equal(descripcionProyectos(['juego', 'juego']), 'dos juegos');
 });
 
@@ -51,6 +51,11 @@ test('bajada de proyectos: "comparten mundo" solo si están la novela y el juego
 		bajadaProyectos(['novela', 'juego']),
 		'Lo que hago fuera del trabajo: una novela y un juego que comparten mundo.',
 	);
+	assert.equal(
+		bajadaProyectos(['juego', 'novela', 'otro']),
+		'Lo que hago fuera del trabajo: un programa, y una novela y un juego que comparten mundo.',
+	);
+	assert.equal(bajadaProyectos(['juego', 'novela', 'otro'], 'en'), 'What I do outside work: a program, and a novel and a game that share a world.');
 	assert.equal(bajadaProyectos([]), 'Lo que hago fuera del trabajo.');
 });
 

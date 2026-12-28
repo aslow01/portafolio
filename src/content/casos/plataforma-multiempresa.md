@@ -41,7 +41,7 @@ La empresa administra varias sociedades y uniones transitorias de empresas, cada
 
 ## Estado
 
-El primer intento está en pausa y la plataforma es su continuación: en desarrollo local, con datos ficticios. Todavía sin producción, sin nube y sin uso en la empresa.
+El primer intento está en pausa y la plataforma es su continuación: en desarrollo local, con datos ficticios. Todavía no se usa en la empresa.
 
 Se describe como referencia: por tratarse de un sistema de la empresa, no se muestran capturas, enlaces ni datos.
 

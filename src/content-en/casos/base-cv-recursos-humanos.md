@@ -22,7 +22,7 @@ A local database that gathers more than 46,000 PDF CVs taken from email, with an
 
 - **Automatic loading.** New CVs that arrive by email are added to the database on their own.
 - **Search with filters** by location, profile and candidate status.
-- **Technologies:** MySQL for the database and Python for the interface.
+- **Technologies:** SQLite for the database and Python for the interface.
 
 ## Result
 
@@ -32,4 +32,4 @@ Human resources uses it every day. They find a CV in seconds instead of going th
 
 CVs contain third parties' personal data. That is why the database runs locally and that data does not leave the company.
 
-It is described as a reference: because it is a company system, no screenshots, links or data are shown.
+This is an internal company system, so no screenshots, links or data are shown.

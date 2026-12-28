@@ -29,8 +29,9 @@ export const disponibilidad = 'Disponibilidad inmediata para trabajo remoto, tam
  * Tecnologías con las que trabaja, en el orden en que se muestran (tapa de Desarrollo, portada y /tecnico/). Una sola lista, la misma del
  * CV técnico y de la propuesta de LinkedIn (busqueda/48, 15/12/2026): solo lo que Matías puede mostrar en una demo y explicar en una
  * entrevista. Python, SQL y TypeScript/JavaScript confirmados por Matías el 10/12/2026.
+ * Node.js y PostgreSQL (28/12/2026): están en el sistema de gestión operativa, como dicen su caso y el CV técnico.
  */
-export const tecnologias = ['TypeScript', 'JavaScript', 'Python', 'SQL', 'React', 'Django', 'Svelte', 'Astro', 'n8n', 'Docker', 'Playwright', 'Vitest', 'pytest', 'Claude Code'] as const;
+export const tecnologias = ['TypeScript', 'JavaScript', 'Python', 'SQL', 'PostgreSQL', 'React', 'Node.js', 'Django', 'Svelte', 'Astro', 'n8n', 'Docker', 'Playwright', 'Vitest', 'pytest', 'Claude Code'] as const;
 
 /** Infraestructura y seguridad, en genérico (decisión del 15/12/2026): sin servidores, redes ni sistemas de la empresa. */
 export const infraestructura =
@@ -97,7 +98,7 @@ export function telefonoVisible(visible: string): string {
  * `frases()` (v5/fichas/tecnico-datos.ts) parte por oraciones y la página resalta `enfasisComoTrabajo`.
  */
 const enIngles = {
-	titular: 'Mid-level (semi-senior) Developer and QA, with automation and AI',
+	titular: 'Mid-level Software Developer & QA, with automation and AI',
 	bajadaPortada: 'I build internal tools, integrations and automations, and verify them with automated tests.',
 	descripcionSitio: `Portfolio of ${nombre.completo}: software development, QA and automation with AI, plus mining logistics.`,
 	pruebaPortada: 'I automated purchase-invoice entry for a company: from 40 to 300+ per processing day, in daily use since August 2026.',
@@ -106,7 +107,7 @@ const enIngles = {
 	comprobantesPorMes: 'more than 2,000 documents per month',
 	comoTrabajo:
 		'I understand the problem, define the rules and check that it works, with automated tests. ' +
-		'I conceive, design, lead and verify my systems; I develop them with AI (Claude Code), with tests and security review. ' +
+		'I design, direct and test my systems; I develop them with AI (Claude Code), with tests and security review. ' +
 		'I have been programming since 2014: I started with web pages, games and mods, and by studying on my own; each case and demo details my part.',
 	enfasisComoTrabajo: ['define the rules', 'check that it works'] as readonly string[],
 	infraestructura: 'More than 2 years administering and hardening Windows and Linux servers, at work and on my own. Also Docker, networking, CCTV and electronics.',

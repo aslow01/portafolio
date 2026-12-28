@@ -120,7 +120,7 @@ const indice = [
 					<div class="pg c-pliego">
 						<h2 class="solapa-h">{t('Repositorios', 'Repositories')}</h2>
 						<div class="pliego">
-							<p class="qa-correr">{t('Son públicos. Las pruebas se corren con ', 'They are public. Run the tests with ')}<code>npm test</code>{t('; las de punta a punta, con ', '; the end-to-end ones with ')}<code>npm run e2e</code>.</p>
+							<p class="qa-correr">{t('Son públicos. Las pruebas se corren con ', 'They are public. Run the tests with ')}<code>npm test</code>{t('; las de punta a punta (Lector y Flota), con ', '; the end-to-end ones (Invoices and Fleet) with ')}<code>npm run e2e</code>.</p>
 							<ul class="qa-repos">
 								{repos.map((r) => (
 									<li><a class="enlace ext" href={`https://github.com/aslow01/${r.repo}`} rel="noopener">{r.nombre}</a></li>

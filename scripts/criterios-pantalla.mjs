@@ -60,7 +60,7 @@ export const razonDeDocumento = (altoDocumento, altoVisible) => (altoVisible > 0
 export const rutasDeCasos = (entradas, prefijo = '') => entradas.filter((e) => e.isDirectory()).map((e) => `${prefijo}/casos/${e.name}/`);
 
 /** La lista que mide `verificar-paginas.mjs`: las cinco fichas de la portada, /tecnico/, el índice, los casos y la 404. */
-export const paginasAMedir = (casos) => ['/#logistica', '/#tecnico', '/#demos', '/#proyectos', '/#contacto', '/tecnico/', '/qa/', '/casos/', ...casos, '/404.html'];
+export const paginasAMedir = (casos) => ['/#logistica', '/#tecnico', '/#demos', '/#proyectos', '/#contacto', '/tecnico/', '/qa/', '/juego/', '/casos/', ...casos, '/404.html'];
 
 /** Lo mismo en inglés (/en/): el inglés es más largo, así que se mide con los mismos topes. Incluye la 404 en inglés (/en/404.html). */
-export const paginasAMedirEn = (casosEn) => ['/en/#logistica', '/en/#tecnico', '/en/#demos', '/en/#proyectos', '/en/#contacto', '/en/tecnico/', '/en/qa/', '/en/casos/', ...casosEn, '/en/404.html'];
+export const paginasAMedirEn = (casosEn) => ['/en/#logistica', '/en/#tecnico', '/en/#demos', '/en/#proyectos', '/en/#contacto', '/en/tecnico/', '/en/qa/', '/en/juego/', '/en/casos/', ...casosEn, '/en/404.html'];

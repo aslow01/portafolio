@@ -195,11 +195,11 @@ test('«Cómo trabajo» y «Estudios» en inglés tienen una sola fuente (lib/si
 
 test('los textos fijos del sitio en inglés dicen lo que se busca: desarrollo de software remoto y automatización con IA', () => {
 	const en = textosSitio('en');
-	assert.equal(en.titular, 'Mid-level (semi-senior) Developer and QA, with automation and AI');
+	assert.equal(en.titular, 'Mid-level Software Developer & QA, with automation and AI');
 	assert.match(en.descripcionSitio, /software development, QA and automation with AI/);
 	assert.match(en.bajadaPortada, /internal tools, integrations and automations/);
 	assert.match(en.comoTrabajo, /I develop them with AI \(Claude Code\)/, 'la autoría con IA se dice una vez, en «Cómo trabajo»');
-	assert.match(en.comoTrabajo, /\blead\b/, '«dirijo» es «lead» en inglés, no «designed»');
+	assert.match(en.comoTrabajo, /\bdirect\b/, '«dirijo» es «direct» en inglés, no «designed»');
 	assert.equal(en.idiomas, 'Spanish: native · English: intermediate, written and spoken');
 	assert.equal(textosSitio('es').idiomas, 'Español: nativo · Inglés: intermedio, escrito y oral', 'el español declara idiomas igual que el inglés');
 });
@@ -278,7 +278,7 @@ test('armarCaso en inglés: rótulos de la carátula y del cierre en inglés; la
 		contexto: 'Private security company in San Juan',
 		rol: 'Design',
 		uso: 'Daily',
-		resultado: { cifra: '40 → 300+', unidad: 'invoices per workday', medicion: 'Averages' },
+		resultado: { cifra: '40 → 300+', unidad: 'invoices per processing day', medicion: 'Averages' },
 		autoria: { yo: 'a', ia: 'b', verificacion: 'c' },
 	};
 	const m = armarCaso(datos, cuerpo, { idioma: 'en', totalCasos: 3 });
@@ -360,7 +360,8 @@ test('dist: Open Graph en inglés en /en/ (og:locale en_US, imagen en-…) y en 
 		const p = dist.paginas.get(ruta);
 		assert.match(p.html, /<meta property="og:locale" content="en_US"/, ruta);
 		assert.match(p.html, /<meta property="og:locale:alternate" content="es_AR"/, ruta);
-		assert.match(new URL(p.meta.ogImagen).pathname, /^\/og\/en-/, `${ruta}: la imagen social no es la inglesa`);
+		// /en/juego/ usa la foto del juego, que no lleva texto: es la misma en los dos idiomas (la revisa sitio.test.mjs).
+		if (ruta !== '/en/juego/') assert.match(new URL(p.meta.ogImagen).pathname, /^\/og\/en-/, `${ruta}: la imagen social no es la inglesa`);
 		assert.match(p.meta.ogImagenAlt, /^Matías Ariel Ormeño\. /, ruta);
 		assert.doesNotMatch(p.meta.ogImagenAlt, /Caso de estudio|Cinco pestañas|Desarrollo de software/, `${ruta}: el alt de la imagen sigue en español`);
 		assert.ok(p.meta.descripcion && !/ de | y |ción/.test(p.meta.descripcion.replace(/Matías Ariel Ormeño|San Juan|Argentina/g, '')), `${ruta}: la descripción parece estar en español: ${p.meta.descripcion}`);
@@ -422,7 +423,7 @@ test('dist: las páginas en inglés enlazan por dentro solo a /en/…, a los PDF
 		const selector = ruta.slice(3);
 		for (const e of p.enlaces) {
 			const href = e.href;
-			if (!href.startsWith('/') || href.startsWith('/en/') || /^\/(cv|og|_astro|fonts|favicon)/.test(href)) continue;
+			if (!href.startsWith('/') || href.startsWith('/en/') || /^\/(cv|og|_astro|fonts|favicon)/.test(href) || /^\/juego\/[\w-]+\.webp$/.test(href)) continue;
 			if (href.split('#')[0] === selector) continue; // el selector de idioma
 			problemas.push(`${ruta}: enlaza a ${href}`);
 		}
@@ -474,7 +475,7 @@ test('dist: ninguna página en inglés conserva títulos, botones o rótulos en 
 test('dist: la portada y /tecnico/ en inglés dicen qué busca (remoto, desarrollo de software y automatización con IA) y el idioma de los casos', conDist, () => {
 	const portada = sinNbsp(textoVisible(dist.paginas.get('/en/').html));
 	const tecnico = sinNbsp(textoVisible(dist.paginas.get('/en/tecnico/').html));
-	assert.match(portada, /Mid-level \(semi-senior\) Developer and QA, with automation and AI/);
+	assert.match(portada, /Mid-level Software Developer (&amp;|&) QA, with automation and AI/);
 	assert.match(portada, /software development and automation · remote/);
 	assert.match(tecnico, /Looking for: QA and software development · mid-level · remote · open to international employers/i);
 	for (const oracion of textosSitio('en').comoTrabajo.split(/(?<=\.) /)) assert.ok(tecnico.includes(sinNbsp(oracion)), `/en/tecnico/ no tiene: ${oracion.slice(0, 50)}…`);
@@ -537,7 +538,7 @@ test('dist: cada caso en inglés trae su título, su resultado y su autoría en 
 	const facturas = textoVisible(dist.paginas.get('/en/casos/automatizacion-facturas/').html);
 	assert.match(facturas, /40/);
 	assert.match(facturas, /300\+/);
-	assert.match(facturas, /invoices per workday/);
+	assert.match(facturas, /invoices per processing day/);
 });
 
 test('Contacto en inglés: la línea de idiomas va en la primera página, bajo la bajada, y no se repite en la segunda', () => {

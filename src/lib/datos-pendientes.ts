@@ -25,8 +25,8 @@ export interface Telefono {
  *  `_publica` de cv/pdf/ van a public/cv/; las privadas nunca. Con `null` la página no muestra el botón de descarga.
  *  Si se cambia un PDF, el detalle se actualiza con sus páginas y su peso (scripts/cv.test.mjs lo comprueba). */
 export const cv: Record<'logistica' | 'tecnico', CvPdf | null> = {
-	logistica: { archivo: '/cv/matias-ormeno-cv-logistica.pdf', detalle: 'PDF · 2 páginas · 92 KB' },
-	tecnico: { archivo: '/cv/matias-ormeno-cv-tecnico.pdf', detalle: 'PDF · 1 página · 78 KB' },
+	logistica: { archivo: '/cv/matias-ormeno-cv-logistica.pdf', detalle: 'PDF · 2 páginas · 91 KB' },
+	tecnico: { archivo: '/cv/matias-ormeno-cv-tecnico.pdf', detalle: 'PDF · 1 página · 79 KB' },
 };
 
 /**
@@ -34,8 +34,8 @@ export const cv: Record<'logistica' | 'tecnico', CvPdf | null> = {
  * Si algún camino volviera a apuntar al PDF en español, `cvEnEspanol` lo detecta y la página lo avisa («Spanish»).
  */
 export const cvEn: Record<'logistica' | 'tecnico', CvPdf | null> = {
-	logistica: { archivo: '/cv/matias-ormeno-cv-logistics-en.pdf', detalle: 'PDF · 2 pages · 92 KB' },
-	tecnico: { archivo: '/cv/matias-ormeno-cv-technical-en.pdf', detalle: 'PDF · 1 page · 80 KB' },
+	logistica: { archivo: '/cv/matias-ormeno-cv-logistics-en.pdf', detalle: 'PDF · 2 pages · 91 KB' },
+	tecnico: { archivo: '/cv/matias-ormeno-cv-technical-en.pdf', detalle: 'PDF · 1 page · 79 KB' },
 };
 
 /** Los CV de un idioma. */

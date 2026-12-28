@@ -25,7 +25,7 @@ Management needed to see billing, collections and overdue balances without havin
 - An AI assistant that only writes up numbers that have already been calculated: it calculates nothing.
 - Technologies: Python, to clean the files and build the dashboards.
 
-## Honesty rules
+## Data integrity rules
 
 These rules let management trust what it sees:
 

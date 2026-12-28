@@ -7,7 +7,7 @@
 // entran y con qué texto lo decide `proyectosV5` (lib/proyectos.ts), el mismo que usa la portada.
 import { proyectosV5, type ProyectoVista } from '../../lib/proyectos';
 import { proyectosDe } from '../../i18n/colecciones';
-import { idiomaDe, traductor } from '../../i18n/idioma';
+import { idiomaDe, rutaDe, traductor } from '../../i18n/idioma';
 import { bajadaProyectos, capitalizar, textoEstadoDemo } from '../../lib/presentacion';
 import CartaAtras from '../CartaAtras.astro';
 import Ficha from '../Ficha.astro';
@@ -19,29 +19,34 @@ const idioma = idiomaDe(Astro.currentLocale);
 const t = traductor(idioma);
 const proyectos = proyectosV5(await proyectosDe(idioma), undefined, idioma);
 
-const nombreTipo = { novela: t('Novela', 'Novel'), juego: t('Juego', 'Game'), otro: t('Proyecto', 'Project') } as const;
+const nombreTipo = { novela: t('Novela', 'Novel'), juego: t('Juego', 'Game'), otro: t('Programa', 'Program') } as const;
+// La posición (`a`, `b`, `c`) la usa cartas.css; el canto negro es solo del juego (`a` y `g`).
+const estilo = {
+	juego: { clase: 'a c-grafito', cartaClase: 'g c-grafito', atras: { color: 'hueso', lado: 'der' } },
+	novela: { clase: 'b c-hueso', cartaClase: 'h c-hueso', atras: { color: 'grafito', lado: 'izq' } },
+	otro: { clase: 'c c-azurita', cartaClase: 'c-azurita', atras: { color: 'hueso', lado: 'der' } },
+} as const;
 
 function vistaDe(p: ProyectoVista) {
 	const { tipo, sinTitulo } = p;
 	const estadoTxt = textoEstadoDemo(p.estado, idioma);
+	// Sin nombre propio (hoy, el juego): el título ya dice qué es, así que el rótulo solo lleva el estado.
+	const sinNombre = p.titulo === nombreTipo[tipo];
 	return {
 		tipo,
 		titulo: p.titulo,
 		sinTitulo,
 		// Lo que dice la solapa del paginador y el nombre de la página.
 		pagina: p.pagina,
-		rotuloTapa: sinTitulo ? capitalizar(estadoTxt) : `${nombreTipo[tipo]} · ${estadoTxt}`,
+		rotuloTapa: sinTitulo || sinNombre ? capitalizar(estadoTxt) : `${nombreTipo[tipo]} · ${estadoTxt}`,
 		grandeTapa: sinTitulo ? p.pagina : p.titulo,
-		rotuloPagina: sinTitulo ? p.pagina : `${nombreTipo[tipo]} · ${estadoTxt}`,
+		rotuloPagina: sinTitulo ? p.pagina : sinNombre ? capitalizar(estadoTxt) : `${nombreTipo[tipo]} · ${estadoTxt}`,
 		texto: p.texto,
 		aparte: p.aparte,
 		filas: p.filas,
 		tamanoTitulo: p.tamanoTitulo,
-		// El color sale de la clase `.c-*` de cada carta (juego: grafito; novela: hueso), no de `.a` o `.b`.
-		clase: tipo === 'novela' ? 'b c-hueso' : 'a c-grafito',
-		cartaClase: tipo === 'novela' ? 'h c-hueso' : 'g c-grafito',
-		// La carta de atrás es la inversa del frente y su solapa va del lado contrario a la propia.
-		atras: tipo === 'novela' ? ({ color: 'grafito', lado: 'izq' } as const) : ({ color: 'hueso', lado: 'der' } as const),
+		// El color sale de la clase `.c-*`; la carta de atrás es la inversa del frente y su solapa va del lado contrario a la propia.
+		...estilo[tipo],
 	};
 }
 const vistas = proyectos.map(vistaDe);
@@ -51,7 +56,7 @@ const vistas = proyectos.map(vistaDe);
 	<Pagina titulo={t('Tapa', 'Cover')} tapa>
 		<TituloFicha id="proyectos" palabra={t('Proyectos', 'Projects')} />
 		<p class="texto">{bajadaProyectos(proyectos.map((p) => p.tipo), idioma)}</p>
-		<div class="cruce der">
+		<div class:list={['cruce', 'der', { tres: vistas.length === 3 }]}>
 			{
 				vistas.map((v, i) => (
 					<button class={`carta-p ${v.clase}`} type="button" data-ir={i + 1}>
@@ -77,6 +82,7 @@ const vistas = proyectos.map(vistaDe);
 					<div class="carta-textos">
 						<p class="texto">{v.texto}</p>
 						{v.aparte && <p class="texto-2">{v.aparte}</p>}
+						{v.tipo === 'juego' && <p><a class="enlace" href={rutaDe(idioma, '/juego/')} data-salir>{t('Ver el juego y las capturas', 'See the game and screenshots')}</a></p>}
 					</div>
 					<CartaAtras nombre={v.pagina} filas={v.filas} color={v.atras.color} lado={v.atras.lado} />
 				</div>

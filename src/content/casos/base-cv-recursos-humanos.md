@@ -22,7 +22,7 @@ Una base de datos local que reúne más de 46.000 CV en PDF sacados del correo, 
 
 - **Carga automática.** Los CV nuevos que llegan al correo entran solos a la base.
 - **Búsqueda con filtros** por ubicación, perfil y estado del candidato.
-- **Tecnologías:** MySQL para la base y Python para la interfaz.
+- **Tecnologías:** SQLite para la base y Python para la interfaz.
 
 ## Resultado
 

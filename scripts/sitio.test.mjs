@@ -2,6 +2,7 @@
 // src/ (páginas, fichas de la v5, componentes, disposiciones), no solo en las páginas. Y que lo publicado en dist/
 // salga de esas fuentes. Node puro: npm test
 import { test } from 'node:test';
+import { compartirDe } from '../src/v5/interiores/juego.ts';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -124,6 +125,11 @@ test('dist: cada imagen social es una de las generadas, con SU texto alternativo
 	for (const [ruta, p] of dist.paginas) {
 		if (!p.meta.ogImagen) continue;
 		const archivo = new URL(p.meta.ogImagen).pathname;
+		// La única que no sale del generador: la foto del juego, con el alt de su idioma.
+		if (ruta === '/juego/' || ruta === '/en/juego/') {
+			assert.deepEqual({ archivo, alt: p.meta.ogImagenAlt }, compartirDe(ruta.startsWith('/en/') ? 'en' : 'es'), ruta);
+			continue;
+		}
 		if (!parejas.has(archivo)) problemas.push(`${ruta}: ${archivo} no es una imagen de imagenes-sociales.ts`);
 		else if (p.meta.ogImagenAlt !== parejas.get(archivo)) problemas.push(`${ruta}: el alt de ${archivo} no es el de imagenes-sociales.ts`);
 	}

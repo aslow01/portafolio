@@ -8,7 +8,7 @@ test('el más reciente primero, y el actual es el cargo formal', () => {
 	assert.ok(experiencia.length > 0);
 	const desdes = experiencia.map((p) => p.desde);
 	assert.deepEqual(desdes, [...desdes].sort().reverse());
-	assert.equal(experiencia[0].titulo, 'Desarrollador de software');
+	assert.equal(experiencia[0].titulo, 'Responsable de IT y desarrollo de software');
 	assert.equal(experiencia[0].hasta, 'hoy');
 });
 

@@ -18,7 +18,7 @@ const entradaNovela = (extra = {}) => ({
 	data: { tipo: 'novela', estado: 'en-desarrollo', titulo: 'TITULO-SECRETO', resumen: 'RESUMEN-SECRETO. Segunda frase.', orden: 1, borrador: false, ...extra },
 	body: 'SINOPSIS-SECRETA sin revisar.',
 });
-const juego = { id: 'afterfall', data: { tipo: 'juego', estado: 'en-desarrollo', titulo: 'Afterfall', resumen: 'Un juego. Con infectados.', orden: 2, borrador: false }, body: 'Cuerpo del juego.' };
+const juego = { id: 'centinela', data: { tipo: 'juego', estado: 'en-desarrollo', titulo: 'Centinela', resumen: 'Un juego. Con infectados.', orden: 2, borrador: false }, body: 'Cuerpo del juego.' };
 
 /** Las entradas de novela que haya en src/content/proyectos (en la copia pública no hay ninguna). */
 function novelasDelArbol() {
@@ -85,7 +85,7 @@ const pieza = (id, orden, extra = {}) => ({
 });
 
 test('tamanoTitulo: palabra de 11 letras o más → mas-largo; más de 12 caracteres o palabra de 10 → largo; si no, vacío', () => {
-	assert.equal(tamanoTitulo('Afterfall'), '');
+	assert.equal(tamanoTitulo('Centinela'), '');
 	assert.equal(tamanoTitulo('Novela en desarrollo'), 'largo');
 	assert.equal(tamanoTitulo('Método con Claude'), 'largo');
 	assert.equal(tamanoTitulo('Laboratorio de modelos'), 'mas-largo');
@@ -101,7 +101,7 @@ test('tamanoTitulo: palabra de 11 letras o más → mas-largo; más de 12 caract
 
 test('proyectosV5 deja afuera lo de camino técnico, aunque sea publicable', () => {
 	const lista = proyectosV5([juego, pieza('metodo', 1), pieza('lab', 2)], false);
-	assert.deepEqual(lista.map((p) => p.id), ['afterfall', 'novela']);
+	assert.deepEqual(lista.map((p) => p.id), ['centinela', 'novela']);
 	assert.equal(entraEnV5(pieza('metodo', 1), false), false);
 	assert.equal(entraEnV5({ ...pieza('x', 1), data: { ...pieza('x', 1).data, camino: 'proyectos' } }, false), true);
 	// sin `camino` (entradas viejas): es de Proyectos
@@ -143,7 +143,7 @@ test('la vista de una entrada trae filas, enlaces, tamaño de título y nombre d
 	const vacio = vistaDeProyecto(juego);
 	assert.deepEqual(vacio.filas, []);
 	assert.deepEqual(vacio.enlaces, []);
-	assert.equal(vacio.pagina, 'Afterfall');
+	assert.equal(vacio.pagina, 'Centinela');
 	assert.equal(vacio.tamanoTitulo, '');
 });
 
@@ -222,12 +222,12 @@ function leerEntrada(nombre) {
 }
 
 const FICHAS = {
-	'afterfall.md': {
+	'juego.md': {
 		tipo: 'juego',
 		camino: undefined,
-		titulo: 'Afterfall',
-		texto: 'Juego de supervivencia contra infectados, en desarrollo con Unreal Engine y C++.',
-		aparte: 'Hoy es un prototipo con personajes provisionales y pruebas automáticas. El nombre también es provisional.',
+		titulo: 'Juego',
+		texto: 'Juego de terror y supervivencia, en desarrollo con Unreal Engine y C++.',
+		aparte: 'Hoy es un prototipo con personajes provisionales. Todavía no tiene nombre.',
 		// La autoría con IA se dice una sola vez, en «Cómo trabajo» (decisión del 15/12/2026): sin filas ia ni verificacion.
 		autoria: { yo: 'Concebido y diseñado por mí.' },
 		topeAparte: 110,
@@ -293,6 +293,23 @@ for (const [archivo, esperado] of Object.entries(FICHAS)) {
 	});
 }
 
+test('veta-cv.md: en Proyectos, en desarrollo, en futuro, sin cifras ni enlaces, en los dos idiomas', () => {
+	const e = leerEntrada('veta-cv.md');
+	assert.ok(entraEnV5(e, false));
+	assert.equal(e.data.estado, 'en-desarrollo');
+	assert.equal(e.data.titulo, 'Veta CV');
+	const v = vistaDeProyecto(e);
+	assert.ok(v.texto.length <= 90, `texto ${v.texto.length} > 90`);
+	assert.ok(v.aparte.length <= 300, `aparte ${v.aparte.length} > 300`);
+	assert.deepEqual(v.enlaces, [], 'sin enlace: el repositorio es privado');
+	const en = readFileSync(join(raiz, 'src', 'content-en', 'proyectos', 'veta-cv.md'), 'utf8');
+	for (const [texto, futuro] of [[e.data.resumen, /convertirá.*Leerá.*Funcionará/], [en, /will turn.*will read.*will run/]]) {
+		assert.match(texto, futuro);
+		assert.doesNotMatch(texto, /Cantera|Laravel|github|https?:/i);
+	}
+	assert.doesNotMatch(e.data.resumen, /\d/);
+});
+
 test('las piezas del camino técnico: Método y Laboratorio publicados; el traductor oculto (borrador) hasta que funcione, así que no sale en producción', () => {
 	const metodo = leerEntrada('metodo-claude.md');
 	const lab = leerEntrada('laboratorio-modelos.md');
@@ -304,7 +321,7 @@ test('las piezas del camino técnico: Método y Laboratorio publicados; el tradu
 	assert.deepEqual(piezasTecnico([traductor, lab, metodo], false).map((p) => p.pagina), ['Método', 'Laboratorio'], 'en producción salen solo dos, por orden');
 	assert.deepEqual(piezasTecnico([traductor, lab, metodo], true).map((p) => p.pagina), ['Método', 'Laboratorio', 'Traductor'], 'en desarrollo se ve el traductor');
 	assert.deepEqual(piezasTecnico([traductor, lab, metodo], false).map((p) => p.tamanoTitulo), ['largo', 'mas-largo']);
-	assert.ok(!proyectosV5([traductor, lab, metodo], false).some((p) => p.tipo === 'otro'), 'Proyectos sigue con dos cartas');
+	assert.ok(!proyectosV5([traductor, lab, metodo], false).some((p) => p.tipo === 'otro'), 'las piezas técnicas no entran en Proyectos');
 	// Si Matías pone también las otras dos en borrador, en producción no sale ninguna.
 	const enBorrador = [traductor, lab, metodo].map((e) => ({ ...e, data: { ...e.data, borrador: true } }));
 	assert.deepEqual(piezasTecnico(enBorrador, false), []);

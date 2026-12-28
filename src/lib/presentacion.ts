@@ -45,8 +45,8 @@ type TipoProyecto = 'novela' | 'juego' | 'otro';
 export function descripcionProyectos(tipos: TipoProyecto[], idioma: Idioma = 'es'): string {
 	const nombres: Record<TipoProyecto, [string, string]> =
 		idioma === 'en'
-			? { novela: ['a novel', 'novels'], juego: ['a game', 'games'], otro: ['a project', 'projects'] }
-			: { novela: ['una novela', 'novelas'], juego: ['un juego', 'juegos'], otro: ['un proyecto', 'proyectos'] };
+			? { novela: ['a novel', 'novels'], juego: ['a game', 'games'], otro: ['a program', 'programs'] }
+			: { novela: ['una novela', 'novelas'], juego: ['un juego', 'juegos'], otro: ['un programa', 'programas'] };
 	const partes = (['novela', 'juego', 'otro'] as const).flatMap((t) => {
 		const n = tipos.filter((x) => x === t).length;
 		return n > 0 ? [cantidad(n, nombres[t][0], nombres[t][1], idioma)] : [];
@@ -54,10 +54,12 @@ export function descripcionProyectos(tipos: TipoProyecto[], idioma: Idioma = 'es
 	return listaConY(partes, idioma);
 }
 
-/** Bajada de /proyectos/. Que comparten mundo es cierto solo cuando están la novela y el juego. */
+/** Bajada de /proyectos/. Que comparten mundo es cierto solo de la novela y el juego: si hay algo más, se nombra antes y aparte. */
 export function bajadaProyectos(tipos: TipoProyecto[], idioma: Idioma = 'es'): string {
-	const lista = descripcionProyectos(tipos, idioma);
 	const comparten = tipos.includes('novela') && tipos.includes('juego');
+	const otros = comparten ? descripcionProyectos(tipos.filter((x) => x === 'otro'), idioma) : '';
+	const resto = descripcionProyectos(comparten ? tipos.filter((x) => x !== 'otro') : tipos, idioma);
+	const lista = otros ? `${otros}${idioma === 'en' ? ', and ' : ', y '}${resto}` : resto;
 	if (idioma === 'en') {
 		if (!lista) return 'What I do outside work.';
 		return `What I do outside work: ${lista}${comparten ? ' that share a world' : ''}.`;

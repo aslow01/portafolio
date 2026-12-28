@@ -1,0 +1,248 @@
+---
+// /juego/ (y /en/juego/): el juego en una página. El juego todavía no tiene nombre.
+// Misma tapa y hojas claras que /qa/ (clase `expediente`); textos en v5/interiores/juego.ts.
+import BaseV5 from '../layouts/BaseV5.astro';
+import IndiceDePagina from '../v5/IndiceDePagina.astro';
+import Lomos from '../v5/Lomos.astro';
+import Utiles from '../v5/Utiles.astro';
+import { ficha, partirNombre } from '../v5/datos';
+import { compartirDe, FOTOS, GALERIA, juegoDe, TOMA, type Foto } from '../v5/interiores/juego.ts';
+import { proyectosV5 } from '../lib/proyectos';
+import { proyectosDe } from '../i18n/colecciones';
+import { idiomaDe, rutaDe, traductor } from '../i18n/idioma';
+import { correo } from '../lib/sitio';
+import '../styles/v5/interiores.css';
+import '../styles/v5/juego.css';
+
+const idioma = idiomaDe(Astro.currentLocale);
+const t = traductor(idioma);
+const juego = proyectosV5(await proyectosDe(idioma), undefined, idioma).find((p) => p.tipo === 'juego');
+if (!juego) throw new Error('No hay ningún juego visible en la colección proyectos');
+const j = juegoDe(idioma);
+const carpeta = ficha('proyectos', idioma);
+const solapa = partirNombre(carpeta);
+const volver = `${rutaDe(idioma, '/')}#proyectos`;
+// Solo en la vista previa (npm run dev): lo que todavía falta decidir. El sitio armado no lo lleva.
+const previa = import.meta.env.DEV;
+const foto = (cual: Foto) => ({ src: `/juego/${FOTOS[cual]}`, width: 1600, height: 900, alt: j.fotos[cual].alt });
+const indice = [
+	{ id: 'regla', texto: t('La regla', 'The rule') },
+	{ id: 'como-se-juega', texto: t('Cómo se juega', 'How it plays') },
+	{ id: 'galeria', texto: t('Galería', 'Gallery') },
+	{ id: 'pruebas', texto: t('Pruebas y QA', 'Testing and QA') },
+	{ id: 'mi-parte', texto: t('Mi parte', 'My part') },
+	{ id: 'tecnologias', texto: t('Tecnologías', 'Technologies') },
+	{ id: 'historia', texto: t('La historia', 'The story') },
+	{ id: 'estado', texto: t('Estado', 'Status') },
+];
+---
+
+<BaseV5
+	titulo={j.nombre}
+	descripcion={j.descripcion}
+	fotoSocial={compartirDe(idioma)}
+	saltar={{ href: '#t-h1', texto: t('Saltar al contenido', 'Skip to content') }}
+>
+	<main>
+		<section class={`ficha fija una-pagina c-${carpeta.color} p${carpeta.posicion} expediente juego`} id="juego" data-nombre={juego.pagina} aria-labelledby="t-h1">
+			<div class="ficha-cabeza">
+				<p class="oreja"><span class="num">{carpeta.numero}</span><b>{solapa.principal}{solapa.resto && <span class="o-resto">{solapa.resto}</span>}</b></p>
+				<Utiles ficha={carpeta.nombre}>
+					<a slot="cerrar" class="cerrar" href={volver} data-salir><span>{t('Cerrar', 'Close')}</span><span class="solo-lector">{t(`: volver a ${carpeta.nombre}`, `: back to ${carpeta.nombre}`)}</span></a>
+				</Utiles>
+			</div>
+			<div class="hojas">
+				<article class="pagina tapa" id="tapa" data-titulo={t('Tapa', 'Cover')}>
+					<div class="pg">
+						<p class="rotulo">{j.nombre} · {j.sinNombre}</p>
+						{previa && <p class="jg-previa">{t('VISTA PREVIA · Sin publicar. Este aviso no sale en el sitio.', 'PREVIEW · Not published. This notice does not appear on the site.')}</p>}
+						<h1 class="jg-gancho" id="t-h1" tabindex="-1">{j.gancho}</h1>
+						<div class="der"><a href={foto('portada').src} data-ampliar={''}><img class="jg-tapa" {...foto('portada')} fetchpriority="high" /></a></div>
+						<p class="jg-entrada">{j.entrada}</p>
+						<dl class="jg-ficha">{j.ficha.map((f) => <div><dt>{f.que}</dt><dd>{f.como}</dd></div>)}</dl>
+						<IndiceDePagina items={indice} rotulo={t('En esta página', 'On this page')} />
+						<p class="nota">{j.aviso}</p>
+					</div>
+				</article>
+
+				<article class="pagina de-hoja jg-noche" id="regla" data-titulo={t('La regla', 'The rule')}>
+					<div class="pg c-pliego">
+						<h2 class="solapa-h">{t('La regla', 'The rule')}</h2>
+						<div class="pliego">
+							<p class="jg-ley">{t('El ruido los llama', 'Noise calls them')}</p>
+							<div class="jg-regla">
+								<ul>{j.regla.map((r) => <li><b>{r.titulo}</b> {r.texto}</li>)}</ul>
+								<figure><a href={foto('regla').src} data-ampliar={j.fotos.regla.pie}><img {...foto('regla')} loading="lazy" decoding="async" /></a><figcaption>{j.fotos.regla.pie}</figcaption></figure>
+							</div>
+						</div>
+					</div>
+				</article>
+
+				<article class="pagina de-hoja" id="como-se-juega" data-titulo={t('Cómo se juega la demo', 'How the demo plays')}>
+					<div class="pg c-pliego">
+						<h2 class="solapa-h">{t('Cómo se juega la demo', 'How the demo plays')}</h2>
+						<div class="pliego">
+							<ol class="jg-pasos">
+								{j.pasos.map((p, i) => (
+									<li class:list={{ 'con-foto': p.foto }}>
+										<span class="jg-num" aria-hidden="true">{i + 1}</span>
+										<div><h3>{p.titulo}</h3><p>{p.texto}</p></div>
+										{p.foto && <figure><a href={foto(p.foto).src} data-ampliar={j.fotos[p.foto].pie}><img {...foto(p.foto)} loading="lazy" decoding="async" /></a><figcaption>{j.fotos[p.foto].pie}</figcaption></figure>}
+									</li>
+								))}
+							</ol>
+							<section class="jg-toma" id="ariete" aria-labelledby="t-ariete">
+								<h3 id="t-ariete">{j.toma.titulo}</h3>
+								<p>{j.toma.texto}</p>
+								<figure>
+									<div class="jg-marco">
+										<video controls playsinline preload="none" width="1280" height="720" poster={`/juego/${TOMA.portada}`} aria-label={j.toma.nombre} aria-describedby="pie-ariete">
+											<source src={`/juego/${TOMA.archivo}`} type="video/mp4" />
+										</video>
+										<button type="button" class="jg-ver" data-otra-vez={j.toma.otraVez} hidden><span aria-hidden="true">▶</span> <span class="jg-ver-t">{j.toma.boton}</span></button>
+									</div>
+									<figcaption id="pie-ariete">{j.toma.pie}</figcaption>
+								</figure>
+							</section>
+						</div>
+					</div>
+				</article>
+
+				<article class="pagina de-hoja" id="galeria" data-titulo={t('Galería', 'Gallery')}>
+					<div class="pg c-pliego">
+						<h2 class="solapa-h">{t('Galería', 'Gallery')}</h2>
+						<div class="pliego">
+							<ul class="jg-galeria">
+								{GALERIA.map((g, i) => (
+									<li>
+										<figure>
+											<a href={`/juego/${g}.webp`} data-ampliar={j.galeria[g].pie}><img src={`/juego/${g}-chica.webp`} srcset={`/juego/${g}-chica.webp 800w, /juego/${g}.webp 1600w`} sizes={i === 0 && GALERIA.length % 2 ? '90vw' : '(min-width: 768px) 40vw, 90vw'} width="800" height="450" alt={j.galeria[g].alt} loading="lazy" decoding="async" /></a>
+											<figcaption>{j.galeria[g].pie}</figcaption>
+										</figure>
+									</li>
+								))}
+							</ul>
+						</div>
+					</div>
+				</article>
+
+				<article class="pagina de-hoja" id="pruebas" data-titulo={t('Pruebas y QA', 'Testing and QA')}>
+					<div class="pg c-pliego">
+						<h2 class="solapa-h">{t('Pruebas y QA', 'Testing and QA')}</h2>
+						<div class="pliego">
+							<div class="jg-qa">
+								<p class="jg-ley">{j.qa.titulo}</p>
+								<p class="jg-parte">{j.qa.texto}</p>
+							</div>
+							<h3>{t('Un error, de principio a fin', 'One bug, from start to finish')}</h3>
+							<h4>{j.informe.titulo}</h4>
+							<dl class="jg-lista jg-informe">
+								{j.informe.filas.map((f) => (
+									<div>
+										<dt>{f.que}</dt>
+										<dd>{Array.isArray(f.como) ? <ol>{f.como.map((x) => <li>{x}</li>)}</ol> : f.como}</dd>
+									</div>
+								))}
+							</dl>
+							<details class="jg-completa jg-plegable">
+								<summary>{t('Otros tres, en breve', 'Three more, in brief')}</summary>
+								<dl class="jg-lista">{j.medidos.map((m) => <div><dt>{m.titulo}</dt><dd>{m.texto}</dd></div>)}</dl>
+							</details>
+						</div>
+					</div>
+				</article>
+
+				<article class="pagina de-hoja" id="mi-parte" data-titulo={t('Mi parte', 'My part')}>
+					<div class="pg c-pliego">
+						<h2 class="solapa-h">{t('Mi parte', 'My part')}</h2>
+						<div class="pliego">
+							<p class="jg-parte">{j.parte}</p>
+							<p><a class="enlace" href={rutaDe(idioma, '/tecnico/#como-trabajo')} data-salir>{t('Cómo trabajo', 'How I work')}</a></p>
+						</div>
+					</div>
+				</article>
+
+				<article class="pagina de-hoja" id="tecnologias" data-titulo={t('Tecnologías', 'Technologies')}>
+					<div class="pg c-pliego">
+						<h2 class="solapa-h">{t('Tecnologías', 'Technologies')}</h2>
+						<div class="pliego">
+							<details class="jg-completa jg-plegable">
+								<summary>{t('Con qué está hecho', 'What it is made with')}</summary>
+								<dl class="jg-lista">{j.tecnologias.map((x) => <div><dt>{x.nombre}</dt><dd>{x.uso}</dd></div>)}</dl>
+							</details>
+						</div>
+					</div>
+				</article>
+
+				<article class="pagina de-hoja" id="historia" data-titulo={t('La historia', 'The story')}>
+					<div class="pg c-pliego">
+						<h2 class="solapa-h">{t('La historia', 'The story')}</h2>
+						<div class="pliego">
+							{j.historia.map((x) => <p class="jg-parte">{x}</p>)}
+							<details class="jg-completa">
+							<summary>{t('Leer la historia completa', 'Read the full story')}</summary>
+							{j.escenas.map((e) => (
+								<section class="jg-escena">
+									<h3>{e.titulo}</h3>
+									<div>
+										<p>{e.texto}</p>
+										{e.voces?.map((v) => (
+											<figure class="jg-voz">
+												<figcaption>{v.quien}</figcaption>
+												<blockquote>{v.dice.map((d) => <p>{d}</p>)}</blockquote>
+											</figure>
+										))}
+										{e.cierre && <p>{e.cierre}</p>}
+										{e.foto && <figure><a href={foto(e.foto).src} data-ampliar={j.fotos[e.foto].pie}><img {...foto(e.foto)} loading="lazy" decoding="async" /></a><figcaption>{j.fotos[e.foto].pie}</figcaption></figure>}
+									</div>
+								</section>
+							))}
+							</details>
+						</div>
+					</div>
+				</article>
+
+				<article class="pagina de-hoja" id="estado" data-titulo={t('De la novela al juego', 'From the novel to the game')}>
+					<div class="pg c-pliego">
+						<h2 class="solapa-h">{t('De la novela al juego', 'From the novel to the game')}</h2>
+						<div class="pliego">
+							{j.novela.map((p) => <p class="jg-largo">{p}</p>)}
+							<h3>{t('En qué estado está', 'Where it stands')}</h3>
+							<p class="jg-largo"><b>{t('Ya funciona:', 'Already working:')}</b> {j.funciona}</p>
+							<p class="jg-largo"><b>{t('Falta:', 'Still to do:')}</b> {j.falta}</p>
+							<p class="jg-creditos">{j.creditos}</p>
+						</div>
+					</div>
+				</article>
+
+				<article class="pagina de-hoja jg-noche" id="cierre" data-titulo={t('Contacto', 'Contact')}>
+					<div class="pg c-pliego">
+						<h2 class="solapa-h">{t('Probemos su juego', 'Let’s test your game')}</h2>
+						<div class="pliego">
+							<p class="jg-ley">{j.cierre.titulo}</p>
+							<p class="jg-parte">{j.cierre.texto}</p>
+							<div class="jg-botones">
+								<a class="boton" href={rutaDe(idioma, '/qa/')} data-salir>{j.cierre.pruebo} <span class="flecha" aria-hidden="true">→</span></a>
+								<a class="boton" href={`mailto:${correo}`}>{j.cierre.escribeme}</a>
+							</div>
+							<div class="salidas">
+								<a class="enlace volver" href={volver} data-salir><span aria-hidden="true">←</span> {t('Volver a', 'Back to')} {carpeta.nombre}</a>
+							</div>
+						</div>
+					</div>
+				</article>
+			</div>
+		</section>
+	</main>
+	<Lomos salida actual="proyectos" cortina />
+	<dialog id="jg-visor" class="jg-visor" aria-label={t('Imagen ampliada', 'Enlarged image')}>
+		<img alt="" width="1600" height="900" />
+		<p class="jg-visor-pie" aria-live="polite"></p>
+		<div class="jg-visor-botones">
+			<button type="button" data-paso="-1" aria-label={t('Imagen anterior', 'Previous image')}>←</button>
+			<button type="button" class="jg-visor-cerrar" autofocus>{t('Cerrar', 'Close')}</button>
+			<button type="button" data-paso="1" aria-label={t('Imagen siguiente', 'Next image')}>→</button>
+		</div>
+	</dialog>
+	<script src="../scripts/v5/juego.ts"></script>
+</BaseV5>

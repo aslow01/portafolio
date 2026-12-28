@@ -1,7 +1,7 @@
 ---
 // Ficha 05 · Contacto.
 // Páginas: Escribir (el fichero de canales) y «CV y este sitio» (sin PDF publicado: «Este sitio»). Correo, teléfono, LinkedIn, CV y estudios salen de src/lib: no hay datos de contacto escritos acá.
-import { cvDe, cvEnEspanol, telefono } from '../../lib/datos-pendientes';
+import { cvDe, cvEnEspanol, cvInfraestructuraDe, telefono } from '../../lib/datos-pendientes';
 import { correo, github, linkedin, telefonoVisible, textosSitio } from '../../lib/sitio';
 import { idiomaDe, traductor } from '../../i18n/idioma';
 import { nombre } from '../datos';
@@ -49,6 +49,7 @@ const canales: Canal[] = [
 const cvs = [
 	{ titulo: t('CV de logística y minería', 'Logistics and mining CV'), pdf: cv.logistica, camino: 'logistica' as const },
 	{ titulo: t('CV de desarrollo e IA', 'Software and AI CV'), pdf: cv.tecnico, camino: 'tecnico' as const },
+	{ titulo: t('CV de infraestructura', 'Infrastructure CV'), pdf: cvInfraestructuraDe(idioma), camino: null },
 ].flatMap((c) => (c.pdf ? [{ titulo: c.titulo, pdf: c.pdf, camino: c.camino }] : []));
 const tituloPagina2 = cvs.length > 0 ? t('CV y este sitio', 'CV and this site') : t('Este sitio', 'This site');
 ---
@@ -84,7 +85,7 @@ const tituloPagina2 = cvs.length > 0 ? t('CV y este sitio', 'CV and this site') 
 					{cvs.map((c) => (
 						<li>
 							<a href={c.pdf.archivo} download>
-								<span>{c.titulo}{cvEnEspanol(c.camino, idioma) && ' (Spanish)'}</span>
+								<span>{c.titulo}{c.camino && cvEnEspanol(c.camino, idioma) && ' (Spanish)'}</span>
 								<b class="baja" aria-hidden="true">PDF</b>
 								<span class="solo-lector"> ({c.pdf.detalle})</span>
 							</a>

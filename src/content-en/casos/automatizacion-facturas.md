@@ -12,8 +12,8 @@ rol: "Design, development and verification"
 lineaObra: "In daily use: more than 2,000 documents per month, at a private security company in San Juan, Argentina."
 resultado:
   cifra: "40 → 300+"
-  unidad: "invoices per workday"
-  medicion: "Averages per workday, October 2026. The 300+ days also include payment orders."
+  unidad: "invoices per processing day"
+  medicion: "Averages per processing day, October 2026; not every day has invoices to enter. The 300+ days also include payment orders."
 demo: lector-facturas
 destacado: true
 autoria:
@@ -52,4 +52,4 @@ I also brought purchase invoicing up to date from January to October 2026, in ab
 
 ## Result
 
-The program has been in daily use since August 2026 and enters more than 2,000 documents per month, with their payment orders. The average of 300 is per entry day; the monthly total depends on what arrives. The administration team uses it every day, even when its author is not there.
+The program has been in daily use since August 2026 and enters more than 2,000 documents per month, with their payment orders. The average of 300 is per processing day; the monthly total depends on what arrives. The administration team uses it every day, even when I am away.

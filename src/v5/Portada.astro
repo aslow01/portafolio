@@ -134,7 +134,7 @@ const con = ficha('contacto', idioma);
 				<a href={`#${pro.id}`} data-banda={pro.id}>
 					<span class="oreja" aria-hidden="true"><span class="num">{pro.numero}</span></span>
 					<span class="cara">
-						<span class="asoma asoma-pro" aria-hidden="true"><span class="carta-mini"><span class="cartel">Afterfall</span></span></span>
+						<span class="asoma asoma-pro" aria-hidden="true"><span class="carta-mini"><span class="cartel">{proyectos.find((p) => p.tipo === 'juego')?.pagina}</span></span></span>
 						<span class="palabra cartel">{pro.corto}</span>
 						<span class="dato">
 							{listaProyectos && <span class="resto">{listaProyectos}</span>}{comparten && <span class="mas"> · {t('comparten mundo', 'share a world')}</span>}

@@ -79,7 +79,7 @@ const crear = <K extends keyof HTMLElementTagNameMap>(tag: K, clase?: string, te
 };
 
 // ---------- 0. Preparación de piezas ----------
-// Letras: el texto queda para el lector de pantalla; la copia visible se parte en letras (Afterfall cae).
+// Letras: el texto queda para el lector de pantalla; la copia visible se parte en letras (el título del juego cae).
 d.querySelectorAll<HTMLElement>('[data-letras]').forEach((el) => {
 	const texto = el.textContent ?? '';
 	const lector = crear('span', 'solo-lector', texto);

@@ -31,7 +31,7 @@ export const experiencia: Puesto[] = [
 	{
 		desde: '2026-11',
 		hasta: 'hoy',
-		titulo: 'Desarrollador de software',
+		titulo: 'Responsable de IT y desarrollo de software',
 		lugar: EMPRESA,
 		area: 'desarrollo',
 		puntos: [

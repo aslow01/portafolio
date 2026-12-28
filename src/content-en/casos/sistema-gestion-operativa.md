@@ -38,7 +38,7 @@ A system with a single server and three entry points: a web admin panel and two 
 - **Attendance** with location check from the phone.
 - **Access and permissions:** sign-in with two-factor authentication, role-based permissions and a log of who did what and when.
 - **AI assistant** with its own queries that filter the data according to the role of the person asking.
-- **Technologies:** React on the web, cross-platform mobile apps, and Node.js with PostgreSQL on the server.
+- **Technologies:** React on the web, Flutter for the two mobile apps, and Node.js with PostgreSQL on the server.
 
 ## Status and result
 

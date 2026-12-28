@@ -38,7 +38,7 @@ Un sistema con un único servidor y tres puntos de acceso: una web administrativ
 - **Asistencia** con verificación de ubicación desde el celular.
 - **Acceso y permisos:** ingreso con doble factor, permisos por rol y registro de quién hizo qué y cuándo.
 - **Asistente con IA** con consultas propias que filtran los datos según el rol de quien pregunta.
-- **Tecnologías:** React en la web, apps móviles multiplataforma, y Node.js con PostgreSQL en el servidor.
+- **Tecnologías:** React en la web, Flutter en las dos apps móviles, y Node.js con PostgreSQL en el servidor.
 
 ## Estado y resultado
 

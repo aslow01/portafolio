@@ -21,7 +21,7 @@ const casosPublicados = CASOS_PUBLICADOS.map((slug) => `/casos/${slug}/`);
 const enIngles = (rutas) => rutas.map((r) => `/en${r}`);
 // Las cuatro puertas también existen en inglés (/en/demos/ → /en/#demos), con las mismas reglas.
 const REDIRECCIONES_EN = Object.fromEntries(Object.entries(REDIRECCIONES).map(([r, d]) => [`/en${r}`, `/en/${d.slice(1)}`]));
-const indexadas = ['/', '/tecnico/', '/qa/', '/casos/', ...casosPublicados];
+const indexadas = ['/', '/tecnico/', '/qa/', '/juego/', '/casos/', ...casosPublicados];
 
 const dist = hayDist ? cargarDist() : undefined;
 const contenido = hayDist ? cargarContenido() : [];
@@ -68,7 +68,7 @@ test('las redirecciones no están en el sitemap', conDist, () => {
 	assert.deepEqual(Object.keys(REDIRECCIONES).filter((r) => dist.sitemap.includes(r)), [], 'una redirección está en el sitemap');
 });
 
-test('el sitemap lista exactamente la portada, /tecnico/, /qa/, el índice /casos/ y los casos publicados, en español y en inglés (/en/…)', conDist, () => {
+test('el sitemap lista exactamente la portada, /tecnico/, /qa/, /juego/, el índice /casos/ y los casos publicados, en español y en inglés (/en/…)', conDist, () => {
 	assert.deepEqual([...dist.sitemap].sort(), [...indexadas, ...enIngles(indexadas)].sort());
 });
 
@@ -81,7 +81,7 @@ test('las bajas: no se genera formacion, ni proyectos/<slug>, ni ninguna página
 	}
 });
 
-test('el conjunto de páginas del sitio es exactamente el de la especificación: portada, /tecnico/, /qa/, el índice /casos/, casos publicados (en español y en inglés), las cuatro redirecciones (en los dos idiomas) y la 404', conDist, () => {
+test('el conjunto de páginas del sitio es exactamente el de la especificación: portada, /tecnico/, /qa/, /juego/, el índice /casos/, casos publicados (en español y en inglés), las cuatro redirecciones (en los dos idiomas) y la 404', conDist, () => {
 	const esperadas = [...indexadas, ...enIngles(indexadas), '/404.html', '/en/404.html', ...Object.keys(REDIRECCIONES), ...Object.keys(REDIRECCIONES_EN)];
 	assert.deepEqual([...dist.paginas.keys()].sort(), esperadas.sort());
 });

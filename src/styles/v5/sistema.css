@@ -87,7 +87,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .datos { display: grid; gap: 0; border-top: 1px solid var(--regla); }
 .datos > div { display: grid; gap: 2px; padding: 10px 0 12px; border-bottom: 1px solid var(--regla); }
 .datos dd { margin: 0; font-family: var(--f-cartel); font-stretch: 85%; font-weight: 700; font-size: 21px; line-height: 1.12; }
-/* Letras partidas por el script (Afterfall cae letra por letra); el texto accesible va aparte */
+/* Letras partidas por el script (el título del juego cae letra por letra); el texto accesible va aparte */
 .letras { white-space: normal; }
 .letras .l { display: inline-block; }
 

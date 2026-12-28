@@ -61,9 +61,9 @@ test('los CV de infraestructura son PDF de verdad, con su detalle real, y la tap
 		assert.ok(enlace, `${ruta} no ofrece ${datos.archivo}`);
 		assert.ok(enlace.descarga, `${ruta}: ${datos.archivo} sin download`);
 	}
-	// Y solo ahí: en el resto de las páginas no hay un enlace suelto al CV de infraestructura.
+	// Y ahí y en Contacto (en la portada, 28/12/2026): en el resto de las páginas no hay un enlace suelto al CV de infraestructura.
 	for (const [ruta, p] of dist.paginas) {
-		if (ofrecidos.has(ruta)) continue;
+		if (ofrecidos.has(ruta) || ruta === '/' || ruta === '/en/') continue;
 		for (const datos of ofrecidos.values()) assert.ok(!p.enlaces.some((e) => e.href === datos.archivo), `${ruta} enlaza a ${datos.archivo}: si se ofrece, súmelo a la prueba`);
 	}
 });

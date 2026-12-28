@@ -16,15 +16,15 @@ autoria:
 
 ## Problem
 
-The company manages several companies and joint ventures, each handled separately, with an old, limited and closed management system. I proposed replacing it on my own initiative: nobody asked me to. It was a big risk: if the new system did not keep the data, did not isolate each company from the others or did not issue invoices, it was useless. The work later continued on a multi-company platform, requested by general management to bring everything together in one place.
+The group runs several companies and joint ventures, each handled separately, with an old, limited and closed management system. I proposed replacing it on my own initiative: nobody asked me to. It was a big risk: if the new system did not keep the data, did not isolate each company from the others or did not issue invoices, it was useless. The work later continued on a multi-company platform, requested by general management to bring everything together in one place.
 
 ## First attempt: replacing the system (on hold)
 
-- **First, three feasibility tests**, before writing the system: that the data migration would reconcile, that each company would be isolated from the others, and that electronic invoicing would work in ARCA's test environment (homologation). The three gave a favorable result.
+- **First, three feasibility tests**, before writing the system: that the data migration would reconcile, that each company would be isolated from the others, and that electronic invoicing would work in ARCA's test environment. All three passed.
 - **Then, a multi-company system** with a payroll engine, data migration from the previous system, electronic invoicing and local AI to query the data. Technologies: TypeScript and PostgreSQL; Python for the migration.
 - I started it in the first half of 2026 and it was put on hold without ever going into use.
 
-## The multi-company platform (no production)
+## The multi-company platform (not yet live)
 
 - Technologies: strict TypeScript, Node.js for the API, a web app and PostgreSQL, with Row-Level Security so that each entity can read only its own data.
 - Each entity sees only its own data and management sees the whole.
@@ -41,9 +41,9 @@ The company manages several companies and joint ventures, each handled separatel
 
 ## Status
 
-The first attempt is on hold and the platform is its continuation: under local development, with fictitious data. No production, no cloud and not yet used by the company.
+The first attempt is on hold and the platform is its continuation: under local development, with fictitious data. Not yet deployed or used by the company.
 
-It is described as a reference: because it is a company system, no screenshots, links or data are shown.
+This is an internal company system, so no screenshots, links or data are shown.
 
 ## What I learned
 

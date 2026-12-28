@@ -30,7 +30,7 @@ test('esRedireccion: con o sin barra final, con la URL completa; la portada y la
 	assert.equal(esRedireccion('/demos/'), true);
 	assert.equal(esRedireccion('/demos'), true);
 	assert.equal(esRedireccion('https://matiasormeno.com.ar/contacto/'), true);
-	for (const r of ['/', '/tecnico/', '/casos/', '/casos/automatizacion-facturas/', '/proyectos/afterfall/', '/formacion/']) {
+	for (const r of ['/', '/tecnico/', '/casos/', '/casos/automatizacion-facturas/', '/proyectos/un-proyecto/', '/formacion/']) {
 		assert.equal(esRedireccion(r), false, r);
 	}
 });

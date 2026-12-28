@@ -193,7 +193,7 @@
 .asoma-dem { bottom: -40px; overflow: hidden; }
 .asoma-dem .marco-mini { position: absolute; right: 8%; top: 4px; width: 56%; height: 200%; overflow: hidden; border: 1px solid var(--captura-borde); background: #fff; box-shadow: var(--sombra-captura); transform: rotate(-6deg); transform-origin: 0 0; }
 .asoma-dem .marco-mini img { width: 100%; transform: translateY(-34%); }
-/* 04 · la carta de Afterfall en miniatura, la misma de la ficha: carpeta grafito con su solapa y, en el borde derecho, el canto
+/* 04 · la carta del juego en miniatura, la misma de la ficha: carpeta grafito con su solapa y, en el borde derecho, el canto
    negro escalonado donde la noche ya tomó un borde. Se lee como objeto (una carta inclinada), no como un hueco o una imagen que no cargó. */
 .asoma-pro { overflow: hidden; }
 .asoma-pro .carta-mini { position: absolute; left: 4%; right: 6%; top: 22%; bottom: -12%; display: flex; align-items: flex-start; padding: 7cqh 0 0 7cqi; background: color-mix(in srgb, var(--grafito) 86%, var(--claro)); color: var(--claro); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--claro) 60%, transparent), var(--sombra-captura); transform: rotate(-3deg); transform-origin: 0 100%; }

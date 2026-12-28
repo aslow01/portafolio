@@ -19,7 +19,7 @@ const textos = {
 		corto: 'Automatización con n8n',
 		titulo: 'Automatización de facturas con n8n',
 		bajada:
-			'Un flujo de n8n recibe facturas de ejemplo, valida CUIT, totales e IVA, separa las que tienen errores y arma el aviso para el proveedor. Se puede probar en el navegador.',
+			'Un flujo de n8n recibe facturas de ejemplo, valida CUIT, totales e IVA, separa las que tienen errores y arma el aviso para el proveedor. En el navegador se prueba la misma validación, sin ejecutar n8n.',
 		capturaAlt:
 			'Captura de la demo: el diagrama del flujo de n8n (recibir factura, validar, ¿aprobada?, armar aviso al proveedor y responder), con el camino de una factura con errores resaltado: sale por «falso» y arma el aviso.',
 		/** «Mi parte»: la decisión técnica que Matías aprobó el 17/12/2026. */
@@ -30,7 +30,7 @@ const textos = {
 		corto: 'n8n automation',
 		titulo: 'Invoice automation with n8n',
 		bajada:
-			'An n8n workflow receives sample invoices, validates the CUIT (Argentine tax ID), totals and VAT, sets aside the ones with errors and drafts the notice for the supplier. You can try it in the browser.',
+			'An n8n workflow receives sample invoices, validates the CUIT (Argentine tax ID), totals and VAT, sets aside the ones with errors and drafts the notice for the supplier. In the browser you can try the same validation, without running n8n.',
 		capturaAlt:
 			'Screenshot of the demo: the n8n workflow diagram (receive invoice, validate, approved?, draft the notice for the supplier and respond), with the path of an invoice with errors highlighted: it takes the “false” branch and drafts the notice. The interface is in Spanish.',
 		miParte:

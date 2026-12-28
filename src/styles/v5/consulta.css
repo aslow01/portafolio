@@ -501,6 +501,8 @@ dialog.consulta.compacta .consulta-nota { margin-top: 4px; font-size: 12px; line
    debajo de ella). Así el contenido y su anillo de foco nunca quedan tapados al recorrer con Tab (WCAG 2.4.11); la hoja se queda donde está. */
 @media (min-width: 1024px) and (min-height: 521px) {
 	html.js:has(dialog.consulta[open]) .ficha > :not(.ficha-cabeza) { margin-right: var(--consulta-panel); }
+	/* El título del caso se mide con el ancho que queda, no con el de la ventana: si no, «Automatización» tapaba la carátula a 1366 px */
+	html.js:has(dialog.consulta[open]) .expediente .h1-t { font-size: min(calc((100vw - var(--riel) - var(--consulta-panel)) * 0.08), 15svh); }
 }
 
 /* ---------- La invitación del camino técnico (escritorio con alto de 700 px o más): el rótulo y una o dos preguntas que se envían solas ---------- */

@@ -80,7 +80,7 @@ export function cuentaDemos(estados: string[]): { vivas: number; desarrollo: num
 	return { vivas: estados.filter((e) => e === 'en-vivo').length, desarrollo: estados.filter((e) => e === 'en-desarrollo').length };
 }
 
-/** El texto de las pestañas de Proyectos: «una novela y un juego» (solo lo publicado) y si comparten mundo. */
+/** El texto de las pestañas de Proyectos: «una novela y un juego» (solo lo publicado) y si comparten mundo (solo si no hay nada más en la lista). */
 export function textoProyectos(tipos: ('novela' | 'juego' | 'otro')[], idioma: Idioma = 'es'): { lista: string; comparten: boolean } {
-	return { lista: descripcionProyectos(tipos, idioma), comparten: tipos.includes('novela') && tipos.includes('juego') };
+	return { lista: descripcionProyectos(tipos, idioma), comparten: tipos.includes('novela') && tipos.includes('juego') && !tipos.includes('otro') };
 }
